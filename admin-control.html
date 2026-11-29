@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050816">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Form Studio Remote Control | KUNAKA TECH Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tesla-style.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="index.html" class="logo-link" title="KUNAKA TECH - Home">
+          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo">
+          <span class="brand-wordmark">KUNAKA<span>TECH</span></span>
+        </a>
+      </div>
+      <ul id="primary-menu" class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="products.html#form-studio" class="nav-link">Form Studio Page</a></li>
+        <li><a href="formstudio-control.json" class="nav-link" target="_blank">Control JSON</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section style="padding-top: calc(var(--nav-height) + 3.5rem); max-width: 780px;">
+    <div class="section-title" style="margin-bottom: 2rem;">
+      <span class="section-eyebrow">Admin Control Center</span>
+      <h1>Form Studio <span class="gradient-text">Kill-Switch</span></h1>
+      <p>Remotely pause or resume every copy of <strong>KunakaTechFormStudio.exe</strong>, enforce minimum versions, or broadcast maintenance messages.</p>
+    </div>
+
+    <div class="contact-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase;">Live Endpoint Status</div>
+          <div id="liveStatusBadge" style="font-size: 1.05rem; font-weight: 700; margin-top: 0.25rem; color: var(--accent-cyan);">Loading /formstudio-control.json...</div>
+        </div>
+        <button type="button" id="refreshBtn" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.84rem;">Refresh Live State</button>
+      </div>
+
+      <form id="controlForm" style="max-width: none;">
+        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="ctrlActive">App Status (Global Kill-Switch)</label>
+            <select id="ctrlActive" name="active">
+              <option value="true">ACTIVE — App Allowed to Run</option>
+              <option value="false">LOCKED — Pause All Copies Immediately</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ctrlMinVersion">Minimum Allowed Version</label>
+            <input type="text" id="ctrlMinVersion" name="min_version" value="3.1.0" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ctrlBlocked">Blocked Versions (comma-separated, optional)</label>
+          <input type="text" id="ctrlBlocked" name="blocked_versions" placeholder="e.g. 3.0.0, 3.0.1">
+        </div>
+
+        <div class="form-group">
+          <label for="ctrlMessage">Lock / Maintenance Message</label>
+          <textarea id="ctrlMessage" name="message" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="ctrlDownload">Update / Download URL</label>
+          <input type="url" id="ctrlDownload" name="download_url" value="https://kunakatech.tech/products.html#form-studio" required>
+        </div>
+
+        <div class="form-group">
+          <label for="ctrlPassword">Admin Password (required to push live via /api/formstudio-admin)</label>
+          <input type="password" id="ctrlPassword" name="password" placeholder="Enter FORMSTUDIO_ADMIN_PASSWORD">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-large">Push Live Update →</button>
+          <button type="button" id="copyJsonBtn" class="btn btn-ghost">Copy JSON</button>
+        </div>
+
+        <div id="adminStatus" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const badge = document.getElementById('liveStatusBadge');
+      const activeEl = document.getElementById('ctrlActive');
+      const minVerEl = document.getElementById('ctrlMinVersion');
+      const blockedEl = document.getElementById('ctrlBlocked');
+      const msgEl = document.getElementById('ctrlMessage');
+      const dlEl = document.getElementById('ctrlDownload');
+      const pwdEl = document.getElementById('ctrlPassword');
+      const statusEl = document.getElementById('adminStatus');
+
+      const buildPayload = () => ({
+        active: activeEl.value === 'true',
+        min_version: minVerEl.value.trim() || '3.1.0',
+        blocked_versions: blockedEl.value
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
+        message: msgEl.value.trim(),
+        download_url: dlEl.value.trim(),
+      });
+
+      async function loadCurrent() {
+        try {
+          const resp = await fetch('/formstudio-control.json?t=' + Date.now(), { cache: 'no-store' });
+          const data = await resp.json();
+          activeEl.value = data.active ? 'true' : 'false';
+          minVerEl.value = data.min_version || '3.1.0';
+          blockedEl.value = Array.isArray(data.blocked_versions) ? data.blocked_versions.join(', ') : '';
+          msgEl.value = data.message || '';
+          dlEl.value = data.download_url || 'https://kunakatech.tech/products.html#form-studio';
+          badge.textContent = data.active
+            ? `ACTIVE · min v${data.min_version}`
+            : `LOCKED · All copies paused`;
+          badge.style.color = data.active ? '#34d399' : '#f472b6';
+        } catch (err) {
+          badge.textContent = 'Could not load /formstudio-control.json';
+          badge.style.color = '#f472b6';
+        }
+      }
+
+      document.getElementById('refreshBtn').addEventListener('click', loadCurrent);
+
+      document.getElementById('copyJsonBtn').addEventListener('click', async () => {
+        const json = JSON.stringify(buildPayload(), null, 2);
+        await navigator.clipboard.writeText(json);
+        statusEl.textContent = 'Copied formstudio-control.json to clipboard.';
+        statusEl.className = 'form-status form-success visible';
+      });
+
+      document.getElementById('controlForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusEl.textContent = 'Publishing control update...';
+        statusEl.className = 'form-status visible';
+
+        try {
+          const resp = await fetch('/api/formstudio-admin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pwdEl.value, ...buildPayload() }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok) {
+            statusEl.textContent = 'Live control file updated on GitHub! Changes propagate within seconds.';
+            statusEl.className = 'form-status form-success visible';
+            setTimeout(loadCurrent, 1500);
+          } else {
+            statusEl.textContent = data.error || 'Update failed. Check password or Vercel env vars.';
+            statusEl.className = 'form-status form-error visible';
+          }
+        } catch (err) {
+          statusEl.textContent = 'Network error calling /api/formstudio-admin.';
+          statusEl.className = 'form-status form-error visible';
+        }
+      });
+
+      loadCurrent();
+    })();
+  </script>
+</body>
+</html>
