@@ -174,20 +174,40 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // ===== 5. HERO VIDEO AUTOPLAY & LOOP FALLBACK =====
-  document
-    .querySelectorAll('.hero-bg-layer video, .page-hero video')
-    .forEach((vid) => {
-      vid.muted = true;
-      vid.loop = true;
-      vid.playsInline = true;
-      const tryPlay = () => vid.play().catch(() => {});
-      vid.addEventListener('ended', () => {
-        vid.currentTime = 0;
-        tryPlay();
-      });
+  // ===== 5. OPTIMIZED FULL-PAGE VIDEO AUTOPLAY & BATTERY PAUSE =====
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bgVideos = document.querySelectorAll('.site-bg-media video, .hero-bg-layer video, .page-hero video');
+  bgVideos.forEach((vid) => {
+    vid.muted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    const tryPlay = () => {
+      if (!prefersReducedMotion && !document.hidden) {
+        vid.play().catch(() => {});
+      }
+    };
+    vid.addEventListener('ended', () => {
+      vid.currentTime = 0;
       tryPlay();
     });
+    if (prefersReducedMotion) {
+      vid.pause();
+    } else {
+      tryPlay();
+    }
+  });
+
+  if (bgVideos.length > 0 && !prefersReducedMotion) {
+    document.addEventListener('visibilitychange', () => {
+      bgVideos.forEach((vid) => {
+        if (document.hidden) {
+          vid.pause();
+        } else {
+          vid.play().catch(() => {});
+        }
+      });
+    });
+  }
 
   // ===== 6. PORTFOLIO CATEGORY FILTER =====
   window.filterProjects = function (category, triggerEl) {
