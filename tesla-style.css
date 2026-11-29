@@ -1213,6 +1213,52 @@ section {
   margin-bottom: 0;
 }
 
+.card-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.card-link p {
+  flex: 1;
+}
+
+.card-action-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  transition: transform 0.25s var(--ease-out), color 0.2s ease;
+}
+
+.card-link:hover .card-action-hint {
+  transform: translateX(4px);
+  color: #ffffff;
+}
+
+.prefill-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 12px;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  color: var(--text-light);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.prefill-banner strong {
+  color: var(--accent-cyan);
+}
+
 .service-checklist {
   list-style: none;
   margin-top: 1.25rem;

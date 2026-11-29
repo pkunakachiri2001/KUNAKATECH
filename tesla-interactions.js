@@ -473,4 +473,71 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // ===== 10. AUTO-PREFILL CONTACT FORM FROM SERVICE CARD CLICK =====
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    const params = new URLSearchParams(window.location.search);
+    const serviceKey = params.get('service');
+    const SERVICE_TEMPLATES = {
+      'web-development': {
+        label: 'Web Development',
+        subject: 'Web Development Project Inquiry',
+        message:
+          'Hello KUNAKA TECH,\n\nI am interested in your Web Development services (responsive website / full-stack web application). Please reach out so we can discuss scope, timeline, and pricing.\n\nBest regards,',
+      },
+      'ai-ml': {
+        label: 'AI & ML Solutions',
+        subject: 'AI & Machine Learning Solutions Inquiry',
+        message:
+          'Hello KUNAKA TECH,\n\nI would like to explore your AI & ML Solutions (workflow automation, custom AI assistant, or machine learning model integration) for our project. Please get in touch with next steps.\n\nBest regards,',
+      },
+      'cloud-hosting': {
+        label: 'Cloud & Hosting',
+        subject: 'Cloud & Hosting Infrastructure Inquiry',
+        message:
+          'Hello KUNAKA TECH,\n\nI am looking for scalable Cloud & Hosting solutions (AWS/Azure/GCP setup, CDN optimization, or managed hosting with 24/7 monitoring). Let us discuss how your team can help.\n\nBest regards,',
+      },
+      'mobile-apps': {
+        label: 'Mobile Applications',
+        subject: 'Mobile Application Development Inquiry',
+        message:
+          'Hello KUNAKA TECH,\n\nI am interested in building a Mobile Application (iOS / Android / cross-platform) with your engineering team. Please contact me to discuss our requirements and estimated timeline.\n\nBest regards,',
+      },
+      'security-compliance': {
+        label: 'Security & Compliance',
+        subject: 'Security & Compliance Inquiry',
+        message:
+          'Hello KUNAKA TECH,\n\nWe need assistance with Security & Compliance (authentication hardening, encryption, security audit, or GDPR-ready architecture). Please reach out to schedule a consultation.\n\nBest regards,',
+      },
+      'devops-automation': {
+        label: 'DevOps & Automation',
+        subject: 'DevOps & Automation Inquiry',
+        message:
+          'Hello KUNAKA TECH,\n\nI am interested in your DevOps & Automation services (CI/CD pipelines, Docker/Kubernetes orchestration, or infrastructure-as-code). Please let me know your availability to discuss.\n\nBest regards,',
+      },
+    };
+
+    const template = serviceKey && SERVICE_TEMPLATES[serviceKey];
+    if (template) {
+      const subjectEl = contactForm.querySelector('#subject');
+      const messageEl = contactForm.querySelector('#message');
+      const emailEl = contactForm.querySelector('#email');
+      const nameEl = contactForm.querySelector('#name');
+
+      if (subjectEl && !subjectEl.value) subjectEl.value = template.subject;
+      if (messageEl && !messageEl.value) messageEl.value = template.message;
+
+      const banner = document.createElement('div');
+      banner.className = 'prefill-banner';
+      banner.innerHTML = `<span>Pre-filled for <strong>${escapeHtml(template.label)}</strong> — just enter your name &amp; email and click <strong>Send Message</strong>.</span>`;
+      contactForm.parentElement?.insertBefore(banner, contactForm);
+
+      setTimeout(() => {
+        contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (nameEl) nameEl.focus();
+        else if (emailEl) emailEl.focus();
+      }, 250);
+    }
+  }
 });
