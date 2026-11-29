@@ -3,64 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0e27">
-  <meta name="description" content="Real-world case studies showcasing successful web development projects by Kunaka Tech. See proven results and client success stories.">
+  <meta name="theme-color" content="#050816">
+  <meta name="description" content="Real-world case studies showcasing successful web development, AI, and mobile projects delivered by KUNAKA TECH.">
   <meta name="author" content="KUNAKA TECH">
   <meta name="robots" content="index, follow">
-  <title>Case Studies | KUNAKA TECH - Web Development & AI Solutions</title>
-  <link rel="canonical" href="https://kunakatech.tech/case-studies.html" />
+  <title>Case Studies | KUNAKA TECH - Web Development &amp; AI Solutions</title>
+  <link rel="canonical" href="https://kunakatech.tech/case-studies.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tesla-style.css">
   <script src="mobile-menu.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon.png"> 
-  <link rel="apple-touch-icon" href="apple-touch-icon.png"> 
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <style>
-    .case-studies-container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
-    .case-studies-header { text-align: center; margin-bottom: 60px; }
-    .case-studies-header h1 { font-size: 3.5rem; background: linear-gradient(135deg, #00d9ff 0%, #a78bfa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
-    .case-study { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(0, 217, 255, 0.2); border-radius: 20px; padding: 40px; margin-bottom: 36px; }
-    .case-study-header { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 30px; align-items: start; }
-    .case-study h3 { font-size: 2rem; color: #00d9ff; margin-bottom: 12px; }
-    .case-study-client { color: rgba(255, 255, 255, 0.7); font-size: 1.05rem; margin-bottom: 18px; }
-    .case-study-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .meta-item { background: rgba(0, 217, 255, 0.05); border-left: 3px solid #00d9ff; padding: 14px; border-radius: 8px; }
-    .meta-label { color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin-bottom: 5px; }
-    .meta-value { color: #00d9ff; font-weight: 600; }
-    .case-study-content { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
-    .case-study-section h4 { color: #a78bfa; font-size: 1.2rem; margin-bottom: 15px; }
-    .case-study-section ul { list-style: none; padding: 0; }
-    .case-study-section li { color: rgba(255, 255, 255, 0.7); margin-bottom: 10px; padding-left: 22px; position: relative; }
-    .case-study-section li:before { content: '✓'; position: absolute; left: 0; color: #00d9ff; }
-    .results-highlight { background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(236, 72, 153, 0.1)); border-left: 4px solid #ec4899; padding: 18px; border-radius: 8px; margin-top: 20px; }
-    .results-highlight strong { color: #ec4899; }
-    .technologies { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .tech-tag { background: rgba(167, 139, 250, 0.1); border: 1px solid rgba(167, 139, 250, 0.3); color: #a78bfa; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
-    @media (max-width: 768px) { .case-study-header, .case-study-content { grid-template-columns: 1fr; } .case-studies-header h1 { font-size: 2.5rem; } .case-study { padding: 28px; } }
-  </style>
 </head>
 <body>
   <div id="scroll-progress"></div>
-  
+  <div class="mouse-trail" id="mouseTrail"></div>
+
   <nav role="navigation" aria-label="Main navigation">
     <div class="nav-container">
       <div class="nav-brand">
-        <a href="index.html" class="logo-link logo-only" title="KUNAKA TECH - Home">
-          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo" />
-          <span class="sr-only">KUNAKA TECH</span>
+        <a href="index.html" class="logo-link" title="KUNAKA TECH - Home">
+          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo">
+          <span class="brand-wordmark">KUNAKA<span>TECH</span></span>
         </a>
       </div>
       <ul id="primary-menu" class="nav-menu">
-        <li><a href="index.html" class="nav-link nav-home" title="Home - Start Page">🏠 Home</a></li>
-        <li><a href="services.html" class="nav-link" title="Our Services - Web, AI & Cloud Solutions">Services</a></li>
-        <li><a href="products.html" class="nav-link" title="Our Products - Featured Apps & Tools">Products</a></li>
-        <li><a href="portfolio.html" class="nav-link" title="Portfolio - Recent Projects">Portfolio</a></li>
-        <li><a href="about.html" class="nav-link" title="About KUNAKA TECH">About</a></li>
-        <li><a href="blog.html" class="nav-link" title="Blog - Articles & Insights">Blog</a></li>
-        <li><a href="case-studies.html" class="nav-link active" aria-current="page" title="Case Studies - Client Success Stories">Cases</a></li>
-        <li><a href="contact.html" class="nav-link nav-cta" title="Contact Us - Get Started Today"><span>📧 Contact</span></a></li>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="products.html" class="nav-link">Products</a></li>
+        <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="case-studies.html" class="nav-link active" aria-current="page">Cases</a></li>
+        <li><a href="contact.html" class="nav-link nav-cta">Start a Project</a></li>
       </ul>
       <button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation menu">
         <span></span>
@@ -70,90 +48,248 @@
     </div>
   </nav>
 
-  <main class="case-studies-container">
-    <div class="page-hero">
-      <div class="hero-video fullscreen">
-        <video autoplay muted loop playsinline preload="auto" poster="assets/case-studies-hero.jpg">
-          <source src="assets/service.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      <div class="hero-content">
-        <h1>Case Studies & Success Stories</h1>
-        <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.7); margin-top: 20px;">Real-world examples of successful projects delivered by Kunaka Tech</p>
-      </div>
+  <section class="page-hero">
+    <div class="hero-video">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/case-studies-hero.jpg">
+        <source src="assets/service.mp4" type="video/mp4">
+      </video>
     </div>
+    <div class="hero-content">
+      <span class="section-eyebrow">Client Outcomes</span>
+      <h1>Case Studies &amp; <span class="gradient-text">Success Stories</span></h1>
+      <p>Real-world engineering engagements showing how KUNAKA TECH solves complex business challenges with measurable results.</p>
+    </div>
+  </section>
 
+  <main class="case-studies-container">
     <article class="case-study" itemscope itemtype="https://schema.org/CreativeWork">
-      <div class="case-study-header"><div><h3 itemprop="name">E-Commerce Platform Transformation</h3><p class="case-study-client">📍 South Africa</p><p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">Complete redesign and modernization of an existing e-commerce platform with AI-powered recommendations</p></div><div class="case-study-meta"><div class="meta-item"><div class="meta-label">Project Duration</div><div class="meta-value">3 months</div></div><div class="meta-item"><div class="meta-label">Completion Date</div><div class="meta-value">March 2026</div></div></div></div>
-      <div class="case-study-content"><div class="case-study-section"><h4>Challenges</h4><ul><li>Outdated technology stack</li><li>Poor mobile experience</li><li>No personalization features</li><li>Slow page load times</li><li>Limited search functionality</li></ul></div><div class="case-study-section"><h4>Solutions Implemented</h4><ul><li>Migrated to modern tech stack (React, Node.js)</li><li>Implemented responsive design</li><li>Added AI product recommendations</li><li>Optimized performance (60% faster)</li><li>Deployed advanced search with filters</li></ul></div></div>
-      <div class="results-highlight"><strong>📊 Results:</strong> Significant improvements in conversion, reduced bounce rates, high mobile responsiveness, and measurable revenue gains for the client</div>
-      <div class="technologies"><span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Azure</span></div>
+      <div class="case-study-header">
+        <div>
+          <span class="project-badge">E-Commerce · AI</span>
+          <h3 itemprop="name">E-Commerce Platform Transformation</h3>
+          <p class="case-study-client">Region: South Africa</p>
+          <p style="margin-bottom: 0;">Complete redesign and architectural modernization of an existing retail platform with AI-powered product recommendations.</p>
+        </div>
+        <div class="case-study-meta">
+          <div class="meta-item">
+            <div class="meta-label">Duration</div>
+            <div class="meta-value">3 Months</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Delivered</div>
+            <div class="meta-value">March 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-study-content">
+        <div class="case-study-section">
+          <h4>Challenges</h4>
+          <ul>
+            <li>Legacy monolithic technology stack slowing releases</li>
+            <li>High bounce rate on mobile shopping sessions</li>
+            <li>No personalized product discovery</li>
+            <li>Slow page loads during seasonal traffic spikes</li>
+            <li>Limited catalog filtering and search relevance</li>
+          </ul>
+        </div>
+        <div class="case-study-section">
+          <h4>Solutions Implemented</h4>
+          <ul>
+            <li>Migrated to a modern React &amp; Node.js architecture</li>
+            <li>Engineered a mobile-first checkout experience</li>
+            <li>Integrated TensorFlow-powered product recommendations</li>
+            <li>Cut average page load times by 60%</li>
+            <li>Deployed faceted instant search with live filters</li>
+          </ul>
+        </div>
+      </div>
+      <div class="results-highlight">
+        <strong>Impact:</strong> Significant lift in mobile conversion, lower bounce rates, faster storefront responsiveness, and measurable revenue growth.
+      </div>
+      <div class="technologies">
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">TensorFlow</span>
+        <span class="tech-tag">MongoDB</span>
+        <span class="tech-tag">Azure</span>
+      </div>
     </article>
 
     <article class="case-study" itemscope itemtype="https://schema.org/CreativeWork">
-      <div class="case-study-header"><div><h3 itemprop="name">Corporate Website & Branding</h3><p class="case-study-client">📍 Germany</p><p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">Complete brand refresh with modern website redesign and SEO optimization</p></div><div class="case-study-meta"><div class="meta-item"><div class="meta-label">Project Duration</div><div class="meta-value">2 months</div></div><div class="meta-item"><div class="meta-label">Completion Date</div><div class="meta-value">April 2026</div></div></div></div>
-      <div class="case-study-content"><div class="case-study-section"><h4>Challenges</h4><ul><li>Outdated branding</li><li>Poor search rankings</li><li>Limited online presence</li><li>Difficult navigation</li><li>No lead generation system</li></ul></div><div class="case-study-section"><h4>Solutions Implemented</h4><ul><li>Modern brand identity design</li><li>SEO-optimized website</li><li>Intuitive navigation structure</li><li>Lead capture forms</li><li>Blog for content marketing</li></ul></div></div>
-      <div class="results-highlight"><strong>📊 Results:</strong> Strong improvements in search visibility, substantial organic traffic growth, steady qualified lead generation, and faster page speeds</div>
-      <div class="technologies"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span><span class="tech-tag">WordPress</span><span class="tech-tag">SEO</span></div>
+      <div class="case-study-header">
+        <div>
+          <span class="project-badge">Corporate · SEO</span>
+          <h3 itemprop="name">Corporate Website &amp; Brand Modernization</h3>
+          <p class="case-study-client">Region: Germany</p>
+          <p style="margin-bottom: 0;">End-to-end digital brand refresh paired with technical SEO architecture and high-converting lead capture.</p>
+        </div>
+        <div class="case-study-meta">
+          <div class="meta-item">
+            <div class="meta-label">Duration</div>
+            <div class="meta-value">2 Months</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Delivered</div>
+            <div class="meta-value">April 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-study-content">
+        <div class="case-study-section">
+          <h4>Challenges</h4>
+          <ul>
+            <li>Dated visual identity failing to reflect market authority</li>
+            <li>Low organic search rankings for core service terms</li>
+            <li>Fragmented navigation confusing prospective buyers</li>
+            <li>No structured lead generation or analytics funnel</li>
+          </ul>
+        </div>
+        <div class="case-study-section">
+          <h4>Solutions Implemented</h4>
+          <ul>
+            <li>Crafted a crisp, modern brand system and UI kit</li>
+            <li>Engineered semantic HTML &amp; JSON-LD structured SEO</li>
+            <li>Streamlined information architecture and navigation</li>
+            <li>Integrated conversion-optimized lead forms &amp; editorial blog</li>
+          </ul>
+        </div>
+      </div>
+      <div class="results-highlight">
+        <strong>Impact:</strong> Strong gains in organic search visibility, steady qualified inbound leads, and top-tier desktop and mobile page speeds.
+      </div>
+      <div class="technologies">
+        <span class="tech-tag">HTML5</span>
+        <span class="tech-tag">CSS3</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">CMS</span>
+        <span class="tech-tag">Technical SEO</span>
+      </div>
     </article>
 
     <article class="case-study" itemscope itemtype="https://schema.org/CreativeWork">
-      <div class="case-study-header"><div><h3 itemprop="name">Mobile App Development</h3><p class="case-study-client">📍 Zimbabwe</p><p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">Custom mobile app for logistics and supply chain management</p></div><div class="case-study-meta"><div class="meta-item"><div class="meta-label">Project Duration</div><div class="meta-value">4 months</div></div><div class="meta-item"><div class="meta-label">Completion Date</div><div class="meta-value">May 2026</div></div></div></div>
-      <div class="case-study-content"><div class="case-study-section"><h4>Challenges</h4><ul><li>Complex business logic</li><li>Real-time tracking needs</li><li>Multi-platform support</li><li>Offline functionality required</li><li>Integration with existing systems</li></ul></div><div class="case-study-section"><h4>Solutions Implemented</h4><ul><li>React Native cross-platform app</li><li>Real-time GPS tracking</li><li>Offline-first architecture</li><li>Backend API integration</li><li>User authentication & security</li></ul></div></div>
-      <div class="results-highlight"><strong>📊 Results:</strong> Widespread user adoption, excellent ratings, reliable on-time delivery, and meaningful operational savings for the organization</div>
-      <div class="technologies"><span class="tech-tag">React Native</span><span class="tech-tag">Node.js</span><span class="tech-tag">Firebase</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">AWS</span></div>
+      <div class="case-study-header">
+        <div>
+          <span class="project-badge">Mobile · Logistics</span>
+          <h3 itemprop="name">Logistics &amp; Supply Chain Mobile App</h3>
+          <p class="case-study-client">Region: Zimbabwe</p>
+          <p style="margin-bottom: 0;">Cross-platform mobile application built for real-time fleet visibility and offline-first field operations.</p>
+        </div>
+        <div class="case-study-meta">
+          <div class="meta-item">
+            <div class="meta-label">Duration</div>
+            <div class="meta-value">4 Months</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Delivered</div>
+            <div class="meta-value">May 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-study-content">
+        <div class="case-study-section">
+          <h4>Challenges</h4>
+          <ul>
+            <li>Complex multi-stop dispatch and delivery workflows</li>
+            <li>Unreliable cellular connectivity along rural routes</li>
+            <li>Need for both iOS and Android driver apps</li>
+            <li>Integration with existing enterprise ERP APIs</li>
+          </ul>
+        </div>
+        <div class="case-study-section">
+          <h4>Solutions Implemented</h4>
+          <ul>
+            <li>Built a React Native cross-platform mobile suite</li>
+            <li>Implemented real-time GPS tracking and route updates</li>
+            <li>Engineered offline-first local sync with conflict resolution</li>
+            <li>Secured backend APIs with role-based authentication</li>
+          </ul>
+        </div>
+      </div>
+      <div class="results-highlight">
+        <strong>Impact:</strong> Rapid driver adoption, improved on-time delivery tracking, and meaningful operational cost savings across the fleet.
+      </div>
+      <div class="technologies">
+        <span class="tech-tag">React Native</span>
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">Firebase</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">AWS</span>
+      </div>
     </article>
 
-    <section class="cta scroll-reveal"><h2>Have a Project in Mind?</h2><p>Let's discuss how we can help you achieve your goals.</p><a href="contact.html" class="btn btn-primary">Get in Touch</a></section>
+    <div class="cta scroll-reveal">
+      <h2>Have a Project in Mind?</h2>
+      <p>Let's talk about how KUNAKA TECH can deliver similar measurable results for your business.</p>
+      <a href="contact.html" class="btn btn-primary btn-large">
+        <span>Get in Touch</span>
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
   </main>
 
   <footer role="contentinfo" class="site-footer">
-    <div class="footer-inner">
-      <a href="index.html" class="footer-logo">KUNAKA TECH</a>
-      <div aria-label="Footer navigation" class="footer-nav"><a href="services.html">Services</a> · <a href="products.html">Products</a> · <a href="portfolio.html">Portfolio</a> · <a href="blog.html">Blog</a> · <a href="case-studies.html">Case Studies</a> · <a href="contact.html">Contact</a></div>
-      <address class="footer-contact"><a href="mailto:HRmanager@kunakatech.tech">HRmanager@kunakatech.tech</a><br><a href="tel:+917796787966">+91 7796787966</a></address>
-      <p>&copy; 2026 KUNAKA TECH. All rights reserved.</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">KUNAKA TECH</a>
+        <p>Engineering high-performance websites, AI systems, mobile applications, and cloud infrastructure for ambitious teams worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="blog.html">Blog &amp; Insights</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Services</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Start a Project</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address class="footer-contact">
+          <a href="mailto:HRmanager@kunakatech.tech">HRmanager@kunakatech.tech</a>
+          <a href="tel:+917796787966">+91 7796787966</a>
+          <span style="color: var(--text-muted); font-size: 0.85rem;">Harare, Zimbabwe · Global Remote</span>
+        </address>
+      </div>
     </div>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KUNAKA TECH","url":"https://kunakatech.tech/","logo":"https://kunakatech.tech/kunaka_tech_logo%20(3).png","email":"HRmanager@kunakatech.tech","telephone":"+917796787966"}</script>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KUNAKA TECH. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/kunaka-tech/" class="social-link" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/pkunakachiri2001" class="social-link" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://x.com/KunakaTech" class="social-link" target="_blank" rel="noreferrer">X</a>
+      </div>
+    </div>
   </footer>
 
-  <!-- Mouse Trail -->
-  <div class="mouse-trail" id="mouseTrail"></div>
-
-  <!-- AI Chat Bubble -->
-  <div class="ai-chat-bubble" onclick="openChatModal()">
-    <span>🤖 Need help? Ask the AI Engineer!</span>
-  </div>
-  <div id="chatModal" class="chat-modal">
-    <div class="chat-header">AI Engineer Chatbot <span onclick="closeChatModal()" style="cursor:pointer;">✖</span></div>
+  <button type="button" class="ai-chat-bubble" aria-label="Open AI Engineer chat assistant">
+    <span>Ask AI Engineer</span>
+  </button>
+  <div id="chatModal" class="chat-modal" role="dialog" aria-label="KUNAKA TECH AI Engineer Chatbot">
+    <div class="chat-header">
+      <span>KUNAKA AI Engineer</span>
+      <button type="button" id="chatCloseBtn" class="chat-close-btn" aria-label="Close chat">✕</button>
+    </div>
     <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-suggestions">
+      <button type="button" class="chat-chip">How long do projects take?</button>
+      <button type="button" class="chat-chip">Start a discovery call</button>
+    </div>
     <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off" />
-      <button onclick="sendChatMessage()">Send</button>
+      <input type="text" id="chatInput" placeholder="Ask about our case studies..." autocomplete="off">
+      <button type="button" id="chatSendBtn">Send</button>
     </div>
   </div>
 
-  <!-- Scripts for Animations and Interactions -->
-  <!-- neural-networks.js removed -->
-  <script>
-    // Ensure hero video loops and retries playback if needed
-    document.addEventListener('DOMContentLoaded', function(){
-      const vid = document.querySelector('.page-hero .hero-video.fullscreen video');
-      if (!vid) return;
-      try { vid.loop = true; } catch(e) {}
-      vid.addEventListener('ended', function(){ try { vid.currentTime = 0; vid.play(); } catch(e) {} });
-      vid.addEventListener('timeupdate', function(){ if (vid.duration && (vid.duration - vid.currentTime) < 0.35) { try { vid.currentTime = 0; vid.play(); } catch(e) {} } });
-      vid.addEventListener('error', function(){ try { vid.load(); vid.play().catch(()=>{}); } catch(e) {} });
-      setInterval(function(){ if (vid.paused && !vid.seeking) { vid.play().catch(()=>{}); } }, 2000);
-      vid.play().catch(()=>{ vid.muted = true; vid.play().catch(()=>{}); });
-    });
-  </script>
   <script src="chat-config.js"></script>
   <script src="tesla-interactions.js"></script>
-
-  
-
-  <!-- SEO and Professional Design Scripts -->
+  <script src="canvas-init.js"></script>
 </body>
 </html>

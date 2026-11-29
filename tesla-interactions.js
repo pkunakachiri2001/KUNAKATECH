@@ -1,15 +1,26 @@
 /* ============================================
-   KUNAKATECH - TESLA-INSPIRED INTERACTIONS
-   Smooth animations, scroll reveals, interactions
+   KUNAKA TECH — INTERACTIONS & UX ENGINE
+   Scroll reveals, spotlight cards, chatbot,
+   portfolio filter, forms, and video fallback
    ============================================ */
 
-document.addEventListener('DOMContentLoaded', function() {
+document.documentElement.classList.add('js-enabled');
+
+document.addEventListener('DOMContentLoaded', function () {
   const GROQ_MODEL = 'llama-3.1-8b-instant';
   const GEMINI_PROXY_URL = window.KUNAKA_CHAT_API_URL || '';
   const GROQ_API_KEY = window.KUNAKA_GROQ_API_KEY || '';
   const GROQ_API_URL = GROQ_API_KEY
     ? 'https://api.groq.com/openai/v1/chat/completions'
     : '';
+
+  const escapeHtml = (str) =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
 
   async function askGemini(promptText) {
     if (GEMINI_PROXY_URL) {
@@ -18,25 +29,26 @@ document.addEventListener('DOMContentLoaded', function() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           prompt: promptText,
-          systemPrompt: 'You are the KUNAKA TECH AI assistant. Answer naturally, helpfully, and concisely.',
+          systemPrompt:
+            'You are the KUNAKA TECH AI Engineer assistant. Answer naturally, helpfully, and concisely.',
           model: GROQ_MODEL,
         }),
       });
 
       if (!proxyResponse.ok) {
-        throw new Error(`Gemini proxy failed: ${proxyResponse.status}`);
+        throw new Error(`AI proxy failed: ${proxyResponse.status}`);
       }
 
       const proxyData = await proxyResponse.json();
       const proxyText = String(proxyData?.reply || '').trim();
       if (!proxyText) {
-        throw new Error('Gemini proxy returned an empty response');
+        throw new Error('AI proxy returned an empty response');
       }
       return proxyText;
     }
 
     if (!GROQ_API_KEY || !GROQ_API_URL) {
-      throw new Error('Groq is not configured');
+      throw new Error('AI service is not configured');
     }
 
     const response = await fetch(GROQ_API_URL, {
@@ -52,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function() {
         max_tokens: 512,
         top_p: 0.95,
         stream: false,
-      })
+      }),
     });
 
     if (!response.ok) {
@@ -68,334 +80,347 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   window.askGemini = askGemini;
-  
-  // ===== SCROLL REVEAL ANIMATION =====
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
 
-  const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
+  // ===== 1. NAVBAR SCROLL STATE, PROGRESS BAR & BACK-TO-TOP =====
+  const nav = document.querySelector('nav[aria-label="Main navigation"]');
+  const scrollProgressBar = document.getElementById('scroll-progress');
+
+  let backToTop = document.querySelector('.back-to-top');
+  if (!backToTop) {
+    backToTop = document.createElement('button');
+    backToTop.type = 'button';
+    backToTop.className = 'back-to-top';
+    backToTop.setAttribute('aria-label', 'Back to top');
+    backToTop.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>';
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  }, observerOptions);
-
-  // Observe all scroll-reveal elements
-  const revealElements = document.querySelectorAll('.card, .feature-item, .section-title p');
-  revealElements.forEach(element => {
-    element.classList.add('scroll-reveal');
-    observer.observe(element);
-  });
-
-  // ===== SMOOTH SCROLL NAVIGATION =====
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (href !== '#') {
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      }
-    });
-  });
-
-  // ===== PARALLAX SCROLL EFFECT =====
-  window.addEventListener('scroll', function() {
-    const scrolled = window.pageYOffset;
-    const parallax = document.querySelector('.hero::before');
-    if (parallax) {
-      parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
-    }
-  });
-
-  // ===== BUTTON HOVER RIPPLE EFFECT =====
-  const buttons = document.querySelectorAll('.btn');
-  buttons.forEach(button => {
-    button.addEventListener('mouseenter', function(e) {
-      const ripple = document.createElement('span');
-      const rect = this.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const x = e.clientX - rect.left - size / 2;
-      const y = e.clientY - rect.top - size / 2;
-      
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = x + 'px';
-      ripple.style.top = y + 'px';
-      ripple.classList.add('ripple');
-      
-      this.appendChild(ripple);
-      
-      setTimeout(() => ripple.remove(), 600);
-    });
-  });
-
-  // ===== NAVIGATION ACTIVE STATE =====
-  window.addEventListener('scroll', function() {
-    let current = '';
-    const sections = document.querySelectorAll('section');
-    
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-      if (pageYOffset >= sectionTop - 200) {
-        current = section.getAttribute('id');
-      }
-    });
-
-    document.querySelectorAll('nav a').forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href').substring(1) === current) {
-        link.classList.add('active');
-      }
-    });
-  });
-
-  // ===== HEADER SHADOW ON SCROLL =====
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', function() {
-    if (window.pageYOffset > 50) {
-      nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.8)';
-    } else {
-      nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.5)';
-    }
-  });
-
-  // ===== CARD HOVER EFFECT =====
-  const cards = document.querySelectorAll('.card');
-  cards.forEach(card => {
-    card.addEventListener('mousemove', function(e) {
-      const rect = this.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      
-      const rotateX = (y - centerY) / 10;
-      const rotateY = (centerX - x) / 10;
-      
-      this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
-    });
-
-    card.addEventListener('mouseleave', function() {
-      this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-    });
-  });
-
-  // ===== LAZY LOAD IMAGES =====
-  if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          img.src = img.dataset.src;
-          img.classList.add('loaded');
-          observer.unobserve(img);
-        }
-      });
-    });
-
-    document.querySelectorAll('img[data-src]').forEach(img => {
-      imageObserver.observe(img);
-    });
+    document.body.appendChild(backToTop);
   }
 
-  // ===== FORM SUBMISSION (FORMSPREE) =====
-  const contactForms = document.querySelectorAll('form.contact-form, form[action*="formspree.io"]');
-  contactForms.forEach(form => {
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
+  const onScroll = () => {
+    const y = window.scrollY || window.pageYOffset;
+    if (nav) {
+      nav.classList.toggle('scrolled', y > 24);
+    }
+    if (backToTop) {
+      backToTop.classList.toggle('visible', y > 520);
+    }
+    if (scrollProgressBar) {
+      const maxScroll =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const pct = maxScroll > 0 ? Math.min(100, (y / maxScroll) * 100) : 0;
+      scrollProgressBar.style.width = `${pct}%`;
+    }
+  };
 
-      const inputs = this.querySelectorAll('input, textarea');
-      let isValid = true;
-      inputs.forEach(input => {
-        if (input.type === 'hidden' || input.classList.contains('honeypot')) return;
-        if (!input.value.trim()) {
-          input.classList.add('error');
-          isValid = false;
-        } else {
-          input.classList.remove('error');
-        }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ===== 2. SCROLL REVEAL (STAGGERED) =====
+  const revealSelector =
+    '.scroll-reveal, .card, .glass-card, .stat-card, .tech-category, .portfolio-item, .blog-card, .case-study';
+  const revealNodes = document.querySelectorAll(revealSelector);
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${Math.min(idx * 55, 280)}ms`;
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    revealNodes.forEach((el) => {
+      el.classList.add('scroll-reveal');
+      revealObserver.observe(el);
+    });
+  } else {
+    revealNodes.forEach((el) => el.classList.add('visible'));
+  }
+
+  // ===== 3. CURSOR SPOTLIGHT ON CARDS =====
+  const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+  if (!isCoarse) {
+    document
+      .querySelectorAll('.card, .glass-card, .showcase-card')
+      .forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
       });
+  }
 
-      if (!isValid) {
-        const status = this.querySelector('.form-status');
+  // ===== 4. SMOOTH SCROLL FOR HASH LINKS =====
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (href && href.length > 1) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  // ===== 5. HERO VIDEO AUTOPLAY & LOOP FALLBACK =====
+  document
+    .querySelectorAll('.hero-bg-layer video, .page-hero video')
+    .forEach((vid) => {
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      const tryPlay = () => vid.play().catch(() => {});
+      vid.addEventListener('ended', () => {
+        vid.currentTime = 0;
+        tryPlay();
+      });
+      tryPlay();
+    });
+
+  // ===== 6. PORTFOLIO CATEGORY FILTER =====
+  window.filterProjects = function (category, triggerEl) {
+    const items = document.querySelectorAll('.portfolio-item');
+    const buttons = document.querySelectorAll('.filter-btn');
+
+    buttons.forEach((btn) => {
+      const btnCat = btn.dataset.category;
+      const isMatch = triggerEl ? btn === triggerEl : btnCat === category;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    items.forEach((item) => {
+      const itemCat = item.getAttribute('data-category');
+      const show = category === 'all' || itemCat === category;
+      item.classList.toggle('hidden', !show);
+      if (show) {
+        item.classList.add('visible');
+      }
+    });
+  };
+
+  document.querySelectorAll('.filter-btn[data-category]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.filterProjects(btn.dataset.category, btn);
+    });
+  });
+
+  // ===== 7. CONTACT FORM SUBMISSION (FORMSPREE) =====
+  const contactForms = document.querySelectorAll(
+    'form.contact-form, form[action*="formspree.io"]'
+  );
+  contactForms.forEach((form) => {
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const status = form.querySelector('.form-status');
+      const submitBtn = form.querySelector('[type="submit"]');
+
+      const hp = form.querySelector('input[name="hp"], .honeypot');
+      if (hp && hp.value.trim() !== '') {
         if (status) {
-          status.textContent = 'Please fill in all required fields.';
-          status.classList.remove('sr-only');
-          status.classList.add('visible', 'form-error');
+          status.textContent = 'Submission blocked.';
+          status.className = 'form-status form-error visible';
         }
         return;
       }
 
-      const status = this.querySelector('.form-status');
+      const requiredFields = form.querySelectorAll('[required]');
+      let isValid = true;
+      requiredFields.forEach((field) => {
+        if (!field.value.trim()) {
+          field.classList.add('error');
+          isValid = false;
+        } else {
+          field.classList.remove('error');
+        }
+      });
+
+      if (!isValid) {
+        if (status) {
+          status.textContent = 'Please fill in all required fields.';
+          status.className = 'form-status form-error visible';
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Sending...';
+      }
+
       if (status) {
-        status.textContent = 'Sending message...';
-        status.classList.remove('sr-only', 'form-success', 'form-error');
-        status.classList.add('visible');
+        status.textContent = 'Sending your message...';
+        status.className = 'form-status visible';
       }
 
       try {
-        const response = await fetch(this.action, {
-          method: this.method || 'POST',
-          headers: {
-            Accept: 'application/json'
-          },
-          body: new FormData(this)
+        const response = await fetch(form.action, {
+          method: form.method || 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
         });
 
         if (response.ok) {
-          this.reset();
+          form.reset();
           if (status) {
-            status.textContent = 'Message sent successfully. We will reply soon.';
-            status.classList.remove('form-error');
-            status.classList.add('form-success');
+            status.textContent =
+              'Thank you! Your message has been sent. We will reply within 24 business hours.';
+            status.className = 'form-status form-success visible';
           }
         } else {
-          const errorText = 'Unable to send message right now. Please try again later.';
           if (status) {
-            status.textContent = errorText;
-            status.classList.remove('form-success');
-            status.classList.add('form-error');
+            status.textContent =
+              'Unable to send message right now. Please try again or email HRmanager@kunakatech.tech.';
+            status.className = 'form-status form-error visible';
           }
         }
-      } catch (error) {
+      } catch (err) {
         if (status) {
-          status.textContent = 'Network error while sending. Please try again.';
-          status.classList.remove('form-success');
-          status.classList.add('form-error');
+          status.textContent =
+            'Network error while sending. Please check your connection and try again.';
+          status.className = 'form-status form-error visible';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent =
+            submitBtn.dataset.originalText || 'Send Message';
         }
       }
     });
   });
 
-  // ===== MOBILE MENU TOGGLE (Managed by mobile-menu.js) =====
-
-  // ===== COUNTER ANIMATION =====
-  const counters = document.querySelectorAll('[data-target]');
-  counters.forEach(counter => {
-    const target = parseInt(counter.dataset.target, 10);
-    if (Number.isNaN(target) || target <= 0) return;
-
-    const animateCounter = () => {
-      let current = 0;
-      const increment = Math.max(1, Math.ceil(target / 100));
-
-      const updateCounter = () => {
-        current += increment;
-        if (current < target) {
-          counter.textContent = `${current}+`;
-          window.setTimeout(updateCounter, 50);
-        } else {
-          counter.textContent = `${target}+`;
-        }
-      };
-
-      updateCounter();
-    };
-
-    const counterObserver = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        animateCounter();
-        counterObserver.unobserve(counter);
-      }
-    });
-
-    counterObserver.observe(counter);
-  });
-
-  // ===== CHATBOT WIRING =====
+  // ===== 8. AI ENGINEER CHATBOT =====
   const GEMINI_SYSTEM_PROMPT = [
-    'You are the KUNAKA TECH AI assistant.',
+    'You are the KUNAKA TECH AI Engineer assistant.',
+    'KUNAKA TECH builds high-performance web applications, AI/ML solutions, mobile apps (including vidpana and AI Homework Solver), cloud infrastructure, and SEO solutions, headquartered in Harare, Zimbabwe and serving clients globally.',
+    'Contact email: HRmanager@kunakatech.tech, phone: +91 7796787966.',
     'Answer naturally, helpfully, and concisely.',
-    'Use the company website context when relevant, but otherwise do your best to answer user questions.',
-    'Do not refuse to answer except when the user explicitly requests illegal, dangerous, or harmful instructions — in that case refuse briefly and offer a safe alternative or safer guidance.'
   ].join(' ');
 
-  window.openChatModal = function() {
-    const modal = document.getElementById('chatModal');
-    if (modal) modal.classList.add('active');
+  const modal = document.getElementById('chatModal');
+  const bubble = document.querySelector('.ai-chat-bubble');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+
+  const initChatGreeting = () => {
+    if (!chatMessages || chatMessages.dataset.initialized === 'true') return;
+    chatMessages.dataset.initialized = 'true';
+    const welcome = document.createElement('div');
+    welcome.className = 'chat-msg ai';
+    welcome.textContent =
+      'Hi! I am the KUNAKA TECH AI Engineer. Ask me about our web, AI, cloud services, or how to start your project.';
+    chatMessages.appendChild(welcome);
   };
 
-  window.closeChatModal = function() {
-    const modal = document.getElementById('chatModal');
+  window.openChatModal = function () {
+    if (!modal) return;
+    initChatGreeting();
+    modal.classList.add('active');
+    if (chatInput) setTimeout(() => chatInput.focus(), 200);
+  };
+
+  window.closeChatModal = function () {
     if (modal) modal.classList.remove('active');
   };
 
-  window.sendChatMessage = async function() {
-    const input = document.getElementById('chatInput');
-    const chatMessages = document.getElementById('chatMessages');
-    if (!input || !chatMessages) return;
+  window.sendChatMessage = async function (presetText) {
+    if (!chatInput || !chatMessages) return;
+    initChatGreeting();
 
-    const userMsg = input.value.trim();
+    const userMsg = (typeof presetText === 'string' ? presetText : chatInput.value).trim();
     if (!userMsg) return;
 
-    const appendChatMessage = (sender, text) => {
-      const msgDiv = document.createElement('div');
-      msgDiv.innerHTML = `<b>${sender}:</b> ${text}`;
-      chatMessages.appendChild(msgDiv);
+    const appendBubble = (role, text, isHtml = false) => {
+      const div = document.createElement('div');
+      div.className = `chat-msg ${role}`;
+      if (isHtml) {
+        div.innerHTML = text;
+      } else {
+        div.textContent = text;
+      }
+      chatMessages.appendChild(div);
       chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
     };
 
-    appendChatMessage('You', userMsg);
-    input.value = '';
-    const thinkingNode = document.createElement('div');
-    thinkingNode.innerHTML = '<b>AI:</b> Thinking...';
-    chatMessages.appendChild(thinkingNode);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    appendBubble('user', userMsg);
+    chatInput.value = '';
+
+    const thinkingNode = appendBubble('ai', 'Thinking...');
 
     try {
-      const reply = await window.askGemini(`${GEMINI_SYSTEM_PROMPT}\n\nUser: ${userMsg}`);
+      const reply = await window.askGemini(
+        `${GEMINI_SYSTEM_PROMPT}\n\nUser: ${userMsg}`
+      );
       thinkingNode.remove();
-      appendChatMessage('AI', reply.replace(/\n/g, '<br>'));
+      appendBubble('ai', escapeHtml(reply).replace(/\n/g, '<br>'), true);
     } catch (error) {
       thinkingNode.remove();
-      appendChatMessage('AI', 'Sorry, I could not reach the AI service right now. Please try again in a moment.');
-      console.error('Gemini chat error:', error);
+      appendBubble(
+        'ai',
+        'I could not reach the live AI service right now. You can reach our engineering team directly at HRmanager@kunakatech.tech or via the Contact page.'
+      );
+      console.error('AI chat error:', error);
     }
   };
 
-  (function(){
-    const bubble = document.querySelector('.ai-chat-bubble');
-    const closeBtn = document.getElementById('chatCloseBtn');
-    const sendBtn = document.getElementById('chatSendBtn');
-    const input = document.getElementById('chatInput');
-
-    if (bubble) bubble.addEventListener('click', window.openChatModal);
-    if (closeBtn) closeBtn.addEventListener('click', window.closeChatModal);
-    if (sendBtn) sendBtn.addEventListener('click', window.sendChatMessage);
-    if (input) {
-      input.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') window.sendChatMessage();
-      });
-    }
-  })();
-
-  // ===== SCROLL PROGRESS BAR =====
-  const scrollProgressBar = document.getElementById('scroll-progress');
-  if (scrollProgressBar) {
-    const updateScrollProgress = () => {
-      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (window.scrollY / windowHeight) * 100;
-      scrollProgressBar.style.width = scrolled + '%';
-    };
-
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    // Initialize on load
-    updateScrollProgress();
+  if (bubble) {
+    bubble.removeAttribute('onclick');
+    bubble.addEventListener('click', () => {
+      if (modal && modal.classList.contains('active')) {
+        window.closeChatModal();
+      } else {
+        window.openChatModal();
+      }
+    });
   }
 
-  console.log('✓ KUNAKATECH Tesla-inspired interactions loaded');
+  const closeBtn = document.getElementById('chatCloseBtn') || modal?.querySelector('.chat-close-btn');
+  if (closeBtn) {
+    closeBtn.removeAttribute('onclick');
+    closeBtn.addEventListener('click', window.closeChatModal);
+  }
+
+  const sendBtn = document.getElementById('chatSendBtn') || modal?.querySelector('.chat-input-row button');
+  if (sendBtn) {
+    sendBtn.removeAttribute('onclick');
+    sendBtn.addEventListener('click', () => window.sendChatMessage());
+  }
+
+  if (chatInput) {
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') window.sendChatMessage();
+    });
+  }
+
+  document.querySelectorAll('.chat-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      window.sendChatMessage(chip.textContent);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      window.closeChatModal();
+      const articleModal = document.getElementById('articleModalBackdrop');
+      if (articleModal) articleModal.classList.remove('active');
+    }
+  });
 });
-
-// Ripple and error styles moved to tesla-style.css
-

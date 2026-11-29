@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
-  // Inject dynamic backdrop overlay if not present
   let backdrop = document.querySelector('.nav-backdrop');
   if (!backdrop) {
     backdrop = document.createElement('div');
@@ -20,11 +19,13 @@ document.addEventListener('DOMContentLoaded', function () {
     navMenu.classList.toggle('active', isOpen);
     backdrop.classList.toggle('active', isOpen);
     menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    
-    // Prevent body scroll when menu is open
+
     if (isOpen) {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = 'hidden';
-      document.body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`; // prevent layout shift
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
     } else {
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
@@ -42,32 +43,40 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // Close when clicking outside on the blurred backdrop
   backdrop.addEventListener('click', function () {
     setMenuState(false);
   });
 
-  // Swipe-to-Close Gestures (Swipe Right to dismiss the right-drawer)
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+      setMenuState(false);
+      menuToggle.focus();
+    }
+  });
+
   let touchStartX = 0;
   let touchStartY = 0;
 
-  navMenu.addEventListener('touchstart', function (e) {
-    touchStartX = e.changedTouches[0].clientX;
-    touchStartY = e.changedTouches[0].clientY;
-  }, { passive: true });
+  navMenu.addEventListener(
+    'touchstart',
+    function (e) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    },
+    { passive: true }
+  );
 
-  navMenu.addEventListener('touchend', function (e) {
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchEndY = e.changedTouches[0].clientY;
-    
-    const diffX = touchEndX - touchStartX;
-    const diffY = touchEndY - touchStartY;
-    
-    // Trigger close if swiped right by more than 60px and horizontal movement is dominant
-    if (diffX > 60 && Math.abs(diffX) > Math.abs(diffY)) {
-      setMenuState(false);
-    }
-  }, { passive: true });
+  navMenu.addEventListener(
+    'touchend',
+    function (e) {
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      const diffY = e.changedTouches[0].clientY - touchStartY;
+      if (diffX > 60 && Math.abs(diffX) > Math.abs(diffY)) {
+        setMenuState(false);
+      }
+    },
+    { passive: true }
+  );
 
   window.addEventListener('resize', function () {
     if (window.innerWidth > 980) {
