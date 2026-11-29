@@ -19,12 +19,15 @@
   <meta property="og:description" content="Professional website design, AI solutions, and hosting services from Zimbabwe. Serving clients across Africa and globally.">
   <meta property="og:url" content="https://kunakatech.tech/services.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KUNAKA TECH">
+  <meta property="og:locale" content="en_ZW">
   <meta property="og:image" content="https://kunakatech.tech/kunaka_tech_logo%20(3).png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Web Development Services Zimbabwe | KUNAKA TECH">
-  <meta name="twitter:description" content="Professional web design and development services from Zimbabwe">
+  <meta name="twitter:description" content="Professional web design, AI consulting, and cloud hosting services from Zimbabwe.">
+  <meta name="twitter:image" content="https://kunakatech.tech/kunaka_tech_logo%20(3).png">
   <meta name="geo.region" content="ZW">
-  <meta name="geo.placename" content="Zimbabwe, Africa">
+  <meta name="geo.placename" content="Harare, Zimbabwe">
   <meta name="language" content="English">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +37,33 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "serviceType": "Web Development, AI Consulting & Cloud Hosting",
+        "provider": {
+          "@type": "Organization",
+          "name": "KUNAKA TECH",
+          "url": "https://kunakatech.tech/"
+        },
+        "areaServed": ["ZW", "ZA", "ZM", "IN", "DE", "GB"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kunakatech.tech/"},
+          {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://kunakatech.tech/services.html"}
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#services-hero" class="skip-link">Skip to main content</a>
   <div id="scroll-progress"></div>
   <div class="mouse-trail" id="mouseTrail"></div>
 
@@ -43,7 +71,7 @@
     <div class="nav-container">
       <div class="nav-brand">
         <a href="index.html" class="logo-link" title="KUNAKA TECH - Home">
-          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo">
+          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo" width="42" height="42" decoding="async">
           <span class="brand-wordmark">KUNAKA<span>TECH</span></span>
         </a>
       </div>
@@ -312,8 +340,8 @@
     </div>
   </div>
 
-  <script src="chat-config.js"></script>
-  <script src="tesla-interactions.js"></script>
-  <script src="canvas-init.js"></script>
+  <script src="chat-config.js" defer></script>
+  <script src="tesla-interactions.js" defer></script>
+  <script src="canvas-init.js" defer></script>
 </body>
 </html>

@@ -43,26 +43,48 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "KUNAKA TECH",
-    "url": "https://kunakatech.tech/",
-    "logo": "https://kunakatech.tech/kunaka_tech_logo%20(3).png",
-    "email": "HRmanager@kunakatech.tech",
-    "telephone": "+917796787966",
-    "sameAs": [
-      "https://x.com/KunakaTech",
-      "https://www.linkedin.com/company/kunaka-tech/",
-      "https://www.facebook.com/profile.php?id=61590330900895"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kunakatech.tech/#website",
+        "url": "https://kunakatech.tech/",
+        "name": "KUNAKA TECH",
+        "description": "Web Development, AI, SEO & Cloud Solutions in Zimbabwe and Worldwide",
+        "inLanguage": "en"
+      },
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://kunakatech.tech/#organization",
+        "name": "KUNAKA TECH",
+        "url": "https://kunakatech.tech/",
+        "logo": "https://kunakatech.tech/kunaka_tech_logo%20(3).png",
+        "image": "https://kunakatech.tech/kunaka_tech_logo%20(3).png",
+        "email": "HRmanager@kunakatech.tech",
+        "telephone": "+917796787966",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Harare",
+          "addressCountry": "ZW"
+        },
+        "areaServed": ["ZW", "ZA", "ZM", "IN", "DE", "GB"],
+        "sameAs": [
+          "https://x.com/KunakaTech",
+          "https://www.linkedin.com/company/kunaka-tech/",
+          "https://www.facebook.com/profile.php?id=61590330900895",
+          "https://github.com/pkunakachiri2001"
+        ]
+      }
     ]
   }
   </script>
 </head>
 <body>
+  <a href="#home" class="skip-link">Skip to main content</a>
   <nav role="navigation" aria-label="Main navigation">
     <div class="nav-container">
       <div class="nav-brand">
         <a href="index.html" class="logo-link" title="KUNAKA TECH - Home">
-          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo">
+          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo" width="42" height="42" decoding="async">
           <span class="brand-wordmark">KUNAKA<span>TECH</span></span>
         </a>
       </div>
@@ -206,7 +228,7 @@
               <span class="proof-window-url">docs.google.com/forms · Live Output</span>
             </div>
             <div class="proof-window-img-wrap">
-              <img src="assets/form-studio-proof.png" alt="KunakaTech Form Studio live demo output showing 617 recorded responses in Google Forms" loading="lazy">
+              <img src="assets/form-studio-proof.png" alt="KunakaTech Form Studio live demo output showing 617 recorded responses in Google Forms" width="874" height="300" loading="lazy" decoding="async">
             </div>
             <div class="proof-caption">
               <span>Click to Download on Products Page →</span>
@@ -560,8 +582,8 @@
     </div>
   </div>
 
-  <script src="chat-config.js"></script>
-  <script src="tesla-interactions.js"></script>
-  <script src="canvas-init.js"></script>
+  <script src="chat-config.js" defer></script>
+  <script src="tesla-interactions.js" defer></script>
+  <script src="canvas-init.js" defer></script>
 </body>
 </html>

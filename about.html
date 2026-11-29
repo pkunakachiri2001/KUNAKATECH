@@ -31,19 +31,38 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "KUNAKA TECH",
-    "email": "HRmanager@kunakatech.tech",
-    "url": "https://kunakatech.tech/",
-    "sameAs": [
-      "https://x.com/KunakaTech",
-      "https://www.linkedin.com/company/kunaka-tech/",
-      "https://www.facebook.com/profile.php?id=61590330900895"
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "name": "About KUNAKA TECH",
+        "url": "https://kunakatech.tech/about.html",
+        "mainEntity": {
+          "@type": "Organization",
+          "name": "KUNAKA TECH",
+          "email": "HRmanager@kunakatech.tech",
+          "telephone": "+917796787966",
+          "url": "https://kunakatech.tech/",
+          "sameAs": [
+            "https://x.com/KunakaTech",
+            "https://www.linkedin.com/company/kunaka-tech/",
+            "https://www.facebook.com/profile.php?id=61590330900895",
+            "https://github.com/pkunakachiri2001"
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kunakatech.tech/"},
+          {"@type": "ListItem", "position": 2, "name": "About", "item": "https://kunakatech.tech/about.html"}
+        ]
+      }
     ]
   }
   </script>
 </head>
 <body>
+  <a href="#about-hero" class="skip-link">Skip to main content</a>
   <div id="scroll-progress"></div>
   <div class="mouse-trail" id="mouseTrail"></div>
 
@@ -51,7 +70,7 @@
     <div class="nav-container">
       <div class="nav-brand">
         <a href="index.html" class="logo-link" title="KUNAKA TECH - Home">
-          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo">
+          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo" width="42" height="42" decoding="async">
           <span class="brand-wordmark">KUNAKA<span>TECH</span></span>
         </a>
       </div>
@@ -281,8 +300,8 @@
     </div>
   </div>
 
-  <script src="chat-config.js"></script>
-  <script src="tesla-interactions.js"></script>
-  <script src="canvas-init.js"></script>
+  <script src="chat-config.js" defer></script>
+  <script src="tesla-interactions.js" defer></script>
+  <script src="canvas-init.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin-control.html
+Disallow: /api/
 
 Sitemap: https://kunakatech.tech/sitemap.xml

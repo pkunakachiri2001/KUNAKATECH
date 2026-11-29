@@ -6,9 +6,20 @@
   <meta name="theme-color" content="#050816">
   <meta name="description" content="Expert insights on web development, AI solutions, cloud engineering, and SEO from KUNAKA TECH.">
   <meta name="author" content="KUNAKA TECH">
-  <meta name="robots" content="index, follow">
-  <title>Blog &amp; Insights | KUNAKA TECH</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <title>Blog &amp; Technical Guides | KUNAKA TECH — Web, AI &amp; Cloud Insights</title>
   <link rel="canonical" href="https://kunakatech.tech/blog.html">
+  <meta property="og:title" content="Blog & Technical Guides | KUNAKA TECH">
+  <meta property="og:description" content="In-depth engineering articles on responsive web development, AI SEO, LLM architecture, Azure cloud, and Web3.">
+  <meta property="og:url" content="https://kunakatech.tech/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KUNAKA TECH">
+  <meta property="og:locale" content="en_ZW">
+  <meta property="og:image" content="https://kunakatech.tech/kunaka_tech_logo%20(3).png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog & Technical Guides | KUNAKA TECH">
+  <meta name="twitter:description" content="Expert insights on web development, AI solutions, cloud engineering, and SEO.">
+  <meta name="twitter:image" content="https://kunakatech.tech/kunaka_tech_logo%20(3).png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -20,15 +31,27 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "KUNAKA TECH Blog",
-    "description": "Expert insights on web development, AI, and software engineering",
-    "url": "https://kunakatech.tech/blog.html",
-    "author": {"@type": "Organization", "name": "KUNAKA TECH", "url": "https://kunakatech.tech/about.html"}
+    "@graph": [
+      {
+        "@type": "Blog",
+        "name": "KUNAKA TECH Blog",
+        "description": "Expert insights on web development, AI, and software engineering",
+        "url": "https://kunakatech.tech/blog.html",
+        "publisher": {"@type": "Organization", "name": "KUNAKA TECH", "url": "https://kunakatech.tech/"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kunakatech.tech/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kunakatech.tech/blog.html"}
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="scroll-progress"></div>
   <div class="mouse-trail" id="mouseTrail"></div>
 
@@ -36,7 +59,7 @@
     <div class="nav-container">
       <div class="nav-brand">
         <a href="index.html" class="logo-link" title="KUNAKA TECH - Home">
-          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo">
+          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo" width="42" height="42" decoding="async">
           <span class="brand-wordmark">KUNAKA<span>TECH</span></span>
         </a>
       </div>
@@ -72,7 +95,7 @@
     </div>
   </section>
 
-  <main class="blog-container">
+  <main class="blog-container" id="main-content">
     <div class="author-info-section scroll-reveal">
       <h2>Written by KUNAKA TECH Engineers</h2>
       <div class="author-bio">
@@ -231,9 +254,9 @@
     </div>
   </div>
 
-  <script src="chat-config.js"></script>
-  <script src="tesla-interactions.js"></script>
-  <script src="canvas-init.js"></script>
+  <script src="chat-config.js" defer></script>
+  <script src="tesla-interactions.js" defer></script>
+  <script src="canvas-init.js" defer></script>
   <script>
     (function () {
       const ARTICLES = {
