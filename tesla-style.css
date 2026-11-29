@@ -1029,10 +1029,10 @@ section {
 .spotlight-banner {
   position: relative;
   display: grid;
-  grid-template-columns: 1.35fr auto;
-  gap: 2rem;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 2.25rem;
   align-items: center;
-  padding: 2.25rem 2.5rem;
+  padding: 2.35rem 2.5rem;
   border-radius: 26px;
   background:
     radial-gradient(ellipse 60% 80% at 10% 20%, rgba(0, 229, 255, 0.18), transparent 60%),
@@ -1052,26 +1052,100 @@ section {
 .spotlight-copy p {
   color: var(--text-secondary);
   margin-bottom: 1rem;
-  max-width: 680px;
+  max-width: 640px;
 }
 
 .spotlight-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .spotlight-cta {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
 }
 
 .spotlight-cta small {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text-muted);
+}
+
+.spotlight-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.proof-window {
+  background: rgba(8, 13, 30, 0.92);
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(0, 229, 255, 0.16);
+  transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.proof-window:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.75), 0 0 42px rgba(0, 229, 255, 0.26);
+}
+
+.proof-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem;
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.proof-window-url {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.proof-window-img-wrap {
+  padding: 0.65rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 229, 255, 0.03));
+}
+
+.proof-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.proof-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 0.95rem;
+  background: rgba(16, 185, 129, 0.09);
+  border-top: 1px solid rgba(16, 185, 129, 0.24);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.proof-caption strong {
+  color: #34d399;
+  font-family: var(--font-mono);
 }
 
 .card,
