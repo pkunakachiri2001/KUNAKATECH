@@ -421,6 +421,56 @@ document.addEventListener('DOMContentLoaded', function () {
       window.closeChatModal();
       const articleModal = document.getElementById('articleModalBackdrop');
       if (articleModal) articleModal.classList.remove('active');
+      const lockedModal = document.getElementById('lockedModalBackdrop');
+      if (lockedModal) lockedModal.classList.remove('active');
     }
   });
+
+  // ===== 9. LOCKED PROJECT MODAL =====
+  const lockedTriggers = document.querySelectorAll('[data-locked-project]');
+  if (lockedTriggers.length > 0) {
+    let lockedBackdrop = document.getElementById('lockedModalBackdrop');
+    if (!lockedBackdrop) {
+      lockedBackdrop = document.createElement('div');
+      lockedBackdrop.id = 'lockedModalBackdrop';
+      lockedBackdrop.className = 'locked-modal-backdrop';
+      lockedBackdrop.setAttribute('role', 'dialog');
+      lockedBackdrop.setAttribute('aria-modal', 'true');
+      lockedBackdrop.setAttribute('aria-labelledby', 'lockedModalTitle');
+      lockedBackdrop.innerHTML = [
+        '<div class="locked-modal">',
+        '  <div class="locked-modal-icon" aria-hidden="true">',
+        '    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+        '  </div>',
+        '  <span id="lockedModalProject" class="locked-modal-project"></span>',
+        '  <h3 id="lockedModalTitle">This Project Is Locked</h3>',
+        '  <p>This project is currently locked for private access, client confidentiality, or active maintenance. Reach out to KUNAKA TECH to request a live demo or authorized access.</p>',
+        '  <div class="locked-modal-actions">',
+        '    <a href="contact.html" class="btn btn-primary">Request Access →</a>',
+        '    <button type="button" id="lockedModalClose" class="btn btn-ghost">Close</button>',
+        '  </div>',
+        '</div>',
+      ].join('');
+      document.body.appendChild(lockedBackdrop);
+    }
+
+    const projectBadge = document.getElementById('lockedModalProject');
+    const closeLocked = () => lockedBackdrop.classList.remove('active');
+
+    document
+      .getElementById('lockedModalClose')
+      ?.addEventListener('click', closeLocked);
+    lockedBackdrop.addEventListener('click', (e) => {
+      if (e.target === lockedBackdrop) closeLocked();
+    });
+
+    lockedTriggers.forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const name = el.getAttribute('data-locked-project') || 'Selected Project';
+        if (projectBadge) projectBadge.textContent = name;
+        lockedBackdrop.classList.add('active');
+      });
+    });
+  }
 });
