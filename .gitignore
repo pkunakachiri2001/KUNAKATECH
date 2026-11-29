@@ -1,1 +1,4 @@
 .vercel
+
+# Form Studio local runtime configs
+formapp/configs/
