@@ -40,7 +40,7 @@
       ]
     },
     {
-      "source": "/:path*.(css|js|png|jpg|jpeg|gif|svg|ico|webp|webmanifest|woff|woff2|ttf)",
+      "source": "/:path*.(css|js|png|jpg|jpeg|gif|svg|ico|webp|mp4|webm|webmanifest|woff|woff2|ttf)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -458,17 +458,66 @@ nav a.active {
   color: #ffffff;
 }
 
-/* ========== HERO SECTION ========== */
+/* ========== HERO SECTION (CINEMATIC FAST-LOAD VIDEO + WARM STUDIO BODY) ========== */
 .hero-section {
   position: relative;
-  padding: calc(var(--nav-height) + 4.5rem) 1.5rem 4.25rem;
+  padding: calc(var(--nav-height) + 4.75rem) 1.5rem 4.75rem;
   max-width: none;
   margin: 0;
+  overflow: hidden;
+  background-color: #111318;
+  color: #faf9f6;
   border-bottom: 1px solid var(--border-subtle);
-  background: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+}
+
+.hero-media-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #111318;
+}
+
+.hero-media-layer .hero-poster-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45) saturate(0.95) contrast(1.06);
+  transform: scale(1.02);
+}
+
+.hero-media-layer video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.46) saturate(1.02) contrast(1.06);
+  transform: scale(1.02);
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.hero-media-layer video.is-ready {
+  opacity: 1;
+}
+
+.hero-media-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 65% at 18% 25%, rgba(15, 118, 110, 0.24), transparent 60%),
+    linear-gradient(180deg, rgba(13, 16, 22, 0.56) 0%, rgba(13, 16, 22, 0.72) 100%);
+  z-index: 1;
 }
 
 .hero-wrapper {
+  position: relative;
+  z-index: 2;
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
@@ -476,6 +525,79 @@ nav a.active {
   grid-template-columns: 1.25fr 0.75fr;
   gap: 4rem;
   align-items: end;
+}
+
+.hero-section h1,
+.page-hero h1 {
+  color: #faf9f6;
+}
+
+.hero-section .serif-italic,
+.page-hero .serif-italic {
+  color: #5eead4;
+}
+
+.hero-section .hero-subtitle,
+.page-hero .hero-content p {
+  color: #d6dae3;
+}
+
+.hero-section .hero-badge {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(94, 234, 212, 0.32);
+  color: #a7f3d0;
+}
+
+.hero-section .btn-primary {
+  background: #faf9f6;
+  color: #111318;
+  border-color: #faf9f6;
+}
+
+.hero-section .btn-primary:hover {
+  background: #14b8a6;
+  border-color: #14b8a6;
+  color: #042f2e;
+}
+
+.hero-section .btn-whatsapp {
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+  border-color: rgba(110, 231, 183, 0.38);
+}
+
+.hero-section .btn-whatsapp:hover {
+  background: #10b981;
+  border-color: #10b981;
+  color: #042f2e;
+}
+
+.hero-ledger {
+  background: rgba(17, 19, 24, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.hero-ledger .ledger-item {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.hero-ledger .ledger-label {
+  color: #9ca3af;
+}
+
+.hero-ledger .ledger-value {
+  color: #faf9f6;
+}
+
+.hero-ledger .ledger-value a {
+  color: #5eead4;
 }
 
 .hero-wrapper .hero-content {
@@ -611,26 +733,41 @@ nav a.active {
   color: var(--text-secondary);
 }
 
-/* ========== SUBPAGE HERO ========== */
+/* ========== SUBPAGE HERO (CINEMATIC FAST-LOAD BANNER) ========== */
 .page-hero {
-  padding: calc(var(--nav-height) + 4rem) 1.5rem 3rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  max-width: none;
+  margin: 0;
+  padding: calc(var(--nav-height) + 4.25rem) 1.5rem 3.75rem;
+  background-color: #111318;
+  color: #faf9f6;
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.page-hero .section-eyebrow {
+  color: #5eead4;
+}
+
+.page-hero .section-eyebrow::before {
+  background: #5eead4;
+}
+
 .page-hero .hero-content {
-  max-width: 780px;
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
   text-align: left;
 }
 
 .page-hero .hero-content h1 {
+  max-width: 780px;
   margin-bottom: 0.9rem;
 }
 
 .page-hero .hero-content p {
   font-size: 1.08rem;
-  color: var(--text-secondary);
   max-width: 640px;
   margin: 0;
 }
@@ -761,19 +898,27 @@ section {
 }
 
 .dossier-frame {
+  position: relative;
   background: #ffffff;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 12px 30px -10px rgba(17, 19, 24, 0.12);
+  box-shadow: 0 2px 6px rgba(17, 19, 24, 0.05), 0 20px 44px -14px rgba(17, 19, 24, 0.16);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.25s ease;
+}
+
+.dossier-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 18px rgba(17, 19, 24, 0.08), 0 28px 58px -16px rgba(15, 118, 110, 0.22);
 }
 
 .dossier-frame-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.6rem 0.95rem;
-  background: #f3f2ee;
+  padding: 0.65rem 1rem;
+  background: #f5f4f0;
   border-bottom: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -792,11 +937,38 @@ section {
   background: #d1cdc4;
 }
 
+.mockup-dots span:nth-child(1) { background: #ef4444; opacity: 0.75; }
+.mockup-dots span:nth-child(2) { background: #f59e0b; opacity: 0.75; }
+.mockup-dots span:nth-child(3) { background: #10b981; opacity: 0.75; }
+
 .dossier-shot-wrap {
   position: relative;
   overflow: hidden;
   background: #f5f4f0;
   aspect-ratio: 16 / 10;
+}
+
+.dossier-shot-wrap::after {
+  content: 'Visit Live Site ↗';
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 19, 24, 0.86);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+  pointer-events: none;
+}
+
+.dossier-frame:hover .dossier-shot-wrap::after {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .dossier-shot-wrap img {
@@ -805,11 +977,13 @@ section {
   object-fit: cover;
   object-position: top center;
   display: block;
-  transition: transform 0.5s var(--ease-out);
+  filter: contrast(1.03) saturate(1.05);
+  transition: transform 0.55s var(--ease-out), filter 0.35s ease;
 }
 
 .dossier-frame:hover .dossier-shot-wrap img {
-  transform: scale(1.025);
+  transform: scale(1.03);
+  filter: contrast(1.05) saturate(1.08);
 }
 
 /* ========== SWISS INDEX SERVICE TABLE ========== */

@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/services-hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="tesla-style.css">
   <script src="mobile-menu.js" defer></script>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
@@ -90,7 +91,7 @@
     <div class="nav-container">
       <div class="nav-brand">
         <a href="index.html" class="logo-link" title="KUNAKA TECH - Home">
-          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH" class="site-logo" width="36" height="36" decoding="async">
+          <img src="assets/logo-mark.png" alt="KUNAKA TECH" class="site-logo" width="36" height="36" decoding="async">
           <span class="brand-wordmark">KUNAKA<span>TECH</span></span>
         </a>
       </div>
@@ -114,14 +115,14 @@
 
   <div id="scroll-progress"></div>
 
-  <div class="site-bg-media" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/services-hero.jpg">
-      <source src="assets/home-hero.mp4" type="video/mp4">
-    </video>
-  </div>
-
   <!-- HERO — UNIVERSAL CLIENT STUDIO -->
   <section class="hero-section" id="home">
+    <div class="hero-media-layer" aria-hidden="true">
+      <img src="assets/services-hero.jpg" alt="" class="hero-poster-bg" fetchpriority="high" decoding="async">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/services-hero.jpg">
+        <source src="assets/service.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="hero-wrapper">
       <div class="hero-content">
         <div class="hero-badge">
