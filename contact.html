@@ -96,8 +96,16 @@
   <section class="contact-section">
     <div class="contact-content grid-cols-2">
       <div class="contact-card contact-form-card">
-        <h2 class="card-title">Send Us a Message</h2>
-        <p class="muted">We reply within 24 business hours. Share your goals, scope, and ideal timeline.</p>
+        <h2 class="card-title">Request a Free Quote</h2>
+        <p class="muted">Pick what you need below or describe your idea—we reply personally within 2–24 hours.</p>
+        <div class="quick-chips" role="group" aria-label="Quick select project type">
+          <button type="button" class="quick-chip" data-chip-subject="Business Website / Landing Page Inquiry">Business Website</button>
+          <button type="button" class="quick-chip" data-chip-subject="E-Commerce / Online Store Inquiry">E-Commerce Store</button>
+          <button type="button" class="quick-chip" data-chip-subject="Marketplace / Custom Web App Inquiry">Marketplace / Web App</button>
+          <button type="button" class="quick-chip" data-chip-subject="AI Assistant / Python Automation Inquiry">AI / Python Automation</button>
+          <button type="button" class="quick-chip" data-chip-subject="Website Redesign, Speed & SEO Inquiry">Redesign &amp; SEO</button>
+          <button type="button" class="quick-chip" data-chip-subject="Quick Bug Fix / Website Maintenance">Bug Fix / Support</button>
+        </div>
         <form class="contact-form" id="contactForm" action="https://formspree.io/f/xvzyvedp" method="POST">
           <input type="text" name="hp" id="hp" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row">
@@ -106,42 +114,50 @@
               <input type="text" id="name" name="name" required placeholder="Your full name">
             </div>
             <div class="form-group">
-              <label for="email">Work Email</label>
+              <label for="email">Email Address</label>
               <input type="email" id="email" name="email" required placeholder="you@company.com">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="company">Company (optional)</label>
-              <input type="text" id="company" name="company" placeholder="Company name">
+              <label for="company">Business / Brand (optional)</label>
+              <input type="text" id="company" name="company" placeholder="Business or organization name">
             </div>
             <div class="form-group">
               <label for="budget">Estimated Budget (optional)</label>
-              <input type="text" id="budget" name="budget" placeholder="e.g. $2k – $15k">
+              <input type="text" id="budget" name="budget" placeholder="e.g. $150 – $1,500+">
             </div>
           </div>
           <div class="form-group">
             <label for="subject">Project Title</label>
-            <input type="text" id="subject" name="subject" required placeholder="e.g. Custom AI Assistant or E-Commerce Redesign">
+            <input type="text" id="subject" name="subject" required placeholder="e.g. Business Website, Online Store, or AI Chatbot">
           </div>
           <div class="form-group">
             <label for="message">Project Details</label>
-            <textarea id="message" name="message" rows="6" required placeholder="Tell us about your goals, key features, and target timeline..."></textarea>
+            <textarea id="message" name="message" rows="6" required placeholder="Tell us about your business, what you need built, and your target timeline..."></textarea>
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-large">Send Message →</button>
+            <button type="submit" class="btn btn-primary btn-large">Send Project Brief →</button>
             <button type="reset" class="btn btn-ghost">Clear</button>
           </div>
           <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+          <div class="next-steps-strip">
+            <div><strong>1. Fast Reply</strong>Personal response within 2–24 hrs.</div>
+            <div><strong>2. Clear Scope</strong>Quick 10-min chat via WhatsApp or email.</div>
+            <div><strong>3. Fixed Quote</strong>Transparent price &amp; launch date in writing.</div>
+          </div>
         </form>
       </div>
 
       <aside class="contact-card contact-info-card">
         <h2 class="card-title">Direct Contact</h2>
-        <p class="muted">Prefer a direct line? Reach our team via email, phone, or WhatsApp.</p>
+        <p class="muted">Prefer a direct line? Reach Panashe via email, call, or WhatsApp.</p>
         <dl class="contact-methods">
           <dt>Email (Business)</dt>
-          <dd><a href="mailto:HRmanager@kunakatech.tech">HRmanager@kunakatech.tech</a></dd>
+          <dd>
+            <a href="mailto:HRmanager@kunakatech.tech">HRmanager@kunakatech.tech</a>
+            <button type="button" class="copy-inline-btn" data-copy-text="HRmanager@kunakatech.tech">Copy</button>
+          </dd>
           <dt>Calls &amp; WhatsApp</dt>
           <dd><a href="tel:+917796787966">+91 7796787966</a> · <a href="https://wa.me/917796787966?text=Hello%20KUNAKA%20TECH,%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noreferrer">WhatsApp ↗</a></dd>
           <dt>WhatsApp (International)</dt>

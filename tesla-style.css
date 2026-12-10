@@ -1372,6 +1372,161 @@ section {
   margin: 0;
 }
 
+/* ========== RISK-REVERSAL GUARANTEE STRIP ========== */
+.guarantee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.guarantee-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 1.65rem 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.guarantee-card h3 {
+  font-size: 1.06rem;
+  margin-bottom: 0.45rem;
+}
+
+.guarantee-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ========== WHY KUNAKA TECH COMPARISON MATRIX ========== */
+.compare-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-card);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  text-align: left;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 1.1rem 1.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+}
+
+.compare-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: var(--bg-base);
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table td:first-child {
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.compare-table th.highlight-col,
+.compare-table td.highlight-col {
+  background: var(--accent-soft);
+  color: #0f4c46;
+  font-weight: 600;
+}
+
+.compare-table thead th.highlight-col {
+  color: var(--accent-primary);
+}
+
+/* ========== CONTACT PROJECT CHIPS, COPY BTN & NEXT STEPS ========== */
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.quick-chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-chip:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.quick-chip.active {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.copy-inline-btn {
+  margin-left: 0.45rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-inline-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.next-steps-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.next-steps-strip strong {
+  display: block;
+  color: var(--text-light);
+  font-size: 0.82rem;
+  margin-bottom: 0.15rem;
+}
+
+@media (max-width: 768px) {
+  .guarantee-grid,
+  .next-steps-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ========== FEATURES, CTA & SUBPAGES ========== */
 .features {
   display: grid;

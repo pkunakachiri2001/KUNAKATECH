@@ -684,4 +684,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
     recalc();
   }
+
+  // ===== 12. CONTACT QUICK PROJECT CHIPS & COPY EMAIL =====
+  const quickChips = document.querySelectorAll('.quick-chip[data-chip-subject]');
+  if (quickChips.length > 0) {
+    const subjectInput = document.getElementById('subject');
+    quickChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        quickChips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        if (subjectInput) {
+          subjectInput.value = chip.dataset.chipSubject || chip.textContent.trim();
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy-text');
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = old;
+        }, 1800);
+      } catch (e) {}
+    });
+  });
 });
