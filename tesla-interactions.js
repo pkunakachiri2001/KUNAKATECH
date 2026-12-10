@@ -585,4 +585,93 @@ document.addEventListener('DOMContentLoaded', function () {
       }, 250);
     }
   }
+
+  // ===== 11. INTERACTIVE PROJECT SCOPE & ESTIMATE CALCULATOR =====
+  const estimator = document.getElementById('scopeEstimator');
+  if (estimator) {
+    const baseButtons = estimator.querySelectorAll('[data-est-base]');
+    const addonButtons = estimator.querySelectorAll('[data-est-addon]');
+    const priceEl = document.getElementById('estPriceOutput');
+    const timeEl = document.getElementById('estTimelineOutput');
+    const applyBtn = document.getElementById('estApplyBtn');
+
+    let activeBase = baseButtons[0];
+
+    const recalc = () => {
+      if (!activeBase) return;
+      let minPrice = parseInt(activeBase.dataset.min || '350', 10);
+      let maxPrice = parseInt(activeBase.dataset.max || '650', 10);
+      let daysLabel = activeBase.dataset.days || '5–10 business days';
+      const selectedAddons = [];
+
+      addonButtons.forEach((btn) => {
+        if (btn.classList.contains('active')) {
+          const add = parseInt(btn.dataset.add || '0', 10);
+          minPrice += add;
+          maxPrice += add;
+          selectedAddons.push(btn.dataset.label || btn.textContent.trim());
+          if (btn.dataset.estAddon === 'rush') {
+            daysLabel = 'Priority 5–7 day sprint';
+          }
+        }
+      });
+
+      if (priceEl) {
+        priceEl.textContent = `$${minPrice.toLocaleString()} – $${maxPrice.toLocaleString()} USD`;
+      }
+      if (timeEl) {
+        timeEl.textContent = `Estimated timeline: ${daysLabel}`;
+      }
+
+      if (applyBtn) {
+        applyBtn.dataset.summary = [
+          `Selected Scope: ${activeBase.dataset.label}`,
+          selectedAddons.length ? `Add-ons: ${selectedAddons.join(', ')}` : 'Add-ons: Standard package',
+          `Estimated Range: $${minPrice.toLocaleString()} – $${maxPrice.toLocaleString()} USD (${daysLabel})`,
+        ].join('\n');
+        applyBtn.dataset.serviceOption = activeBase.dataset.serviceOption || '';
+      }
+    };
+
+    baseButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        baseButtons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        activeBase = btn;
+        recalc();
+      });
+    });
+
+    addonButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isActive = btn.classList.toggle('active');
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        recalc();
+      });
+    });
+
+    if (applyBtn) {
+      applyBtn.addEventListener('click', () => {
+        const homeForm = document.querySelector('#contact form');
+        if (!homeForm) return;
+        const msg = homeForm.querySelector('#home-message');
+        const sel = homeForm.querySelector('#home-service');
+        const nameInput = homeForm.querySelector('#home-name');
+        if (sel && applyBtn.dataset.serviceOption) {
+          sel.value = applyBtn.dataset.serviceOption;
+        }
+        if (msg) {
+          msg.value = `${applyBtn.dataset.summary}\n\nNotes about my business & goals:\n`;
+        }
+        homeForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (nameInput) setTimeout(() => nameInput.focus(), 300);
+      });
+    }
+
+    recalc();
+  }
 });

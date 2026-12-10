@@ -827,6 +827,202 @@ section {
   justify-content: space-between;
 }
 
+.dossier-shot-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #0b0c0e;
+  aspect-ratio: 16 / 10;
+}
+
+.dossier-shot-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.dossier-frame:hover .dossier-shot-wrap img {
+  transform: scale(1.03);
+}
+
+/* ========== INTERACTIVE PROJECT SCOPE ESTIMATOR ========== */
+.estimator-shell {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2.25rem;
+  align-items: start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+}
+
+.estimator-group {
+  margin-bottom: 1.75rem;
+}
+
+.estimator-group:last-child {
+  margin-bottom: 0;
+}
+
+.estimator-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.estimator-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.est-option {
+  text-align: left;
+  padding: 1rem 1.1rem;
+  background: #0e1015;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  font-family: var(--font-sans);
+}
+
+.est-option:hover {
+  border-color: var(--border-strong);
+  color: var(--text-light);
+}
+
+.est-option.active {
+  background: rgba(223, 173, 82, 0.1);
+  border-color: var(--accent-gold);
+  color: var(--text-light);
+}
+
+.est-option strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 0.2rem;
+}
+
+.est-option span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.est-option.active span {
+  color: var(--accent-gold);
+}
+
+.estimator-summary {
+  background: #0e1015;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.est-price {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.est-timeline {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-gold);
+}
+
+.est-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.58;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ========== EDITORIAL FAQ ACCORDION ========== */
+.faq-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.45rem 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--accent-gold);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-item p {
+  padding: 0 0.25rem 1.45rem;
+  max-width: 760px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+@media (max-width: 980px) {
+  .estimator-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .estimator-options {
+    grid-template-columns: 1fr;
+  }
+
+  .estimator-shell,
+  .estimator-summary {
+    padding: 1.35rem 1.15rem;
+  }
+}
+
 .screen-kicker {
   font-family: var(--font-mono);
   font-size: 0.7rem;

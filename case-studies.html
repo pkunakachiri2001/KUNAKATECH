@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <meta name="theme-color" content="#050816">
-  <meta name="description" content="Real-world case studies showcasing successful web development, AI, and mobile projects delivered by KUNAKA TECH.">
-  <meta name="author" content="KUNAKA TECH">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="Architecture notes and real production case studies for Famba (famba.co.zw) and ParentaNova (www.parentanova.com), engineered by KUNAKA TECH.">
+  <meta name="author" content="Panashe Kunaka — KUNAKA TECH">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <title>Case Studies | KUNAKA TECH - Web Development &amp; AI Solutions</title>
+  <title>Case Notes | KUNAKA TECH — Famba &amp; ParentaNova Engineering Breakdowns</title>
   <link rel="canonical" href="https://kunakatech.tech/case-studies.html">
-  <meta property="og:title" content="Case Studies & Client Success Stories | KUNAKA TECH">
-  <meta property="og:description" content="Real-world case studies showcasing e-commerce AI transformations, SEO modernizations, and mobile logistics apps delivered by KUNAKA TECH.">
+  <meta property="og:title" content="Case Notes | KUNAKA TECH — Famba & ParentaNova">
+  <meta property="og:description" content="Real engineering breakdowns of live production platforms famba.co.zw and www.parentanova.com.">
   <meta property="og:url" content="https://kunakatech.tech/case-studies.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KUNAKA TECH">
   <meta property="og:locale" content="en_ZW">
-  <meta property="og:image" content="https://kunakatech.tech/kunaka_tech_logo%20(3).png">
+  <meta property="og:image" content="https://kunakatech.tech/assets/famba-home.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Case Studies | KUNAKA TECH">
-  <meta name="twitter:description" content="Proven results across South Africa, Germany, and Zimbabwe.">
-  <meta name="twitter:image" content="https://kunakatech.tech/kunaka_tech_logo%20(3).png">
+  <meta name="twitter:title" content="Case Notes | KUNAKA TECH">
+  <meta name="twitter:description" content="Real production architecture notes from Famba and ParentaNova.">
+  <meta name="twitter:image" content="https://kunakatech.tech/assets/famba-home.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tesla-style.css">
   <script src="mobile-menu.js" defer></script>
   <link rel="icon" type="image/png" href="favicon.png">
@@ -34,15 +34,15 @@
     "@graph": [
       {
         "@type": "CollectionPage",
-        "name": "KUNAKA TECH Case Studies",
+        "name": "KUNAKA TECH Case Notes",
         "url": "https://kunakatech.tech/case-studies.html",
-        "description": "Client success stories and software engineering case studies by KUNAKA TECH."
+        "description": "Engineering breakdowns of live production platforms Famba (famba.co.zw) and ParentaNova (www.parentanova.com)."
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kunakatech.tech/"},
-          {"@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://kunakatech.tech/case-studies.html"}
+          {"@type": "ListItem", "position": 2, "name": "Case Notes", "item": "https://kunakatech.tech/case-studies.html"}
         ]
       }
     ]
@@ -52,13 +52,12 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="scroll-progress"></div>
-  <div class="mouse-trail" id="mouseTrail"></div>
 
   <nav role="navigation" aria-label="Main navigation">
     <div class="nav-container">
       <div class="nav-brand">
         <a href="index.html" class="logo-link" title="KUNAKA TECH - Home">
-          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH logo" class="site-logo" width="42" height="42" decoding="async">
+          <img src="kunaka_tech_logo (3).png" alt="KUNAKA TECH" class="site-logo" width="36" height="36" decoding="async">
           <span class="brand-wordmark">KUNAKA<span>TECH</span></span>
         </a>
       </div>
@@ -87,9 +86,9 @@
 
   <section class="page-hero">
     <div class="hero-content">
-      <span class="section-eyebrow">Client Outcomes</span>
-      <h1>Case Studies &amp; <span class="gradient-text">Success Stories</span></h1>
-      <p>Real-world engineering engagements showing how KUNAKA TECH solves complex business challenges with measurable results.</p>
+      <span class="section-eyebrow">Production Architecture</span>
+      <h1>Real platforms, <span class="serif-italic">honestly documented.</span></h1>
+      <p>No made-up client stories. Below are the actual problems, technical choices, and live deployments behind our flagship builds.</p>
     </div>
   </section>
 
@@ -97,165 +96,120 @@
     <article class="case-study" itemscope itemtype="https://schema.org/CreativeWork">
       <div class="case-study-header">
         <div>
-          <span class="project-badge">E-Commerce · AI</span>
-          <h3 itemprop="name">E-Commerce Platform Transformation</h3>
-          <p class="case-study-client">Region: South Africa</p>
-          <p style="margin-bottom: 0;">Complete redesign and architectural modernization of an existing retail platform with AI-powered product recommendations.</p>
+          <span class="project-badge">Marketplace · Zimbabwe</span>
+          <h3 itemprop="name">Famba — All-in-One Transportation &amp; Mobility Marketplace</h3>
+          <p class="case-study-client">Live URL: <a href="https://famba.co.zw" target="_blank" rel="noreferrer" style="color: var(--accent-gold);">https://famba.co.zw ↗</a></p>
+          <p style="margin-bottom: 0;">A unified Next.js mobility platform enabling riders, travelers, and businesses across Zimbabwe to search and book verified transport and vehicle services in one place.</p>
         </div>
         <div class="case-study-meta">
           <div class="meta-item">
-            <div class="meta-label">Duration</div>
-            <div class="meta-value">3 Months</div>
+            <div class="meta-label">Verticals</div>
+            <div class="meta-value">5+ Mobility Lines</div>
           </div>
           <div class="meta-item">
-            <div class="meta-label">Delivered</div>
-            <div class="meta-value">March 2026</div>
+            <div class="meta-label">Status</div>
+            <div class="meta-value">Live Production</div>
           </div>
         </div>
       </div>
+
+      <div class="dossier-frame" style="margin-bottom: 1.75rem;">
+        <div class="dossier-shot-wrap">
+          <img src="assets/famba-home.jpg" alt="Famba live platform screenshot" width="1440" height="900" loading="lazy" decoding="async">
+        </div>
+      </div>
+
       <div class="case-study-content">
         <div class="case-study-section">
-          <h4>Challenges</h4>
+          <h4>The Real-World Problem</h4>
           <ul>
-            <li>Legacy monolithic technology stack slowing releases</li>
-            <li>High bounce rate on mobile shopping sessions</li>
-            <li>No personalized product discovery</li>
-            <li>Slow page loads during seasonal traffic spikes</li>
-            <li>Limited catalog filtering and search relevance</li>
+            <li>Finding trusted car rentals, bus charters, spare parts, or workshops in Harare &amp; Bulawayo relied on fragmented WhatsApp groups</li>
+            <li>No single search experience covering city-by-city transport and delivery providers</li>
+            <li>Customers needed local payment support (EcoCash, Paynow, Zipit, OneMoney) alongside USD</li>
           </ul>
         </div>
         <div class="case-study-section">
-          <h4>Solutions Implemented</h4>
+          <h4>What We Engineered</h4>
           <ul>
-            <li>Migrated to a modern React &amp; Node.js architecture</li>
-            <li>Engineered a mobile-first checkout experience</li>
-            <li>Integrated TensorFlow-powered product recommendations</li>
-            <li>Cut average page load times by 60%</li>
-            <li>Deployed faceted instant search with live filters</li>
+            <li>Fast Next.js full-stack marketplace with multi-tab search across Car Rental, Bus Hire, Spare Parts, Workshops, and Deliveries</li>
+            <li>Provider onboarding portal for fleet owners, mechanics, and verified vendors</li>
+            <li>Built-in Famba Copilot assistant plus EcoCash, Paynow, Zipit, OneMoney &amp; USD payment flows</li>
           </ul>
         </div>
       </div>
       <div class="results-highlight">
-        <strong>Impact:</strong> Significant lift in mobile conversion, lower bounce rates, faster storefront responsiveness, and measurable revenue growth.
+        <strong>Outcome:</strong> A live, high-trust consumer marketplace demonstrating KUNAKA TECH's ability to architect complex multi-vendor platforms with local African and global payment rails.
       </div>
       <div class="technologies">
-        <span class="tech-tag">React</span>
-        <span class="tech-tag">Node.js</span>
-        <span class="tech-tag">TensorFlow</span>
-        <span class="tech-tag">MongoDB</span>
-        <span class="tech-tag">Azure</span>
+        <span class="tech-tag">Next.js</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Tailwind CSS</span>
+        <span class="tech-tag">EcoCash / Paynow</span>
+        <span class="tech-tag">AI Copilot</span>
       </div>
     </article>
 
     <article class="case-study" itemscope itemtype="https://schema.org/CreativeWork">
       <div class="case-study-header">
         <div>
-          <span class="project-badge">Corporate · SEO</span>
-          <h3 itemprop="name">Corporate Website &amp; Brand Modernization</h3>
-          <p class="case-study-client">Region: Germany</p>
-          <p style="margin-bottom: 0;">End-to-end digital brand refresh paired with technical SEO architecture and high-converting lead capture.</p>
+          <span class="project-badge">Multi-Brand Ecosystem</span>
+          <h3 itemprop="name">ParentaNova — Unified Four-Brand Family Ecosystem</h3>
+          <p class="case-study-client">Live URL: <a href="https://www.parentanova.com" target="_blank" rel="noreferrer" style="color: var(--accent-gold);">https://www.parentanova.com ↗</a></p>
+          <p style="margin-bottom: 0;">A single cohesive digital home uniting four specialized family brands—maternal care, chronic health management, fatherhood community, and everyday transport.</p>
         </div>
         <div class="case-study-meta">
           <div class="meta-item">
-            <div class="meta-label">Duration</div>
-            <div class="meta-value">2 Months</div>
+            <div class="meta-label">Architecture</div>
+            <div class="meta-value">4 Integrated Brands</div>
           </div>
           <div class="meta-item">
-            <div class="meta-label">Delivered</div>
-            <div class="meta-value">April 2026</div>
+            <div class="meta-label">Status</div>
+            <div class="meta-value">Live Production</div>
           </div>
         </div>
       </div>
-      <div class="case-study-content">
-        <div class="case-study-section">
-          <h4>Challenges</h4>
-          <ul>
-            <li>Dated visual identity failing to reflect market authority</li>
-            <li>Low organic search rankings for core service terms</li>
-            <li>Fragmented navigation confusing prospective buyers</li>
-            <li>No structured lead generation or analytics funnel</li>
-          </ul>
-        </div>
-        <div class="case-study-section">
-          <h4>Solutions Implemented</h4>
-          <ul>
-            <li>Crafted a crisp, modern brand system and UI kit</li>
-            <li>Engineered semantic HTML &amp; JSON-LD structured SEO</li>
-            <li>Streamlined information architecture and navigation</li>
-            <li>Integrated conversion-optimized lead forms &amp; editorial blog</li>
-          </ul>
-        </div>
-      </div>
-      <div class="results-highlight">
-        <strong>Impact:</strong> Strong gains in organic search visibility, steady qualified inbound leads, and top-tier desktop and mobile page speeds.
-      </div>
-      <div class="technologies">
-        <span class="tech-tag">HTML5</span>
-        <span class="tech-tag">CSS3</span>
-        <span class="tech-tag">JavaScript</span>
-        <span class="tech-tag">CMS</span>
-        <span class="tech-tag">Technical SEO</span>
-      </div>
-    </article>
 
-    <article class="case-study" itemscope itemtype="https://schema.org/CreativeWork">
-      <div class="case-study-header">
-        <div>
-          <span class="project-badge">Mobile · Logistics</span>
-          <h3 itemprop="name">Logistics &amp; Supply Chain Mobile App</h3>
-          <p class="case-study-client">Region: Zimbabwe</p>
-          <p style="margin-bottom: 0;">Cross-platform mobile application built for real-time fleet visibility and offline-first field operations.</p>
-        </div>
-        <div class="case-study-meta">
-          <div class="meta-item">
-            <div class="meta-label">Duration</div>
-            <div class="meta-value">4 Months</div>
-          </div>
-          <div class="meta-item">
-            <div class="meta-label">Delivered</div>
-            <div class="meta-value">May 2026</div>
-          </div>
+      <div class="dossier-frame" style="margin-bottom: 1.75rem;">
+        <div class="dossier-shot-wrap">
+          <img src="assets/parentanova-home.jpg" alt="ParentaNova live platform screenshot" width="1440" height="900" loading="lazy" decoding="async">
         </div>
       </div>
+
       <div class="case-study-content">
         <div class="case-study-section">
-          <h4>Challenges</h4>
+          <h4>The Architecture Challenge</h4>
           <ul>
-            <li>Complex multi-stop dispatch and delivery workflows</li>
-            <li>Unreliable cellular connectivity along rural routes</li>
-            <li>Need for both iOS and Android driver apps</li>
-            <li>Integration with existing enterprise ERP APIs</li>
+            <li>Presenting four distinct verticals (Maternal Shop, Fatherhood Hub, Chronic Wellness, Family Mobility) without overwhelming parents</li>
+            <li>Supporting membership tiers, service search, marketplace shopping cart, and instant WhatsApp support</li>
+            <li>Maintaining fast mobile performance over varying regional mobile data speeds</li>
           </ul>
         </div>
         <div class="case-study-section">
-          <h4>Solutions Implemented</h4>
+          <h4>What We Engineered</h4>
           <ul>
-            <li>Built a React Native cross-platform mobile suite</li>
-            <li>Implemented real-time GPS tracking and route updates</li>
-            <li>Engineered offline-first local sync with conflict resolution</li>
-            <li>Secured backend APIs with role-based authentication</li>
+            <li>Clean unified brand shell with clear pillar navigation, global service search, and integrated shopping cart</li>
+            <li>Dedicated care pathways for chronic conditions (diabetes, hypertension, oncology) alongside everyday family logistics</li>
+            <li>Direct WhatsApp support routing for high-touch human onboarding</li>
           </ul>
         </div>
       </div>
       <div class="results-highlight">
-        <strong>Impact:</strong> Rapid driver adoption, improved on-time delivery tracking, and meaningful operational cost savings across the fleet.
+        <strong>Outcome:</strong> A cohesive multi-brand ecosystem live on custom domain infrastructure, proving how KUNAKA TECH structures complex consumer platforms with clarity and warmth.
       </div>
       <div class="technologies">
-        <span class="tech-tag">React Native</span>
-        <span class="tech-tag">Node.js</span>
-        <span class="tech-tag">Firebase</span>
-        <span class="tech-tag">PostgreSQL</span>
-        <span class="tech-tag">AWS</span>
+        <span class="tech-tag">Full-Stack Web</span>
+        <span class="tech-tag">E-Commerce Cart</span>
+        <span class="tech-tag">Multi-Brand IA</span>
+        <span class="tech-tag">WhatsApp Ops</span>
       </div>
     </article>
 
     <div class="cta scroll-reveal">
-      <h2>Have a Project in Mind?</h2>
-      <p>Let's talk about how KUNAKA TECH can deliver similar measurable results for your business.</p>
-      <a href="contact.html" class="btn btn-primary btn-large">
-        <span>Get in Touch</span>
-        <span class="btn-arrow">→</span>
-      </a>
+      <div>
+        <h2>Want this level of architecture for <span class="serif-italic">your own platform?</span></h2>
+        <p>Share your requirements and receive a clear fixed estimate within 24 hours.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary btn-large">Start a Project →</a>
     </div>
   </main>
 
@@ -263,36 +217,37 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="footer-logo">KUNAKA TECH</a>
-        <p>Engineering high-performance websites, AI systems, mobile applications, and cloud infrastructure for ambitious teams worldwide.</p>
+        <p>Independent software and web engineering studio led by Panashe Kunaka. Makers of Famba and ParentaNova.</p>
       </div>
       <div class="footer-col">
-        <h4>Live Platforms</h4>
+        <h4>Live Ventures</h4>
         <ul class="footer-links">
-          <li><a href="https://famba.co.zw" target="_blank" rel="noreferrer">Famba (famba.co.zw) ↗</a></li>
-          <li><a href="https://www.parentanova.com" target="_blank" rel="noreferrer">ParentaNova ↗</a></li>
-          <li><a href="portfolio.html">Full Portfolio</a></li>
+          <li><a href="https://famba.co.zw" target="_blank" rel="noreferrer">famba.co.zw ↗</a></li>
+          <li><a href="https://www.parentanova.com" target="_blank" rel="noreferrer">parentanova.com ↗</a></li>
+          <li><a href="portfolio.html">Project Archive</a></li>
           <li><a href="products.html">Products &amp; Tools</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Solutions</h4>
+        <h4>Studio</h4>
         <ul class="footer-links">
-          <li><a href="services.html">Services</a></li>
-          <li><a href="products.html">Products</a></li>
-          <li><a href="contact.html">Start a Project</a></li>
+          <li><a href="services.html">Services &amp; Scope</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="about.html">About the Studio</a></li>
+          <li><a href="blog.html">Technical Notes</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4>Direct Contact</h4>
         <address class="footer-contact">
           <a href="mailto:HRmanager@kunakatech.tech">HRmanager@kunakatech.tech</a>
-          <a href="tel:+917796787966">+91 7796787966</a>
-          <span style="color: var(--text-muted); font-size: 0.85rem;">Harare, Zimbabwe · Global Remote</span>
+          <a href="https://wa.me/917796787966" target="_blank" rel="noreferrer">WhatsApp: +91 7796787966</a>
+          <span style="color: var(--text-muted); font-size: 0.84rem;">Harare, Zimbabwe</span>
         </address>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 KUNAKA TECH. All rights reserved.</p>
+      <p>&copy; 2026 KUNAKA TECH (kunakatech.tech). All rights reserved.</p>
       <div class="social-links">
         <a href="https://www.linkedin.com/company/kunaka-tech/" class="social-link" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://github.com/pkunakachiri2001" class="social-link" target="_blank" rel="noreferrer">GitHub</a>
@@ -307,15 +262,15 @@
   <div id="chatModal" class="chat-modal" role="dialog" aria-label="KUNAKA TECH Project Desk">
     <div class="chat-header">
       <span>KUNAKA TECH — Project Desk</span>
-      <button type="button" id="chatCloseBtn" class="chat-close-btn" aria-label="Close chat">✕</button>
+      <button type="button" id="chatCloseBtn" class="chat-close-btn" aria-label="Close">✕</button>
     </div>
     <div id="chatMessages" class="chat-messages"></div>
     <div class="chat-suggestions">
-      <button type="button" class="chat-chip">How long do projects take?</button>
+      <button type="button" class="chat-chip">How long did Famba take?</button>
       <button type="button" class="chat-chip">Start a discovery call</button>
     </div>
     <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="Ask about our case studies..." autocomplete="off">
+      <input type="text" id="chatInput" placeholder="Ask about our architecture..." autocomplete="off">
       <button type="button" id="chatSendBtn">Send</button>
     </div>
   </div>
