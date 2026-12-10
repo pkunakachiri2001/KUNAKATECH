@@ -328,10 +328,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ===== 8. AI ENGINEER CHATBOT =====
   const GEMINI_SYSTEM_PROMPT = [
-    'You are the KUNAKA TECH AI Engineer assistant.',
-    'KUNAKA TECH builds high-performance web applications, AI/ML solutions, mobile apps (including vidpana and AI Homework Solver), cloud infrastructure, and SEO solutions, headquartered in Harare, Zimbabwe and serving clients globally.',
-    'Contact email: HRmanager@kunakatech.tech, phone: +91 7796787966.',
-    'Answer naturally, helpfully, and concisely.',
+    'You are the KUNAKA TECH Client & Engineering Assistant (founded by software engineer Panashe Kunaka, https://kunakatech.tech).',
+    'KUNAKA TECH helps businesses, startups, and founders launch high-converting websites (5-10 days), full-stack web apps, online marketplaces, e-commerce stores (2-4 weeks), and custom AI chatbots.',
+    'Highlight our live production platforms when relevant: Famba (https://famba.co.zw — Zimbabwe transportation & delivery marketplace) and ParentaNova (https://www.parentanova.com — 4-brand family & health ecosystem).',
+    'Encourage prospective clients to request a free fixed-price quote on the Contact page or message directly on WhatsApp at +91 7796787966 or email HRmanager@kunakatech.tech.',
+    'Answer naturally, persuasively, helpfully, and concisely.',
   ].join(' ');
 
   const modal = document.getElementById('chatModal');
@@ -345,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const welcome = document.createElement('div');
     welcome.className = 'chat-msg ai';
     welcome.textContent =
-      'Hi! I am the KUNAKA TECH AI Engineer. Ask me about our web, AI, cloud services, or how to start your project.';
+      'Hi! Looking to build a business website, marketplace, e-commerce store, or AI chatbot? Ask me about timelines, live work (famba.co.zw & parentanova.com), or how to get a free quote.';
     chatMessages.appendChild(welcome);
   };
 
@@ -500,6 +501,30 @@ document.addEventListener('DOMContentLoaded', function () {
     const params = new URLSearchParams(window.location.search);
     const serviceKey = params.get('service');
     const SERVICE_TEMPLATES = {
+      'business-website': {
+        label: 'Business Website & Landing Page',
+        subject: 'Quote Request: Business Website / Landing Page',
+        message:
+          'Hello KUNAKA TECH,\n\nI need a modern, high-converting website for my business (mobile-friendly, fast, SEO-ready, with lead/WhatsApp integration). Here is a quick overview of our business and timeline:\n\n- Business / Industry: \n- Pages or Features Needed: \n- Target Launch Date: \n\nBest regards,',
+      },
+      'webapp-marketplace': {
+        label: 'Custom Web App, Marketplace or E-Commerce',
+        subject: 'Quote Request: Custom Web Platform / Marketplace',
+        message:
+          'Hello KUNAKA TECH,\n\nI saw your live platforms (Famba & ParentaNova) and want to build a custom web application / marketplace / e-commerce platform. Here are the key details:\n\n- Core Idea & Users: \n- Key Features (bookings, payments, dashboards, etc.): \n- Target Timeline: \n\nBest regards,',
+      },
+      'ai-automation': {
+        label: 'AI Chatbot & Business Automation',
+        subject: 'Quote Request: Custom AI Assistant / Workflow Automation',
+        message:
+          'Hello KUNAKA TECH,\n\nI want to integrate an AI assistant or workflow automation into my website/business to handle customer inquiries and save time. Please get in touch so we can discuss scope and pricing.\n\nBest regards,',
+      },
+      'redesign-seo': {
+        label: 'Website Redesign, Speed & SEO Upgrade',
+        subject: 'Quote Request: Website Redesign & SEO Optimization',
+        message:
+          'Hello KUNAKA TECH,\n\nWe have an existing website that needs a modern UI redesign, faster mobile performance, and stronger Google SEO rankings.\n\n- Current Website URL: \n- Main Goals: \n\nBest regards,',
+      },
       'web-development': {
         label: 'Web Development',
         subject: 'Web Development Project Inquiry',
