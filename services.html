@@ -181,6 +181,30 @@
       </a>
     </div>
 
+    <div class="estimator-shell scroll-reveal" style="margin-top: 2.75rem;">
+      <div>
+        <span class="section-eyebrow">Quick ROI Check</span>
+        <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.5rem;">How fast does a proper website <span class="serif-italic">pay for itself?</span></h2>
+        <p style="margin-bottom: 1.25rem;">Enter your average customer value and how many extra leads per month a faster, trustworthy website brings in.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="roiVal">Avg. Sale / Client Value (USD)</label>
+            <input id="roiVal" type="number" value="85" min="10" step="5">
+          </div>
+          <div class="form-group">
+            <label for="roiLeads">Extra Clients / Month</label>
+            <input id="roiLeads" type="number" value="6" min="1" max="200">
+          </div>
+        </div>
+      </div>
+      <aside class="estimator-summary">
+        <span class="ledger-label">Projected Added Revenue</span>
+        <div id="roiMonthly" class="est-price">$510 / mo</div>
+        <div id="roiYearly" class="est-timeline">$6,120 USD projected per year</div>
+        <a href="contact.html?service=business-website#contactForm" class="btn btn-primary btn-large" style="width: 100%;">Claim Your Build Slot →</a>
+      </aside>
+    </div>
+
     <div class="cta scroll-reveal">
       <div>
         <h2>Need a custom scope or ongoing <span class="serif-italic">monthly retainer?</span></h2>
@@ -259,5 +283,22 @@
   <script src="chat-config.js" defer></script>
   <script src="tesla-interactions.js" defer></script>
   <script src="canvas-init.js" defer></script>
+  <script>
+    (function () {
+      const v = document.getElementById('roiVal');
+      const l = document.getElementById('roiLeads');
+      const m = document.getElementById('roiMonthly');
+      const y = document.getElementById('roiYearly');
+      if (!v || !l) return;
+      const calc = () => {
+        const mo = Math.max(0, (parseFloat(v.value) || 0) * (parseFloat(l.value) || 0));
+        m.textContent = '$' + Math.round(mo).toLocaleString() + ' / mo';
+        y.textContent = '$' + Math.round(mo * 12).toLocaleString() + ' USD projected per year';
+      };
+      v.addEventListener('input', calc);
+      l.addEventListener('input', calc);
+      calc();
+    })();
+  </script>
 </body>
 </html>
