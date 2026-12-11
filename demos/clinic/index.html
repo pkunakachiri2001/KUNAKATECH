@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avondale Care Medical Practice — Live Clinic Demo | KUNAKA TECH</title>
+  <meta name="description" content="Interactive medical clinic and appointment booking website demo engineered by KUNAKA TECH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #14201f;
+      --muted: #556361;
+      --accent: #134e4a;
+      --accent-soft: #e6f4f1;
+      --border: #e2e6e4;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .studio-ribbon {
+      background: #111318; color: #f7f6f2; font-size: 0.82rem; padding: 0.6rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .studio-ribbon a { color: #5eead4; font-weight: 600; text-decoration: none; }
+    .studio-ribbon a:hover { text-decoration: underline; }
+    .clinic-nav {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; }
+    .nav-links { display: flex; gap: 1.25rem; align-items: center; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.72rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+      border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0f3f3c; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero { padding: 4rem 1.5rem 3.5rem; background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
+    .eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); background: var(--accent-soft); padding: 0.28rem 0.7rem; border-radius: 99px; margin-bottom: 1rem; }
+    h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2.1rem, 4.2vw, 3.25rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    h1 em { font-family: 'Instrument Serif', serif; font-weight: 400; color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.03rem; max-width: 560px; margin-bottom: 1.5rem; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .stat strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; color: var(--ink); }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+    .hero-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; box-shadow: 0 12px 30px -12px rgba(19,78,74,0.14); }
+    .hero-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.12rem; margin-bottom: 0.35rem; }
+    .hero-card p { font-size: 0.88rem; margin-bottom: 1rem; }
+    .hours-list { list-style: none; border-top: 1px solid var(--border); padding-top: 0.85rem; margin-top: 0.85rem; display: grid; gap: 0.45rem; font-size: 0.86rem; }
+    .hours-list li { display: flex; justify-content: space-between; color: var(--muted); }
+    .hours-list strong { color: var(--ink); }
+    section { padding: 3.75rem 1.5rem; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem; }
+    h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.55rem, 2.8vw, 2.15rem); letter-spacing: -0.025em; }
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .tab { padding: 0.48rem 0.9rem; border-radius: 99px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .doc-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; transition: 0.2s ease; }
+    .doc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .doc-card.hidden { display: none; }
+    .doc-top { display: flex; align-items: center; gap: 0.85rem; }
+    .avatar { width: 46px; height: 46px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .doc-role { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+    .doc-meta { font-size: 0.85rem; color: var(--muted); }
+    .booking-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: start; }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.85rem; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem; }
+    label { display: block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.35rem; }
+    input, select { width: 100%; padding: 0.72rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: var(--bg); }
+    .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.5rem 0 1rem; }
+    .slot { padding: 0.55rem; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-align: center; }
+    .slot.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .receipt { background: #14201f; color: #f4f7f6; border-radius: 16px; padding: 1.85rem; }
+    .receipt h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 0.4rem; }
+    .receipt-row { display: flex; justify-content: space-between; padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 0.88rem; }
+    .receipt-row span { color: #9db0ad; }
+    .confirm-banner { display: none; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 8px; background: rgba(16,185,129,0.18); border: 1px solid rgba(110,231,183,0.4); color: #a7f3d0; font-size: 0.88rem; }
+    .confirm-banner.show { display: block; }
+    @media (max-width: 900px) {
+      .hero-grid, .doctors-grid, .booking-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .field-grid, .hero-stats { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-ribbon">
+    <span><strong>Live Industry Demo</strong> by KUNAKA TECH &middot; Medical Clinic &amp; Appointment Portal</span>
+    <span>
+      <a href="../../portfolio.html">&larr; Back to Archive</a> &nbsp;|&nbsp;
+      <a href="../../contact.html?service=business-website#contactForm">Commission This for Your Clinic &rarr;</a>
+    </span>
+  </div>
+
+  <header class="clinic-nav">
+    <div class="wrap nav-inner">
+      <div class="brand"><span class="brand-mark">+</span> Avondale Care Practice</div>
+      <nav class="nav-links" aria-label="Clinic navigation">
+        <a href="#specialists">Specialists</a>
+        <a href="#book">Book Appointment</a>
+        <a href="#book" class="btn btn-primary" style="padding:0.52rem 1rem;color:#fff;">Same-Day Slot</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Avondale, Harare &middot; Open 7 Days</span>
+        <h1>Family medicine, diagnostics &amp; dental care <em>without the waiting room.</em></h1>
+        <p>Book a verified doctor online in 30 seconds. We accept CIMAS, PSMAS, First Mutual, EcoCash, and USD cash with instant WhatsApp reminders.</p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href="#book" class="btn btn-primary">Book an Appointment &rarr;</a>
+          <a href="#specialists" class="btn btn-outline">Browse Specialists</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>15 min</strong><span>Average check-in wait</span></div>
+          <div class="stat"><strong>6 Doctors</strong><span>GP, Dental, Pediatrics &amp; Lab</span></div>
+          <div class="stat"><strong>Medical Aid</strong><span>CIMAS, PSMAS &amp; Cash</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Walk-In &amp; Emergency Triage</h3>
+        <p style="color:var(--muted);">King George Road, Avondale. On-site pathology lab and pharmacy dispensing.</p>
+        <a href="#book" class="btn btn-primary" style="width:100%;">Reserve Next Available Slot</a>
+        <ul class="hours-list">
+          <li><span>Mon &ndash; Fri</span><strong>07:30 &ndash; 19:00</strong></li>
+          <li><span>Saturday</span><strong>08:00 &ndash; 16:00</strong></li>
+          <li><span>Sunday &amp; Public Holidays</span><strong>09:00 &ndash; 13:00</strong></li>
+          <li><span>Consultation Fee</span><strong>$25 USD / Medical Aid</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="specialists">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Clinical Team</span>
+          <h2>Choose your specialist</h2>
+        </div>
+        <div class="tabs" role="group" aria-label="Filter specialists">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="gp">General Practice</button>
+          <button class="tab" data-filter="pediatrics">Pediatrics</button>
+          <button class="tab" data-filter="dental">Dental</button>
+          <button class="tab" data-filter="lab">Diagnostics</button>
+        </div>
+      </div>
+
+      <div class="doctors-grid">
+        <article class="doc-card" data-cat="gp">
+          <div class="doc-top"><div class="avatar">TM</div><div><strong>Dr. Tendai Moyo</strong><div class="doc-role">General Practitioner</div></div></div>
+          <p class="doc-meta">11 years experience in family medicine, chronic hypertension &amp; diabetes care, and travel vaccinations.</p>
+          <button class="btn btn-outline select-doc" data-doc="Dr. Tendai Moyo (GP — $25)">Select for Booking</button>
+        </article>
+        <article class="doc-card" data-cat="pediatrics">
+          <div class="doc-top"><div class="avatar">RN</div><div><strong>Dr. Rudo Ndlovu</strong><div class="doc-role">Pediatrician</div></div></div>
+          <p class="doc-meta">Newborn checkups, childhood immunizations, asthma management, and developmental assessments.</p>
+          <button class="btn btn-outline select-doc" data-doc="Dr. Rudo Ndlovu (Pediatrics — $35)">Select for Booking</button>
+        </article>
+        <article class="doc-card" data-cat="dental">
+          <div class="doc-top"><div class="avatar">KC</div><div><strong>Dr. Kudzai Chikwanda</strong><div class="doc-role">Dental Surgeon</div></div></div>
+          <p class="doc-meta">Pain-free fillings, scaling &amp; polishing, emergency extractions, and digital dental X-rays.</p>
+          <button class="btn btn-outline select-doc" data-doc="Dr. Kudzai Chikwanda (Dental — $40)">Select for Booking</button>
+        </article>
+        <article class="doc-card" data-cat="gp">
+          <div class="doc-top"><div class="avatar">FS</div><div><strong>Dr. Farai Sibanda</strong><div class="doc-role">Women's Health &amp; GP</div></div></div>
+          <p class="doc-meta">Antenatal wellness, preventive screenings, minor procedures, and holistic family care.</p>
+          <button class="btn btn-outline select-doc" data-doc="Dr. Farai Sibanda (Women's Health — $30)">Select for Booking</button>
+        </article>
+        <article class="doc-card" data-cat="lab">
+          <div class="doc-top"><div class="avatar">LB</div><div><strong>Avondale Diagnostics Lab</strong><div class="doc-role">Bloodwork &amp; Ultrasound</div></div></div>
+          <p class="doc-meta">Same-day full blood count, HbA1c, lipid panels, and obstetric or abdominal ultrasound scans.</p>
+          <button class="btn btn-outline select-doc" data-doc="Diagnostics Lab (Bloodwork/Scan — $20)">Select for Booking</button>
+        </article>
+        <article class="doc-card" data-cat="dental">
+          <div class="doc-top"><div class="avatar">NM</div><div><strong>Dr. Nyasha Mutasa</strong><div class="doc-role">Orthodontics &amp; Hygiene</div></div></div>
+          <p class="doc-meta">Braces consultations, clear aligners, pediatric dentistry, and preventive oral hygiene plans.</p>
+          <button class="btn btn-outline select-doc" data-doc="Dr. Nyasha Mutasa (Orthodontics — $45)">Select for Booking</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="background:#fff;border-top:1px solid var(--border);">
+    <div class="wrap booking-grid">
+      <div class="panel">
+        <span class="eyebrow">Live Slot Picker</span>
+        <h2 style="margin-bottom:1.25rem;">Book your visit</h2>
+        <form id="clinicBookingForm">
+          <div class="field-grid">
+            <div>
+              <label for="patientName">Patient Full Name</label>
+              <input id="patientName" type="text" placeholder="e.g. Tatenda Gumbo" required>
+            </div>
+            <div>
+              <label for="patientPhone">WhatsApp / Mobile</label>
+              <input id="patientPhone" type="tel" placeholder="+263 77 ..." required>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div>
+              <label for="doctorSelect">Specialist</label>
+              <select id="doctorSelect">
+                <option>Dr. Tendai Moyo (GP — $25)</option>
+                <option>Dr. Rudo Ndlovu (Pediatrics — $35)</option>
+                <option>Dr. Kudzai Chikwanda (Dental — $40)</option>
+                <option>Dr. Farai Sibanda (Women's Health — $30)</option>
+                <option>Diagnostics Lab (Bloodwork/Scan — $20)</option>
+                <option>Dr. Nyasha Mutasa (Orthodontics — $45)</option>
+              </select>
+            </div>
+            <div>
+              <label for="paymentType">Payment Method</label>
+              <select id="paymentType">
+                <option>USD Cash / EcoCash</option>
+                <option>CIMAS Medical Aid</option>
+                <option>PSMAS Medical Aid</option>
+                <option>First Mutual Health</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:0.9rem;">
+            <label for="visitDate">Preferred Date</label>
+            <input id="visitDate" type="date" required>
+          </div>
+          <div>
+            <label>Select Time Slot</label>
+            <div class="slots" id="slotGrid">
+              <button type="button" class="slot active">08:30</button>
+              <button type="button" class="slot">09:30</button>
+              <button type="button" class="slot">11:00</button>
+              <button type="button" class="slot">12:30</button>
+              <button type="button" class="slot">14:00</button>
+              <button type="button" class="slot">15:15</button>
+              <button type="button" class="slot">16:30</button>
+              <button type="button" class="slot">17:45</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Appointment Slot &rarr;</button>
+        </form>
+      </div>
+
+      <aside class="receipt">
+        <span class="eyebrow" style="background:rgba(94,234,212,0.16);color:#5eead4;">Live Booking Summary</span>
+        <h3>Your Appointment Slip</h3>
+        <p style="font-size:0.86rem;color:#9db0ad;margin-bottom:1.1rem;">Updates live as you select a doctor and time slot.</p>
+        <div class="receipt-row"><span>Specialist</span><strong id="sumDoc">Dr. Tendai Moyo (GP — $25)</strong></div>
+        <div class="receipt-row"><span>Date</span><strong id="sumDate">Tomorrow</strong></div>
+        <div class="receipt-row"><span>Time Slot</span><strong id="sumSlot">08:30</strong></div>
+        <div class="receipt-row"><span>Payment</span><strong id="sumPay">USD Cash / EcoCash</strong></div>
+        <div id="confirmBanner" class="confirm-banner">
+          Appointment reserved! Reference <strong>#AVC-4921</strong>. In a live clinic deployment, this automatically triggers a WhatsApp &amp; SMS confirmation to both the patient and reception desk.
+        </div>
+        <div style="margin-top:1.35rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,0.12);font-size:0.84rem;color:#9db0ad;">
+          Want this exact booking portal for your clinic or practice? <a href="../../contact.html?service=business-website#contactForm" style="color:#5eead4;font-weight:600;">Request a quote from KUNAKA TECH &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const dateInput = document.getElementById('visitDate');
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      dateInput.value = tomorrow;
+
+      const sumDoc = document.getElementById('sumDoc');
+      const sumDate = document.getElementById('sumDate');
+      const sumSlot = document.getElementById('sumSlot');
+      const sumPay = document.getElementById('sumPay');
+      const docSelect = document.getElementById('doctorSelect');
+      const paySelect = document.getElementById('paymentType');
+
+      const sync = () => {
+        sumDoc.textContent = docSelect.value;
+        sumDate.textContent = dateInput.value || tomorrow;
+        sumPay.textContent = paySelect.value;
+      };
+      docSelect.addEventListener('change', sync);
+      dateInput.addEventListener('change', sync);
+      paySelect.addEventListener('change', sync);
+      sync();
+
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cat = btn.dataset.filter;
+          document.querySelectorAll('.doc-card').forEach(card => {
+            card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+          });
+        });
+      });
+
+      document.querySelectorAll('.select-doc').forEach(btn => {
+        btn.addEventListener('click', () => {
+          docSelect.value = btn.dataset.doc;
+          sync();
+          document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('.slot').forEach(slot => {
+        slot.addEventListener('click', () => {
+          document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
+          slot.classList.add('active');
+          sumSlot.textContent = slot.textContent;
+        });
+      });
+
+      document.getElementById('clinicBookingForm').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('confirmBanner').classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>

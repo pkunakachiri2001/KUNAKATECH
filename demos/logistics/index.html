@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zambezi Express Freight &amp; Courier — Live Logistics Demo | KUNAKA TECH</title>
+  <meta name="description" content="Interactive freight tracking and shipping quote portal demo built by KUNAKA TECH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --navy: #0f1f38;
+      --amber: #d97706;
+      --ink: #111827;
+      --muted: #526071;
+      --border: #dfe4ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .studio-ribbon {
+      background: #111318; color: #f7f6f2; font-size: 0.82rem; padding: 0.6rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .studio-ribbon a { color: #5eead4; font-weight: 600; text-decoration: none; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    header { background: var(--navy); color: #fff; padding: 1.1rem 1.5rem; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; }
+    .brand span { color: #fbbf24; }
+    .hero { background: var(--navy); color: #fff; padding: 3.25rem 1.5rem 4rem; border-bottom: 3px solid var(--amber); }
+    h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.1; margin-bottom: 0.85rem; max-width: 720px; }
+    .hero p { color: #b7c4d6; max-width: 600px; margin-bottom: 1.75rem; }
+    .track-bar { display: flex; gap: 0.6rem; max-width: 580px; flex-wrap: wrap; }
+    .track-bar input { flex: 1; min-width: 220px; padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; }
+    .btn { padding: 0.82rem 1.35rem; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .samples { margin-top: 0.85rem; font-size: 0.8rem; color: #9eb0c8; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .sample-chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #fde68a; padding: 0.22rem 0.6rem; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; cursor: pointer; }
+    section { padding: 3.5rem 1.5rem; }
+    .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.85rem; }
+    .status-pill { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 99px; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600; background: #fef3c7; color: #92400e; margin-bottom: 0.75rem; }
+    .status-pill.delivered { background: #dcfce7; color: #166534; }
+    .timeline { list-style: none; margin-top: 1.25rem; border-left: 2px solid var(--border); padding-left: 1.25rem; display: grid; gap: 1rem; }
+    .timeline li { position: relative; }
+    .timeline li::before { content: ''; position: absolute; left: -1.62rem; top: 0.35rem; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
+    .timeline strong { display: block; font-size: 0.92rem; }
+    .timeline span { font-size: 0.82rem; color: var(--muted); }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.3rem; }
+    select, input[type="number"] { width: 100%; padding: 0.72rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-family: inherit; font-size: 0.92rem; }
+    .quote-box { background: var(--navy); color: #fff; border-radius: 10px; padding: 1.25rem; margin-top: 1rem; }
+    .quote-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.8rem; font-weight: 800; color: #fbbf24; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .field-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="studio-ribbon">
+    <span><strong>Live Industry Demo</strong> by KUNAKA TECH &middot; Freight Tracking &amp; Courier Quote Portal</span>
+    <span>
+      <a href="../../portfolio.html">&larr; Back to Archive</a> &nbsp;|&nbsp;
+      <a href="../../contact.html?service=webapp-marketplace#contactForm">Build This for Your Logistics Firm &rarr;</a>
+    </span>
+  </div>
+
+  <header>
+    <div class="wrap nav-row">
+      <div class="brand">ZAMBEZI <span>EXPRESS</span> FREIGHT</div>
+      <div style="font-size:0.85rem;color:#cbd5e1;">Harare &middot; Bulawayo &middot; Johannesburg &middot; Lusaka</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Cross-border freight &amp; overnight courier with live waybill tracking.</h1>
+      <p>Enter any waybill number to see real-time customs clearance and delivery checkpoints, or calculate an instant regional shipping rate below.</p>
+      <div class="track-bar">
+        <input id="trackInput" type="text" value="ZEF-84920" aria-label="Waybill tracking number">
+        <button id="trackBtn" type="button" class="btn btn-amber">Track Waybill &rarr;</button>
+      </div>
+      <div class="samples">
+        <span>Try sample waybills:</span>
+        <button type="button" class="sample-chip" data-id="ZEF-84920">ZEF-84920 (In Transit)</button>
+        <button type="button" class="sample-chip" data-id="ZEF-31044">ZEF-31044 (Delivered)</button>
+        <button type="button" class="sample-chip" data-id="ZEF-99210">ZEF-99210 (Customs Cleared)</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="card">
+        <span id="trackStatus" class="status-pill">IN TRANSIT — BEITBRIDGE CORRIDOR</span>
+        <h2 id="trackTitle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;margin-bottom:0.3rem;">Waybill ZEF-84920</h2>
+        <p id="trackRoute" style="color:var(--muted);font-size:0.9rem;">Johannesburg Hub &rarr; Harare Central Depot &middot; 14.5 kg Commercial Parcel</p>
+        <ul id="trackTimeline" class="timeline"></ul>
+      </div>
+
+      <div class="card">
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;margin-bottom:0.35rem;">Instant Shipping Quote</h2>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.15rem;">Calculate door-to-door or depot-to-depot freight rates.</p>
+        <div class="field-grid">
+          <div>
+            <label for="orig">Origin City</label>
+            <select id="orig">
+              <option value="HRE">Harare</option>
+              <option value="JNB" selected>Johannesburg</option>
+              <option value="BYO">Bulawayo</option>
+              <option value="LUN">Lusaka</option>
+            </select>
+          </div>
+          <div>
+            <label for="dest">Destination</label>
+            <select id="dest">
+              <option value="HRE" selected>Harare</option>
+              <option value="BYO">Bulawayo</option>
+              <option value="JNB">Johannesburg</option>
+              <option value="LUN">Lusaka</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div>
+            <label for="weight">Weight (kg)</label>
+            <input id="weight" type="number" min="1" max="500" value="12">
+          </div>
+          <div>
+            <label for="speed">Service Tier</label>
+            <select id="speed">
+              <option value="road">Road Express (2–3 Days)</option>
+              <option value="air">Overnight Air (24 Hours)</option>
+              <option value="bulk">Consolidated Freight (4–5 Days)</option>
+            </select>
+          </div>
+        </div>
+        <div class="quote-box">
+          <div style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:#9eb0c8;">Estimated Freight Rate</div>
+          <div id="freightPrice" class="quote-price">$48.00 USD</div>
+          <div id="freightEta" style="font-size:0.84rem;color:#cbd5e1;margin-top:0.25rem;">Estimated transit: 2–3 business days &middot; Includes customs manifest</div>
+        </div>
+        <a href="../../contact.html?service=webapp-marketplace#contactForm" class="btn btn-amber" style="width:100%;margin-top:1rem;">Build a Custom Portal Like This &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const DATA = {
+        'ZEF-84920': {
+          status: 'IN TRANSIT — BEITBRIDGE CORRIDOR',
+          delivered: false,
+          route: 'Johannesburg Hub → Harare Central Depot · 14.5 kg Commercial Parcel',
+          steps: [
+            ['Departed Beitbridge Border Post', 'Today, 06:40 · ZIMRA commercial manifest cleared'],
+            ['Arrived Musina Staging Yard', 'Yesterday, 21:15 · Truck #ZW-408 GPS verified'],
+            ['Dispatched from Johannesburg Hub', 'Yesterday, 14:00 · Sealed & weighed (14.5 kg)'],
+          ],
+        },
+        'ZEF-31044': {
+          status: 'DELIVERED — SIGNED BY RECIPIENT',
+          delivered: true,
+          route: 'Harare → Bulawayo CBD · 3.2 kg Priority Document Box',
+          steps: [
+            ['Delivered & Signed (T. Moyo)', 'Today, 09:18 · Proof of delivery photo archived'],
+            ['Out for Delivery — Bulawayo Rider #12', 'Today, 07:45 · SMS ETA sent to recipient'],
+            ['Sorted at Bulawayo Depot', 'Yesterday, 22:10 · Overnight linehaul arrived'],
+          ],
+        },
+        'ZEF-99210': {
+          status: 'CUSTOMS CLEARED — READY FOR DISPATCH',
+          delivered: false,
+          route: 'Lusaka → Harare Industrial Area · 42 kg Machinery Parts',
+          steps: [
+            ['Cleared Chirundu One-Stop Border', 'Today, 10:05 · Duty assessment completed'],
+            ['Loaded on Harare Express Shuttle', 'Yesterday, 16:30 · Palletized & insured'],
+            ['Collected from Lusaka Warehouse', 'Yesterday, 11:20 · Waybill issued'],
+          ],
+        },
+      };
+
+      const renderTrack = (id) => {
+        const key = id.trim().toUpperCase();
+        const item = DATA[key];
+        const statusEl = document.getElementById('trackStatus');
+        const titleEl = document.getElementById('trackTitle');
+        const routeEl = document.getElementById('trackRoute');
+        const listEl = document.getElementById('trackTimeline');
+        if (!item) {
+          statusEl.textContent = 'WAYBILL NOT FOUND';
+          statusEl.className = 'status-pill';
+          titleEl.textContent = `No record for "${key}"`;
+          routeEl.textContent = 'Try sample IDs ZEF-84920, ZEF-31044, or ZEF-99210 above.';
+          listEl.innerHTML = '';
+          return;
+        }
+        statusEl.textContent = item.status;
+        statusEl.className = 'status-pill' + (item.delivered ? ' delivered' : '');
+        titleEl.textContent = `Waybill ${key}`;
+        routeEl.textContent = item.route;
+        listEl.innerHTML = item.steps.map(s => `<li><strong>${s[0]}</strong><span>${s[1]}</span></li>`).join('');
+      };
+
+      document.getElementById('trackBtn').addEventListener('click', () => renderTrack(document.getElementById('trackInput').value));
+      document.querySelectorAll('.sample-chip').forEach(c => c.addEventListener('click', () => {
+        document.getElementById('trackInput').value = c.dataset.id;
+        renderTrack(c.dataset.id);
+      }));
+
+      const calcQuote = () => {
+        const o = document.getElementById('orig').value;
+        const d = document.getElementById('dest').value;
+        const w = Math.max(1, parseFloat(document.getElementById('weight').value) || 1);
+        const s = document.getElementById('speed').value;
+        const crossBorder = (o === 'JNB' || d === 'JNB' || o === 'LUN' || d === 'LUN') && o !== d;
+        const base = crossBorder ? 24 : 10;
+        const perKg = s === 'air' ? 4.5 : s === 'road' ? 2.0 : 1.35;
+        const total = base + w * perKg;
+        document.getElementById('freightPrice').textContent = `$${total.toFixed(2)} USD`;
+        const eta = s === 'air' ? '24 hours (Overnight Air)' : s === 'road' ? '2–3 business days (Road Express)' : '4–5 business days (Consolidated)';
+        document.getElementById('freightEta').textContent = `Estimated transit: ${eta} · ${crossBorder ? 'Includes customs manifest' : 'Domestic door-to-door'}`;
+      };
+
+      ['orig','dest','weight','speed'].forEach(id => document.getElementById(id).addEventListener('input', calcQuote));
+      renderTrack('ZEF-84920');
+      calcQuote();
+    })();
+  </script>
+</body>
+</html>

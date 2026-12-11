@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savanna Table Kitchen — Live Restaurant &amp; Ordering Demo | KUNAKA TECH</title>
+  <meta name="description" content="Interactive restaurant digital menu, takeaway order builder, and table reservation demo built by KUNAKA TECH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --ink: #1f1916;
+      --muted: #695e56;
+      --accent: #a84426;
+      --olive: #4d5d42;
+      --border: #e6ddd2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .studio-ribbon {
+      background: #111318; color: #f7f6f2; font-size: 0.82rem; padding: 0.6rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .studio-ribbon a { color: #5eead4; font-weight: 600; text-decoration: none; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    header { background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .logo { font-family: 'Instrument Serif', serif; font-size: 1.7rem; color: var(--ink); }
+    .hero { background: var(--ink); color: #faf6f0; padding: 3.75rem 1.5rem; }
+    h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 0.8rem; max-width: 700px; }
+    .hero p { color: #d1c7be; max-width: 560px; }
+    section { padding: 3.25rem 1.5rem; }
+    .layout { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 2rem; align-items: start; }
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tab { padding: 0.48rem 0.95rem; border-radius: 99px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .menu-list { display: grid; gap: 0.9rem; }
+    .dish { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.35rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .dish.hidden { display: none; }
+    .dish-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--olive); }
+    .dish p { font-size: 0.86rem; color: var(--muted); margin-top: 0.2rem; }
+    .add-dish { padding: 0.52rem 0.9rem; border-radius: 8px; border: 1px solid var(--ink); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .add-dish:hover { background: var(--ink); color: #fff; }
+    .order-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; position: sticky; top: 1.5rem; }
+    .order-item { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+    .btn { width: 100%; padding: 0.78rem 1rem; border-radius: 8px; border: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-top: 1rem; text-decoration: none; display: inline-block; text-align: center; }
+    .btn:hover { background: #8c371d; }
+    .reserve-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-top: 2.5rem; }
+    .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; margin: 1rem 0; }
+    input, select { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-family: inherit; }
+    .msg { display: none; margin-top: 0.85rem; padding: 0.8rem; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.85rem; }
+    .msg.show { display: block; }
+    @media (max-width: 900px) { .layout, .res-grid { grid-template-columns: 1fr; } .order-box { position: static; } }
+  </style>
+</head>
+<body>
+  <div class="studio-ribbon">
+    <span><strong>Live Industry Demo</strong> by KUNAKA TECH &middot; Restaurant Digital Menu &amp; Table Reservations</span>
+    <span>
+      <a href="../../portfolio.html">&larr; Back to Archive</a> &nbsp;|&nbsp;
+      <a href="../../contact.html?service=business-website#contactForm">Build This for Your Restaurant &rarr;</a>
+    </span>
+  </div>
+
+  <header>
+    <div class="wrap nav-row">
+      <div class="logo">Savanna Table Kitchen</div>
+      <span style="font-size:0.86rem;color:var(--muted);">Sam Levy's Village, Borrowdale &middot; Open 08:00 &ndash; 22:00</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Wood-fired plates, seasonal bowls &amp; zero-commission WhatsApp ordering.</h1>
+      <p>Tap any dish below to build a takeaway order or book a table for dinner—demonstrating how restaurants capture direct orders without losing 25% to delivery apps.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="layout">
+        <div>
+          <div class="tabs">
+            <button class="tab active" data-cat="all">Full Menu</button>
+            <button class="tab" data-cat="grill">Wood-Fired Grill</button>
+            <button class="tab" data-cat="veg">Vegetarian</button>
+            <button class="tab" data-cat="drinks">Coffee &amp; Drinks</button>
+          </div>
+          <div id="menuList" class="menu-list"></div>
+        </div>
+
+        <aside class="order-box">
+          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;margin-bottom:0.25rem;">Takeaway Order Tray</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:1rem;">Tap dishes on the left to add them.</p>
+          <div id="trayItems"><p style="font-size:0.86rem;color:var(--muted);">No dishes selected yet.</p></div>
+          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-top:0.9rem;">
+            <span>Total</span><span id="trayTotal">$0.00</span>
+          </div>
+          <button type="button" id="placeOrderBtn" class="btn">Send Takeaway Order &rarr;</button>
+          <div id="orderDone" class="msg">Order sent to kitchen! Prep time: ~20 mins. In production, this formats a clean WhatsApp order message directly to your cashier.</div>
+        </aside>
+      </div>
+
+      <div class="reserve-card">
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.45rem;">Reserve a Table</h2>
+        <form id="tableForm">
+          <div class="res-grid">
+            <input type="text" placeholder="Your Name" required>
+            <input type="date" id="resDate" required>
+            <select><option>18:30 (Dinner)</option><option>19:30 (Prime)</option><option>20:30 (Late)</option><option>12:30 (Lunch)</option></select>
+            <select><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8+ Private Table</option></select>
+          </div>
+          <button type="submit" class="btn" style="width:auto;padding:0.75rem 1.5rem;margin-top:0;">Confirm Table Booking</button>
+          <div id="resDone" class="msg">Table confirmed! We look forward to hosting you at Savanna Table Kitchen.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const DISHES = [
+        { id: 1, cat: 'grill', tag: 'Wood-Fired', name: 'Flame-Grilled Peri-Peri Half Chicken', price: 14, desc: 'Marinated 24 hours in birdseye chili, lemon, and garlic. Served with hand-cut chips.' },
+        { id: 2, cat: 'grill', tag: 'Signature', name: '300g Aged Rump Steak & Herb Butter', price: 19, desc: 'Seared over msasa embers with charred baby marrow and peppercorn jus.' },
+        { id: 3, cat: 'veg', tag: 'Vegetarian', name: 'Roasted Butternut & Halloumi Harvest Bowl', price: 12, desc: 'Wild rocket, toasted pumpkin seeds, quinoa, and honey-mustard dressing.' },
+        { id: 4, cat: 'veg', tag: 'Vegetarian', name: 'Wood-Fired Flatbread & Smoked Hummus', price: 9, desc: 'Warm sourdough flatbread brushed with rosemary oil and dukkah spice.' },
+        { id: 5, cat: 'drinks', tag: 'Roastery', name: 'Iced Vumba Espresso Tonic', price: 4.5, desc: 'Double-shot highland espresso layered over chilled tonic and fresh orange peel.' },
+        { id: 6, cat: 'drinks', tag: 'Fresh', name: 'Baobab & Ginger Cooler', price: 4, desc: 'House-pressed ginger, tangy baobab nectar, and mint over crushed ice.' },
+      ];
+      let tray = [];
+      let activeCat = 'all';
+      document.getElementById('resDate').value = new Date().toISOString().split('T')[0];
+
+      const renderMenu = () => {
+        const list = document.getElementById('menuList');
+        list.innerHTML = DISHES.map(d => `
+          <article class="dish ${activeCat !== 'all' && d.cat !== activeCat ? 'hidden' : ''}">
+            <div>
+              <span class="dish-tag">${d.tag}</span>
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;">${d.name}</h3>
+              <p>${d.desc}</p>
+            </div>
+            <button type="button" class="add-dish" data-id="${d.id}">+ $${d.price.toFixed(2)}</button>
+          </article>`).join('');
+        list.querySelectorAll('.add-dish').forEach(b => b.addEventListener('click', () => {
+          const dish = DISHES.find(x => x.id === parseInt(b.dataset.id, 10));
+          const ex = tray.find(t => t.id === dish.id);
+          if (ex) ex.qty += 1;
+          else tray.push({ ...dish, qty: 1 });
+          renderTray();
+        }));
+      };
+
+      const renderTray = () => {
+        const box = document.getElementById('trayItems');
+        const total = tray.reduce((s, i) => s + i.qty * i.price, 0);
+        document.getElementById('trayTotal').textContent = `$${total.toFixed(2)} USD`;
+        if (!tray.length) { box.innerHTML = '<p style="font-size:0.86rem;color:var(--muted);">No dishes selected yet.</p>'; return; }
+        box.innerHTML = tray.map(i => `<div class="order-item"><span>${i.qty} &times; ${i.name}</span><strong>$${(i.qty * i.price).toFixed(2)}</strong></div>`).join('');
+      };
+
+      document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        activeCat = t.dataset.cat;
+        renderMenu();
+      }));
+      document.getElementById('placeOrderBtn').addEventListener('click', () => {
+        if (tray.length) document.getElementById('orderDone').classList.add('show');
+      });
+      document.getElementById('tableForm').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('resDone').classList.add('show');
+      });
+      renderMenu();
+    })();
+  </script>
+</body>
+</html>

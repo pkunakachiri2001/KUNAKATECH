@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veld &amp; Brick Properties — Live Real Estate Demo | KUNAKA TECH</title>
+  <meta name="description" content="Interactive real estate property search and mortgage calculator demo built by KUNAKA TECH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --ink: #17191c;
+      --muted: #5d6470;
+      --accent: #165b4c;
+      --accent-soft: #e6f2ef;
+      --border: #e3e1da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .studio-ribbon {
+      background: #111318; color: #f7f6f2; font-size: 0.82rem; padding: 0.6rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .studio-ribbon a { color: #5eead4; font-weight: 600; text-decoration: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    header { background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.03em; }
+    .hero { padding: 3.5rem 1.5rem 3rem; background: #fff; border-bottom: 1px solid var(--border); }
+    h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2.1rem, 4.3vw, 3.2rem); line-height: 1.08; margin-bottom: 0.8rem; max-width: 720px; }
+    h1 em { font-family: 'Instrument Serif', serif; font-weight: 400; color: var(--accent); }
+    .filter-bar { display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 0.75rem; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; margin-top: 1.5rem; }
+    .toggle { display: inline-flex; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
+    .toggle button { border: none; background: transparent; padding: 0.5rem 0.95rem; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--muted); }
+    .toggle button.active { background: var(--ink); color: #fff; }
+    select, input { padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-family: inherit; font-size: 0.9rem; width: 100%; }
+    section { padding: 3.25rem 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+    .prop { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .prop.hidden { display: none; }
+    .prop-banner { height: 155px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+    .prop-tag { align-self: flex-start; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(0,0,0,0.35); padding: 0.22rem 0.6rem; border-radius: 4px; }
+    .prop-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 800; }
+    .prop-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; gap: 0.55rem; }
+    .specs { display: flex; gap: 0.85rem; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.6rem 0; margin: 0.25rem 0; }
+    .btn { padding: 0.68rem 1rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none; text-align: center; }
+    .btn:hover { background: #104539; }
+    .mort-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 2rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center; }
+    .mort-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    label { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+    .mort-out { background: var(--ink); color: #fff; border-radius: 12px; padding: 1.65rem; }
+    .mort-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; color: #5eead4; margin: 0.35rem 0; }
+    .toast { display: none; margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 8px; background: var(--accent-soft); color: #0f4c46; font-size: 0.86rem; font-weight: 600; }
+    .toast.show { display: block; }
+    @media (max-width: 900px) { .filter-bar, .grid, .mort-box { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .mort-fields { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="studio-ribbon">
+    <span><strong>Live Industry Demo</strong> by KUNAKA TECH &middot; Real Estate Listings &amp; Mortgage Portal</span>
+    <span>
+      <a href="../../portfolio.html">&larr; Back to Archive</a> &nbsp;|&nbsp;
+      <a href="../../contact.html?service=webapp-marketplace#contactForm">Build This for Your Agency &rarr;</a>
+    </span>
+  </div>
+
+  <header>
+    <div class="wrap nav-row">
+      <div class="brand">VELD &amp; BRICK PROPERTIES</div>
+      <a href="#mortgage" style="color:var(--accent);font-weight:600;text-decoration:none;font-size:0.88rem;">Mortgage Calculator &darr;</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Verified Harare residential &amp; commercial listings <em>without broker clutter.</em></h1>
+      <p style="color:var(--muted);max-width:580px;">Filter by Buy/Rent, suburb, and bedroom count in real time, then calculate monthly installments below.</p>
+      <div class="filter-bar">
+        <div class="toggle">
+          <button type="button" class="active" data-mode="buy">Buy</button>
+          <button type="button" data-mode="rent">Rent</button>
+        </div>
+        <select id="suburbFilter">
+          <option value="all">All Suburbs</option>
+          <option value="Borrowdale">Borrowdale</option>
+          <option value="Highlands">Highlands</option>
+          <option value="Avondale">Avondale</option>
+          <option value="Mount Pleasant">Mount Pleasant</option>
+        </select>
+        <select id="bedsFilter">
+          <option value="0">Any Bedrooms</option>
+          <option value="2">2+ Bedrooms</option>
+          <option value="3">3+ Bedrooms</option>
+          <option value="4">4+ Bedrooms</option>
+        </select>
+        <input id="propSearch" type="search" placeholder="Search title or feature...">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div id="propGrid" class="grid"></div>
+      <div id="viewToast" class="toast"></div>
+    </div>
+  </section>
+
+  <section id="mortgage" style="padding-top:0;">
+    <div class="wrap">
+      <div class="mort-box">
+        <div>
+          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.65rem;margin-bottom:0.4rem;">Monthly Installment Calculator</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1.25rem;">Helps buyers pre-qualify themselves before booking a viewing.</p>
+          <div class="mort-fields">
+            <div><label for="mPrice">Property Price (USD)</label><input id="mPrice" type="number" value="240000" step="5000"></div>
+            <div><label for="mDep">Deposit (%)</label><input id="mDep" type="number" value="25" min="5" max="80"></div>
+            <div><label for="mRate">Interest Rate (% / yr)</label><input id="mRate" type="number" value="10" step="0.5"></div>
+            <div><label for="mYears">Term (Years)</label><input id="mYears" type="number" value="15" min="1" max="30"></div>
+          </div>
+        </div>
+        <div class="mort-out">
+          <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#9ca3af;">Estimated Monthly Payment</div>
+          <div id="mortMonthly" class="mort-num">$1,934 / mo</div>
+          <div id="mortSub" style="font-size:0.84rem;color:#cbd5e1;margin-bottom:1rem;">Loan amount: $180,000 &middot; Deposit: $60,000</div>
+          <a href="../../contact.html?service=webapp-marketplace#contactForm" class="btn" style="display:block;background:#fff;color:#17191c;border-color:#fff;">Launch Your Property Portal &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const LISTINGS = [
+        { mode: 'buy', suburb: 'Borrowdale', beds: 4, baths: 3, sqm: 380, price: 325000, label: '$325,000', title: 'Modern 4-Bed Cluster with Borehole & Solar', grad: 'linear-gradient(135deg,#165b4c,#0e3a31)' },
+        { mode: 'buy', suburb: 'Highlands', beds: 3, baths: 2, sqm: 260, price: 215000, label: '$215,000', title: 'Renovated Garden Townhouse near Newlands', grad: 'linear-gradient(135deg,#2c3e50,#182430)' },
+        { mode: 'buy', suburb: 'Mount Pleasant', beds: 5, baths: 4, sqm: 510, price: 460000, label: '$460,000', title: 'Executive Double-Storey Residence + Cottage', grad: 'linear-gradient(135deg,#3d312a,#1f1916)' },
+        { mode: 'rent', suburb: 'Avondale', beds: 2, baths: 2, sqm: 115, price: 1150, label: '$1,150 / mo', title: 'Furnished 2-Bed Apartment with 24/7 Security', grad: 'linear-gradient(135deg,#1f4e5f,#112d38)' },
+        { mode: 'rent', suburb: 'Highlands', beds: 3, baths: 2, sqm: 220, price: 1850, label: '$1,850 / mo', title: '3-Bed Executive Cluster with 5kVA Solar', grad: 'linear-gradient(135deg,#354f52,#1d2e30)' },
+        { mode: 'rent', suburb: 'Borrowdale', beds: 4, baths: 3, sqm: 340, price: 2600, label: '$2,600 / mo', title: 'Ambassadorial 4-Bed Home with Pool & Guardhouse', grad: 'linear-gradient(135deg,#2b3a2e,#162018)' },
+      ];
+
+      let mode = 'buy';
+      const render = () => {
+        const sub = document.getElementById('suburbFilter').value;
+        const beds = parseInt(document.getElementById('bedsFilter').value, 10);
+        const q = document.getElementById('propSearch').value.trim().toLowerCase();
+        const grid = document.getElementById('propGrid');
+        grid.innerHTML = LISTINGS.map((p, idx) => {
+          const hide = p.mode !== mode || (sub !== 'all' && p.suburb !== sub) || p.beds < beds || (q && !p.title.toLowerCase().includes(q) && !p.suburb.toLowerCase().includes(q));
+          return `
+            <article class="prop ${hide ? 'hidden' : ''}">
+              <div class="prop-banner" style="background:${p.grad};">
+                <span class="prop-tag">${p.mode === 'buy' ? 'For Sale' : 'To Rent'} &middot; ${p.suburb}</span>
+                <div class="prop-price">${p.label}</div>
+              </div>
+              <div class="prop-body">
+                <strong>${p.title}</strong>
+                <div class="specs"><span>${p.beds} Beds</span><span>${p.baths} Baths</span><span>${p.sqm} m&sup2;</span></div>
+                <button type="button" class="btn view-btn" data-idx="${idx}">Schedule Viewing</button>
+              </div>
+            </article>`;
+        }).join('');
+        grid.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => {
+          const item = LISTINGS[parseInt(b.dataset.idx, 10)];
+          const toast = document.getElementById('viewToast');
+          toast.textContent = `Viewing requested for "${item.title}" (${item.suburb}). In production, this sends instant WhatsApp + calendar confirmation to the listing agent.`;
+          toast.classList.add('show');
+          if (item.mode === 'buy') {
+            document.getElementById('mPrice').value = item.price;
+            calcMortgage();
+          }
+        }));
+      };
+
+      const calcMortgage = () => {
+        const P = Math.max(10000, parseFloat(document.getElementById('mPrice').value) || 240000);
+        const depPct = Math.min(90, Math.max(0, parseFloat(document.getElementById('mDep').value) || 25));
+        const r = ((parseFloat(document.getElementById('mRate').value) || 10) / 100) / 12;
+        const n = Math.max(1, (parseFloat(document.getElementById('mYears').value) || 15)) * 12;
+        const dep = P * (depPct / 100);
+        const loan = P - dep;
+        const monthly = r > 0 ? loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : loan / n;
+        document.getElementById('mortMonthly').textContent = `$${Math.round(monthly).toLocaleString()} / mo`;
+        document.getElementById('mortSub').textContent = `Loan amount: $${Math.round(loan).toLocaleString()} · Deposit: $${Math.round(dep).toLocaleString()}`;
+      };
+
+      document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.toggle button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        mode = b.dataset.mode;
+        render();
+      }));
+      ['suburbFilter','bedsFilter','propSearch'].forEach(id => document.getElementById(id).addEventListener('input', render));
+      ['mPrice','mDep','mRate','mYears'].forEach(id => document.getElementById(id).addEventListener('input', calcMortgage));
+      render();
+      calcMortgage();
+    })();
+  </script>
+</body>
+</html>

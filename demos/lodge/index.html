@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyanga Pines Boutique Lodge — Live Hospitality Demo | KUNAKA TECH</title>
+  <meta name="description" content="Interactive boutique lodge and direct booking engine demo built by KUNAKA TECH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --surface: #ffffff;
+      --ink: #241d17;
+      --muted: #665a4f;
+      --accent: #9a4e2c;
+      --accent-soft: #f7e8e0;
+      --moss: #36493a;
+      --border: #e5ddd1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .studio-ribbon {
+      background: #111318; color: #f7f6f2; font-size: 0.82rem; padding: 0.6rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .studio-ribbon a { color: #5eead4; font-weight: 600; text-decoration: none; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    header { background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 20; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .logo { font-family: 'Instrument Serif', serif; font-size: 1.65rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.72rem 1.3rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #7f3d20; }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--border); }
+    .hero { background: #241d17; color: #faf6f0; padding: 4.5rem 1.5rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
+    .tag { display: inline-block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: #f4c2a7; margin-bottom: 0.85rem; font-weight: 600; }
+    h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 1rem; }
+    .hero p { color: #d6ccc2; font-size: 1.03rem; max-width: 540px; margin-bottom: 1.5rem; }
+    .calc-card { background: #fff; color: var(--ink); border-radius: 16px; padding: 1.75rem; box-shadow: 0 24px 50px rgba(0,0,0,0.28); }
+    .calc-card h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.3rem; }
+    select, input { width: 100%; padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-family: inherit; font-size: 0.92rem; }
+    .addons { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.9rem 0 1.1rem; font-size: 0.88rem; }
+    .addons label { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 0.5rem; margin: 0; cursor: pointer; }
+    .addons input { width: auto; }
+    .total-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+    .total-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .total-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; color: var(--accent); }
+    .savings { font-size: 0.8rem; color: var(--moss); font-weight: 600; margin-top: 0.25rem; }
+    section { padding: 4rem 1.5rem; }
+    .suites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; margin-top: 2rem; }
+    .suite { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .suite-visual { height: 150px; display: flex; align-items: end; padding: 1rem; color: #fff; font-family: 'Instrument Serif', serif; font-size: 1.35rem; }
+    .suite-body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; gap: 0.55rem; }
+    .suite-price { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--accent); font-size: 1.15rem; }
+    .suite-meta { font-size: 0.86rem; color: var(--muted); flex: 1; }
+    .booked-msg { display: none; margin-top: 0.85rem; padding: 0.8rem; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.85rem; }
+    .booked-msg.show { display: block; }
+    @media (max-width: 900px) { .hero-grid, .suites { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="studio-ribbon">
+    <span><strong>Live Industry Demo</strong> by KUNAKA TECH &middot; Hospitality &amp; Direct Booking Engine</span>
+    <span>
+      <a href="../../portfolio.html">&larr; Back to Archive</a> &nbsp;|&nbsp;
+      <a href="../../contact.html?service=business-website#contactForm">Build This for Your Lodge &rarr;</a>
+    </span>
+  </div>
+
+  <header>
+    <div class="wrap nav-row">
+      <a href="#" class="logo">Nyanga Pines Lodge</a>
+      <div style="display:flex;gap:0.75rem;align-items:center;">
+        <a href="#suites" class="btn btn-outline" style="padding:0.5rem 0.95rem;">View Chalets</a>
+        <a href="#calculator" class="btn btn-primary" style="padding:0.5rem 0.95rem;">Book Direct (Save 18%)</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="calculator">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Eastern Highlands, Zimbabwe &middot; 1,920m Elevation</span>
+        <h1>Mist-wrapped pine valleys, fireplace chalets &amp; <em>direct booking rates.</em></h1>
+        <p>Why pay 18% extra on third-party booking portals? Reserve your mountain chalet directly with instant confirmation, breakfast included, and flexible EcoCash or Visa settlement.</p>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.88rem;color:#d6ccc2;">
+          <span>&bull; 12 Private Timber Chalets</span>
+          <span>&bull; Starlink Wi-Fi &amp; Solar Backup</span>
+          <span>&bull; Guided Trout &amp; Waterfall Trails</span>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <h2>Instant Stay Price Calculator</h2>
+        <form id="lodgeForm">
+          <div style="margin-bottom:0.85rem;">
+            <label for="suiteSel">Select Suite / Chalet</label>
+            <select id="suiteSel">
+              <option value="115">Pine Valley Studio ($115 / night)</option>
+              <option value="175" selected>Cedar Fireplace Chalet ($175 / night)</option>
+              <option value="260">Executive Ridge Villa ($260 / night)</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="nightsInput">Nights</label>
+              <input id="nightsInput" type="number" min="1" max="21" value="3">
+            </div>
+            <div>
+              <label for="guestsInput">Guests</label>
+              <input id="guestsInput" type="number" min="1" max="6" value="2">
+            </div>
+          </div>
+          <div class="addons">
+            <label><input type="checkbox" class="lodge-addon" value="45"> Guided Mutarazi Falls Excursion (+$45)</label>
+            <label><input type="checkbox" class="lodge-addon" value="30"> Private Bush Dinner &amp; Firepit (+$30)</label>
+            <label><input type="checkbox" class="lodge-addon" value="65"> Harare Airport Transfer (+$65)</label>
+          </div>
+          <div class="total-box">
+            <div class="total-row">
+              <span style="font-size:0.84rem;color:var(--muted);">Direct Rate Total</span>
+              <span id="lodgeTotal" class="total-price">$525 USD</span>
+            </div>
+            <div id="lodgeSavings" class="savings">You save $95 compared to OTA booking platforms</div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Hold Direct Reservation &rarr;</button>
+          <div id="lodgeBooked" class="booked-msg">
+            Reservation held! Ref <strong>#NPL-2084</strong>. In production, this emails the guest invoice and pings your front desk on WhatsApp immediately.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="suites">
+    <div class="wrap">
+      <span class="tag" style="color:var(--accent);">Accommodation</span>
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:2rem;">Three distinct mountain stays</h2>
+      <div class="suites">
+        <article class="suite">
+          <div class="suite-visual" style="background:linear-gradient(135deg,#36493a,#1e2a21);">Pine Valley Studio</div>
+          <div class="suite-body">
+            <div class="suite-price">$115 / night</div>
+            <p class="suite-meta">Ideal for solo retreats or couples. Queen bed, timber deck overlooking the trout stream, breakfast included.</p>
+            <button class="btn btn-outline pick-suite" data-rate="115">Calculate Stay</button>
+          </div>
+        </article>
+        <article class="suite">
+          <div class="suite-visual" style="background:linear-gradient(135deg,#6b3a24,#3a1e12);">Cedar Fireplace Chalet</div>
+          <div class="suite-body">
+            <div class="suite-price">$175 / night</div>
+            <p class="suite-meta">Wood-burning hearth, soaking tub, panoramic valley glazing, and private morning coffee service.</p>
+            <button class="btn btn-outline pick-suite" data-rate="175">Calculate Stay</button>
+          </div>
+        </article>
+        <article class="suite">
+          <div class="suite-visual" style="background:linear-gradient(135deg,#2c241d,#4b3f35);">Executive Ridge Villa</div>
+          <div class="suite-body">
+            <div class="suite-price">$260 / night</div>
+            <p class="suite-meta">Two en-suite bedrooms, lounge, private braai deck, and dedicated concierge for families or executive offsites.</p>
+            <button class="btn btn-outline pick-suite" data-rate="260">Calculate Stay</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const suiteSel = document.getElementById('suiteSel');
+      const nightsInput = document.getElementById('nightsInput');
+      const guestsInput = document.getElementById('guestsInput');
+      const addons = document.querySelectorAll('.lodge-addon');
+      const totalEl = document.getElementById('lodgeTotal');
+      const savingsEl = document.getElementById('lodgeSavings');
+
+      const update = () => {
+        const rate = parseInt(suiteSel.value, 10) || 175;
+        const nights = Math.max(1, parseInt(nightsInput.value, 10) || 1);
+        const guests = Math.max(1, parseInt(guestsInput.value, 10) || 1);
+        const extraGuests = guests > 2 ? (guests - 2) * 25 * nights : 0;
+        let addonSum = 0;
+        addons.forEach(a => { if (a.checked) addonSum += parseInt(a.value, 10); });
+        const total = rate * nights + extraGuests + addonSum;
+        const otaSave = Math.round(total * 0.18);
+        totalEl.textContent = `$${total.toLocaleString()} USD`;
+        savingsEl.textContent = `You save ~$${otaSave.toLocaleString()} USD compared to 18% OTA commissions`;
+      };
+
+      suiteSel.addEventListener('change', update);
+      nightsInput.addEventListener('input', update);
+      guestsInput.addEventListener('input', update);
+      addons.forEach(a => a.addEventListener('change', update));
+      document.querySelectorAll('.pick-suite').forEach(btn => {
+        btn.addEventListener('click', () => {
+          suiteSel.value = btn.dataset.rate;
+          update();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      document.getElementById('lodgeForm').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('lodgeBooked').classList.add('show');
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

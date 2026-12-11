@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kura Goods — Modern Retail &amp; E-Commerce Demo | KUNAKA TECH</title>
+  <meta name="description" content="Interactive e-commerce storefront with slide-out cart and EcoCash/Paynow/Card checkout demo built by KUNAKA TECH.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --ink: #181412;
+      --muted: #655e58;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e7e2da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .studio-ribbon {
+      background: #111318; color: #f7f6f2; font-size: 0.82rem; padding: 0.6rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .studio-ribbon a { color: #5eead4; font-weight: 600; text-decoration: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    header { background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 20; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cart-btn { background: var(--ink); color: #fff; border: none; padding: 0.58rem 1.05rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .cart-count { background: var(--accent); color: #fff; border-radius: 99px; padding: 0.08rem 0.5rem; font-size: 0.76rem; }
+    .hero { padding: 3.5rem 1.5rem 2.75rem; border-bottom: 1px solid var(--border); background: #fff; }
+    h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.06; margin-bottom: 0.75rem; max-width: 720px; }
+    .hero p { color: var(--muted); max-width: 580px; margin-bottom: 1.5rem; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.25rem; }
+    .pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .pill { padding: 0.45rem 0.95rem; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .search-box { padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 0.88rem; min-width: 220px; }
+    section { padding: 3rem 1.5rem 4.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .prod { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .prod.hidden { display: none; }
+    .prod-art { height: 180px; display: flex; flex-direction: column; justify-content: space-between; padding: 1.1rem; color: #fff; }
+    .prod-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; font-weight: 600; }
+    .prod-title-art { font-family: 'Instrument Serif', serif; font-size: 1.5rem; }
+    .prod-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; gap: 0.5rem; }
+    .prod-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .price { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.08rem; color: var(--accent); }
+    .desc { font-size: 0.86rem; color: var(--muted); flex: 1; }
+    .add-btn { width: 100%; margin-top: 0.65rem; padding: 0.68rem; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .add-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(24,20,18,0.45); opacity: 0; pointer-events: none; transition: 0.25s; z-index: 40; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; width: min(400px, 92vw); height: 100vh; background: #fff; z-index: 50; transform: translateX(100%); transition: 0.3s ease; display: flex; flex-direction: column; border-left: 1px solid var(--border); }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 1.25rem 1.4rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-items { flex: 1; overflow-y: auto; padding: 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); }
+    .qty-row { display: flex; align-items: center; gap: 0.45rem; }
+    .qty-btn { width: 26px; height: 26px; border: 1px solid var(--border); background: var(--bg); border-radius: 6px; cursor: pointer; font-weight: 700; }
+    .drawer-foot { padding: 1.25rem 1.4rem; border-top: 1px solid var(--border); background: var(--bg); }
+    .pay-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0.75rem 0 1rem; }
+    .pay-opt { padding: 0.45rem; border: 1px solid var(--border); background: #fff; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer; text-align: center; }
+    .pay-opt.active { border-color: var(--accent); background: var(--accent-soft); color: #78350f; }
+    .checkout-msg { display: none; margin-top: 0.75rem; padding: 0.75rem; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.82rem; }
+    .checkout-msg.show { display: block; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="studio-ribbon">
+    <span><strong>Live Industry Demo</strong> by KUNAKA TECH &middot; Retail E-Commerce &amp; Mobile Checkout</span>
+    <span>
+      <a href="../../portfolio.html">&larr; Back to Archive</a> &nbsp;|&nbsp;
+      <a href="../../contact.html?service=webapp-marketplace#contactForm">Commission an Online Store &rarr;</a>
+    </span>
+  </div>
+
+  <header>
+    <div class="wrap nav-row">
+      <div class="brand">KURA GOODS</div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span style="font-size:0.84rem;color:var(--muted);">Free Harare delivery over $60</span>
+        <button type="button" id="openCartBtn" class="cart-btn">Bag <span id="cartCount" class="cart-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Everyday leather, stoneware &amp; roasted coffee — crafted to last.</h1>
+      <p>Test a real mobile-first shopping flow: filter products, add items to the slide-out bag, and preview EcoCash, Paynow, or Visa checkout.</p>
+      <div class="toolbar">
+        <div class="pills">
+          <button class="pill active" data-cat="all">All Goods</button>
+          <button class="pill" data-cat="leather">Leather</button>
+          <button class="pill" data-cat="coffee">Coffee</button>
+          <button class="pill" data-cat="home">Home &amp; Ceramic</button>
+        </div>
+        <input id="storeSearch" class="search-box" type="search" placeholder="Search products...">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div id="productGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping bag">
+    <div class="drawer-head">
+      <strong style="font-family:'Plus Jakarta Sans',sans-serif;">Your Shopping Bag</strong>
+      <button type="button" id="closeCartBtn" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">&times;</button>
+    </div>
+    <div id="drawerItems" class="drawer-items"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem;">
+        <span>Subtotal</span><span id="cartTotal">$0.00</span>
+      </div>
+      <div id="deliveryNote" style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem;">Add $60 more for free same-day delivery</div>
+      <div class="pay-row">
+        <button type="button" class="pay-opt active">EcoCash</button>
+        <button type="button" class="pay-opt">Paynow</button>
+        <button type="button" class="pay-opt">Visa / Card</button>
+      </div>
+      <button type="button" id="checkoutBtn" class="add-btn" style="margin-top:0;">Complete Demo Order &rarr;</button>
+      <div id="checkoutMsg" class="checkout-msg">Order #KR-7812 confirmed! In your live store, this triggers instant Paynow/Stripe payment and WhatsApp dispatch alerts.</div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        { id: 1, name: 'Vumba Single-Origin Roast (500g)', cat: 'coffee', price: 14, color: 'linear-gradient(135deg,#3e2723,#1b110f)', desc: 'Washed highland Arabica with dark cocoa and citrus notes. Roasted weekly in Harare.' },
+        { id: 2, name: 'Hand-Stitched Weekender Tote', cat: 'leather', price: 85, color: 'linear-gradient(135deg,#78350f,#451a03)', desc: 'Full-grain saddle leather with brass rivets and padded 15-inch laptop sleeve.' },
+        { id: 3, name: 'Matte Clay Pour-Over Set', cat: 'home', price: 38, color: 'linear-gradient(135deg,#57534e,#292524)', desc: 'Wheel-thrown ceramic dripper and carafe glazed in warm speckled limestone.' },
+        { id: 4, name: 'Minimalist Cardholder Wallet', cat: 'leather', price: 24, color: 'linear-gradient(135deg,#44403c,#1c1917)', desc: 'Slim 6-slot vegetable-tanned leather wallet that develops a rich patina.' },
+        { id: 5, name: 'Nyanga Cold Brew Concentrate', cat: 'coffee', price: 18, color: 'linear-gradient(135deg,#451a03,#292524)', desc: '18-hour slow-steeped concentrate bottle (makes 10 iced lattes or tonics).' },
+        { id: 6, name: 'Woven Cotton Table Runner', cat: 'home', price: 32, color: 'linear-gradient(135deg,#6b5b47,#3b3228)', desc: 'Heavyweight hand-loomed unbleached cotton with subtle terracotta stripes.' },
+      ];
+
+      let cart = [{ ...PRODUCTS[0], qty: 1 }];
+      let activeCat = 'all';
+
+      const grid = document.getElementById('productGrid');
+      const renderProducts = () => {
+        const q = document.getElementById('storeSearch').value.trim().toLowerCase();
+        grid.innerHTML = PRODUCTS.map(p => {
+          const hide = (activeCat !== 'all' && p.cat !== activeCat) || (q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q));
+          return `
+            <article class="prod ${hide ? 'hidden' : ''}">
+              <div class="prod-art" style="background:${p.color};">
+                <span class="prod-cat">${p.cat}</span>
+                <span class="prod-title-art">${p.name.split(' ')[0]}</span>
+              </div>
+              <div class="prod-body">
+                <div class="prod-top"><strong>${p.name}</strong><span class="price">$${p.price}</span></div>
+                <p class="desc">${p.desc}</p>
+                <button type="button" class="add-btn" data-add="${p.id}">Add to Bag — $${p.price}</button>
+              </div>
+            </article>`;
+        }).join('');
+        grid.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+          const id = parseInt(b.dataset.add, 10);
+          const found = cart.find(c => c.id === id);
+          if (found) found.qty += 1;
+          else cart.push({ ...PRODUCTS.find(p => p.id === id), qty: 1 });
+          renderCart();
+          openDrawer();
+        }));
+      };
+
+      const renderCart = () => {
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+        document.getElementById('cartCount').textContent = count;
+        document.getElementById('cartTotal').textContent = `$${total.toFixed(2)} USD`;
+        document.getElementById('deliveryNote').textContent = total >= 60 ? 'Unlocked: Free same-day Harare delivery!' : `Add $${(60 - total).toFixed(2)} more for free same-day delivery`;
+        const wrap = document.getElementById('drawerItems');
+        if (!cart.length) {
+          wrap.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Your bag is empty. Add any item to test checkout.</p>';
+          return;
+        }
+        wrap.innerHTML = cart.map(i => `
+          <div class="cart-item">
+            <div><strong style="font-size:0.9rem;display:block;">${i.name}</strong><span style="font-size:0.82rem;color:var(--muted);">$${i.price} each</span></div>
+            <div class="qty-row">
+              <button type="button" class="qty-btn" data-dec="${i.id}">-</button>
+              <span>${i.qty}</span>
+              <button type="button" class="qty-btn" data-inc="${i.id}">+</button>
+            </div>
+          </div>`).join('');
+        wrap.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {
+          const item = cart.find(c => c.id === parseInt(b.dataset.inc, 10));
+          if (item) item.qty += 1;
+          renderCart();
+        }));
+        wrap.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => {
+          const id = parseInt(b.dataset.dec, 10);
+          const item = cart.find(c => c.id === id);
+          if (item) {
+            item.qty -= 1;
+            if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+          }
+          renderCart();
+        }));
+      };
+
+      const openDrawer = () => { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('drawerBackdrop').classList.add('open'); };
+      const closeDrawer = () => { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('drawerBackdrop').classList.remove('open'); };
+
+      document.getElementById('openCartBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+      document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => {
+        document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        activeCat = p.dataset.cat;
+        renderProducts();
+      }));
+      document.getElementById('storeSearch').addEventListener('input', renderProducts);
+      document.querySelectorAll('.pay-opt').forEach(o => o.addEventListener('click', () => {
+        document.querySelectorAll('.pay-opt').forEach(x => x.classList.remove('active'));
+        o.classList.add('active');
+      }));
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (cart.length) document.getElementById('checkoutMsg').classList.add('show');
+      });
+
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
