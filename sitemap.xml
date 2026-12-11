@@ -1,43 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://kunakatech.tech/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>1.00</priority>
-  </url>
-  <url>
-    <loc>https://kunakatech.tech/services.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://kunakatech.tech/products.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://kunakatech.tech/portfolio.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://kunakatech.tech/about.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://kunakatech.tech/blog.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://kunakatech.tech/case-studies.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://kunakatech.tech/contact.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.75</priority>
-  </url>
+  <!-- Core Pages -->
+  <url><loc>https://kunakatech.tech/</loc><lastmod>2026-06-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://kunakatech.tech/services.html</loc><lastmod>2026-06-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kunakatech.tech/portfolio.html</loc><lastmod>2026-06-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kunakatech.tech/products.html</loc><lastmod>2026-06-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kunakatech.tech/case-studies.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://kunakatech.tech/about.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kunakatech.tech/blog.html</loc><lastmod>2026-06-02</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://kunakatech.tech/contact.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+
+  <!-- Deep Case Studies -->
+  <url><loc>https://kunakatech.tech/case-studies/famba.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://kunakatech.tech/case-studies/parentanova.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Live Interactive Industry Demos -->
+  <url><loc>https://kunakatech.tech/demos/clinic/index.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kunakatech.tech/demos/lodge/index.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kunakatech.tech/demos/logistics/index.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kunakatech.tech/demos/store/index.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kunakatech.tech/demos/realestate/index.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kunakatech.tech/demos/restaurant/index.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Client SEO Articles -->
+  <url><loc>https://kunakatech.tech/articles/website-cost-zimbabwe-2026.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/ecocash-paynow-stripe-integration.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/custom-web-app-vs-wordpress-wix.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/direct-bookings-clinics-lodges.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/practical-ai-chatbots-for-smes.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/architecting-famba-mobility-marketplace.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/mobile-speed-whatsapp-traffic.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/launching-mvp-in-three-weeks.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/ecommerce-checkout-ux-mobile.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kunakatech.tech/articles/prepare-project-brief-hire-developer.html</loc><lastmod>2026-06-02</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+
+  <!-- Legal -->
+  <url><loc>https://kunakatech.tech/privacy.html</loc><lastmod>2026-06-02</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://kunakatech.tech/terms.html</loc><lastmod>2026-06-02</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

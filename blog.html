@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="Expert insights on web development, AI solutions, cloud engineering, and SEO from KUNAKA TECH.">
-  <meta name="author" content="KUNAKA TECH">
+  <meta name="description" content="Practical client guides and engineering notes from KUNAKA TECH on website pricing, EcoCash/Paynow/Stripe payments, direct bookings, AI automation, and web performance.">
+  <meta name="author" content="Panashe Kunaka — KUNAKA TECH">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <title>Blog &amp; Technical Guides | KUNAKA TECH — Web, AI &amp; Cloud Insights</title>
+  <title>Technical Notes &amp; Client Guides | KUNAKA TECH</title>
   <link rel="canonical" href="https://kunakatech.tech/blog.html">
-  <meta property="og:title" content="Blog & Technical Guides | KUNAKA TECH">
-  <meta property="og:description" content="In-depth engineering articles on responsive web development, AI SEO, LLM architecture, Azure cloud, and Web3.">
+  <meta property="og:title" content="Technical Notes &amp; Client Guides | KUNAKA TECH">
+  <meta property="og:description" content="10 practical engineering &amp; business guides on website costs, EcoCash/Paynow/Stripe, direct booking engines, and AI automation.">
   <meta property="og:url" content="https://kunakatech.tech/blog.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KUNAKA TECH">
   <meta property="og:locale" content="en_ZW">
-  <meta property="og:image" content="https://kunakatech.tech/kunaka_tech_logo%20(3).png">
+  <meta property="og:image" content="https://kunakatech.tech/assets/blog-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Blog & Technical Guides | KUNAKA TECH">
-  <meta name="twitter:description" content="Expert insights on web development, AI solutions, cloud engineering, and SEO.">
-  <meta name="twitter:image" content="https://kunakatech.tech/kunaka_tech_logo%20(3).png">
+  <meta name="twitter:title" content="Technical Notes &amp; Client Guides | KUNAKA TECH">
+  <meta name="twitter:description" content="Practical guides on website pricing, local/global payments, and high-converting web apps.">
+  <meta name="twitter:image" content="https://kunakatech.tech/assets/blog-hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -34,8 +34,8 @@
     "@graph": [
       {
         "@type": "Blog",
-        "name": "KUNAKA TECH Blog",
-        "description": "Expert insights on web development, AI, and software engineering",
+        "name": "KUNAKA TECH Technical Notes & Client Guides",
+        "description": "Practical guides on website pricing, payment integrations, marketplaces, and applied AI.",
         "url": "https://kunakatech.tech/blog.html",
         "publisher": {"@type": "Organization", "name": "KUNAKA TECH", "url": "https://kunakatech.tech/"}
       },
@@ -43,7 +43,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kunakatech.tech/"},
-          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kunakatech.tech/blog.html"}
+          {"@type": "ListItem", "position": 2, "name": "Technical Notes", "item": "https://kunakatech.tech/blog.html"}
         ]
       }
     ]
@@ -51,7 +51,7 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to articles</a>
   <div id="scroll-progress"></div>
 
   <nav role="navigation" aria-label="Main navigation">
@@ -72,9 +72,7 @@
         <li><a href="contact.html" class="nav-link nav-cta">Start a Project</a></li>
       </ul>
       <button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
@@ -82,150 +80,154 @@
   <section class="page-hero">
     <div class="hero-media-layer" aria-hidden="true">
       <img src="assets/blog-hero.jpg" alt="" class="hero-poster-bg" fetchpriority="high" decoding="async">
-      <video autoplay muted loop playsinline preload="auto" poster="assets/blog-hero.jpg">
-        <source src="assets/service.mp4" type="video/mp4">
-      </video>
     </div>
     <div class="hero-content">
-      <span class="section-eyebrow">Engineering Journal</span>
-      <h1>Insights &amp; <span class="gradient-text">Technical Guides</span></h1>
-      <p>Deep dives on modern web architecture, applied AI, cloud operations, and performance optimization from the KUNAKA TECH team.</p>
+      <span class="section-eyebrow">Engineering Journal &amp; Client Guides</span>
+      <h1>Practical guides on <span class="serif-italic">shipping software that pays.</span></h1>
+      <p>Plain-English breakdowns of website pricing, EcoCash/Paynow/Stripe payments, direct bookings, AI automation, and real production architecture.</p>
     </div>
   </section>
 
   <main class="blog-container" id="main-content">
-    <div class="author-info-section scroll-reveal">
-      <h2>Written by KUNAKA TECH Engineers</h2>
-      <div class="author-bio">
-        <p><strong>KUNAKA TECH</strong> shares practical lessons from building production web platforms, mobile apps, and AI systems for clients across Zimbabwe, South Africa, India, Germany, and the UK.</p>
+    <div class="blog-controls">
+      <div class="filter-buttons" role="group" aria-label="Filter articles by topic">
+        <button type="button" class="filter-btn active" data-blog-cat="all">All (10)</button>
+        <button type="button" class="filter-btn" data-blog-cat="pricing">Pricing &amp; Strategy</button>
+        <button type="button" class="filter-btn" data-blog-cat="payments">Payments &amp; Commerce</button>
+        <button type="button" class="filter-btn" data-blog-cat="engineering">Engineering</button>
+        <button type="button" class="filter-btn" data-blog-cat="conversion">Conversion &amp; Speed</button>
+        <button type="button" class="filter-btn" data-blog-cat="ai">Applied AI</button>
       </div>
+      <input type="search" id="blogSearch" class="blog-search" placeholder="Search guides (e.g. EcoCash, cost, MVP)..." aria-label="Search articles">
     </div>
 
-    <div class="blog-posts">
-      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
-        <meta itemprop="author" content="KUNAKA TECH">
-        <meta itemprop="datePublished" content="2026-05-20">
-        <div class="blog-card-meta">
-          <span class="blog-card-date">May 20, 2026</span>
-          <span class="blog-read-time">5 min read</span>
-        </div>
-        <h3 itemprop="headline">Building Responsive Web Applications in 2026</h3>
-        <p itemprop="description">Master fluid layouts using modern CSS Grid, container queries, clamp typography, and mobile-first ergonomics that shine across every screen size.</p>
-        <div class="blog-card-tags"><span class="blog-tag">Web Dev</span><span class="blog-tag">CSS</span><span class="blog-tag">Responsive</span></div>
-        <button type="button" class="blog-card-read" data-article="responsive">Read Full Article →</button>
+    <div class="blog-posts" id="blogGrid">
+      <article class="blog-card" data-blog-cat="pricing">
+        <div class="blog-card-meta"><span>June 2, 2026</span><span>6 min read</span></div>
+        <h3>How Much Does a Business Website Cost in 2026?</h3>
+        <p>A transparent breakdown of what a company website, e-commerce store, or custom web platform actually costs in Zimbabwe and globally—and how to avoid template traps.</p>
+        <div class="blog-card-tags"><span class="blog-tag">Pricing</span><span class="blog-tag">Small Business</span></div>
+        <a href="articles/website-cost-zimbabwe-2026.html" class="blog-card-read">Read Full Guide →</a>
       </article>
 
-      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
-        <meta itemprop="author" content="KUNAKA TECH">
-        <meta itemprop="datePublished" content="2026-05-18">
-        <div class="blog-card-meta">
-          <span class="blog-card-date">May 18, 2026</span>
-          <span class="blog-read-time">6 min read</span>
-        </div>
-        <h3 itemprop="headline">SEO Optimization: Getting Cited by AI Search Engines</h3>
-        <p itemprop="description">How structured JSON-LD data, semantic HTML, E-E-A-T authority signals, and crisp technical clarity help modern sites rank in AI-driven search.</p>
-        <div class="blog-card-tags"><span class="blog-tag">SEO</span><span class="blog-tag">AI Search</span><span class="blog-tag">Schema</span></div>
-        <button type="button" class="blog-card-read" data-article="seo">Read Full Article →</button>
+      <article class="blog-card" data-blog-cat="payments">
+        <div class="blog-card-meta"><span>May 29, 2026</span><span>7 min read</span></div>
+        <h3>Integrating EcoCash, Paynow, Zipit &amp; Stripe Into Your Site</h3>
+        <p>Practical engineering guide for combining Zimbabwean mobile money with international Visa/Stripe payments inside one reliable checkout.</p>
+        <div class="blog-card-tags"><span class="blog-tag">EcoCash</span><span class="blog-tag">Paynow</span><span class="blog-tag">Stripe</span></div>
+        <a href="articles/ecocash-paynow-stripe-integration.html" class="blog-card-read">Read Full Guide →</a>
       </article>
 
-      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
-        <meta itemprop="author" content="KUNAKA TECH">
-        <meta itemprop="datePublished" content="2026-05-15">
-        <div class="blog-card-meta">
-          <span class="blog-card-date">May 15, 2026</span>
-          <span class="blog-read-time">7 min read</span>
-        </div>
-        <h3 itemprop="headline">AI-Powered Web Development: Building Smarter Apps</h3>
-        <p itemprop="description">Practical architectural patterns for integrating LLM APIs, streaming responses, secure backend proxies, and graceful fallbacks in web apps.</p>
-        <div class="blog-card-tags"><span class="blog-tag">AI/ML</span><span class="blog-tag">LLMs</span><span class="blog-tag">Architecture</span></div>
-        <button type="button" class="blog-card-read" data-article="ai-web">Read Full Article →</button>
+      <article class="blog-card" data-blog-cat="engineering">
+        <div class="blog-card-meta"><span>May 26, 2026</span><span>6 min read</span></div>
+        <h3>Custom Web App vs. WordPress or Wix: When to Upgrade</h3>
+        <p>An honest comparison of drag-and-drop site builders vs. custom-coded websites so you invest in what actually fits your growth stage.</p>
+        <div class="blog-card-tags"><span class="blog-tag">Architecture</span><span class="blog-tag">Next.js</span></div>
+        <a href="articles/custom-web-app-vs-wordpress-wix.html" class="blog-card-read">Read Full Guide →</a>
       </article>
 
-      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
-        <meta itemprop="author" content="KUNAKA TECH">
-        <meta itemprop="datePublished" content="2026-05-12">
-        <div class="blog-card-meta">
-          <span class="blog-card-date">May 12, 2026</span>
-          <span class="blog-read-time">6 min read</span>
-        </div>
-        <h3 itemprop="headline">Cloud Solutions: Deploying &amp; Scaling on Azure</h3>
-        <p itemprop="description">A practical blueprint for containerizing workloads, configuring automated CI/CD pipelines, and hardening production deployments on Azure.</p>
-        <div class="blog-card-tags"><span class="blog-tag">Cloud</span><span class="blog-tag">Azure</span><span class="blog-tag">DevOps</span></div>
-        <button type="button" class="blog-card-read" data-article="azure">Read Full Article →</button>
+      <article class="blog-card" data-blog-cat="conversion">
+        <div class="blog-card-meta"><span>May 22, 2026</span><span>5 min read</span></div>
+        <h3>How Clinics &amp; Lodges Double Direct Bookings Without 20% Fees</h3>
+        <p>How transparent stay calculators, live medical slot pickers, and WhatsApp confirmations eliminate phone-tag and OTA commissions.</p>
+        <div class="blog-card-tags"><span class="blog-tag">Hospitality</span><span class="blog-tag">Clinics</span></div>
+        <a href="articles/direct-bookings-clinics-lodges.html" class="blog-card-read">Read Full Guide →</a>
       </article>
 
-      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
-        <meta itemprop="author" content="KUNAKA TECH">
-        <meta itemprop="datePublished" content="2026-05-10">
-        <div class="blog-card-meta">
-          <span class="blog-card-date">May 10, 2026</span>
-          <span class="blog-read-time">5 min read</span>
-        </div>
-        <h3 itemprop="headline">Performance Optimization: Making Websites Lightning Fast</h3>
-        <p itemprop="description">Actionable techniques for cutting Time to First Byte, eliminating layout shifts, optimizing media, and hitting 95+ Core Web Vitals scores.</p>
-        <div class="blog-card-tags"><span class="blog-tag">Performance</span><span class="blog-tag">UX</span><span class="blog-tag">Core Web Vitals</span></div>
-        <button type="button" class="blog-card-read" data-article="performance">Read Full Article →</button>
+      <article class="blog-card" data-blog-cat="ai">
+        <div class="blog-card-meta"><span>May 19, 2026</span><span>6 min read</span></div>
+        <h3>Practical AI Assistants &amp; Automation for Small Businesses</h3>
+        <p>Forget buzzwords—the 4 practical AI and Python workflows that save weekly hours and capture after-hours customer leads.</p>
+        <div class="blog-card-tags"><span class="blog-tag">AI Assistants</span><span class="blog-tag">Python</span></div>
+        <a href="articles/practical-ai-chatbots-for-smes.html" class="blog-card-read">Read Full Guide →</a>
       </article>
 
-      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
-        <meta itemprop="author" content="KUNAKA TECH">
-        <meta itemprop="datePublished" content="2026-05-08">
-        <div class="blog-card-meta">
-          <span class="blog-card-date">May 8, 2026</span>
-          <span class="blog-read-time">6 min read</span>
-        </div>
-        <h3 itemprop="headline">Blockchain &amp; Web3: Engineering Reliable DApps</h3>
-        <p itemprop="description">Key security practices for Solidity smart contracts, wallet UX, and bridging on-chain logic with responsive modern web frontends.</p>
-        <div class="blog-card-tags"><span class="blog-tag">Blockchain</span><span class="blog-tag">Web3</span><span class="blog-tag">Solidity</span></div>
-        <button type="button" class="blog-card-read" data-article="web3">Read Full Article →</button>
+      <article class="blog-card" data-blog-cat="engineering">
+        <div class="blog-card-meta"><span>May 15, 2026</span><span>7 min read</span></div>
+        <h3>Behind the Build: Architecting Famba.co.zw for Mobility</h3>
+        <p>Technical lessons from designing and deploying a live multi-vertical mobility marketplace covering car rental, bus hire, spare parts, and deliveries.</p>
+        <div class="blog-card-tags"><span class="blog-tag">Next.js</span><span class="blog-tag">Famba</span></div>
+        <a href="articles/architecting-famba-mobility-marketplace.html" class="blog-card-read">Read Full Guide →</a>
       </article>
+
+      <article class="blog-card" data-blog-cat="conversion">
+        <div class="blog-card-meta"><span>May 11, 2026</span><span>5 min read</span></div>
+        <h3>Why Slow Websites Lose 60% of WhatsApp &amp; Mobile Visitors</h3>
+        <p>Most prospects open your link inside WhatsApp on mobile data. Our 5-point speed checklist for sub-1.5-second page loads.</p>
+        <div class="blog-card-tags"><span class="blog-tag">Speed</span><span class="blog-tag">Mobile UX</span></div>
+        <a href="articles/mobile-speed-whatsapp-traffic.html" class="blog-card-read">Read Full Guide →</a>
+      </article>
+
+      <article class="blog-card" data-blog-cat="pricing">
+        <div class="blog-card-meta"><span>May 7, 2026</span><span>6 min read</span></div>
+        <h3>How Non-Technical Founders Launch a Web App MVP in 3 Weeks</h3>
+        <p>A practical week-by-week blueprint for shipping your first version fast without burning budget on unnecessary features.</p>
+        <div class="blog-card-tags"><span class="blog-tag">MVP</span><span class="blog-tag">Startups</span></div>
+        <a href="articles/launching-mvp-in-three-weeks.html" class="blog-card-read">Read Full Guide →</a>
+      </article>
+
+      <article class="blog-card" data-blog-cat="payments">
+        <div class="blog-card-meta"><span>May 3, 2026</span><span>5 min read</span></div>
+        <h3>Mobile E-Commerce Checkout UX That Converts on Regional Networks</h3>
+        <p>Why forced account registration kills mobile sales and how slide-out carts with clear delivery thresholds lift completed orders.</p>
+        <div class="blog-card-tags"><span class="blog-tag">E-Commerce</span><span class="blog-tag">Checkout UX</span></div>
+        <a href="articles/ecommerce-checkout-ux-mobile.html" class="blog-card-read">Read Full Guide →</a>
+      </article>
+
+      <article class="blog-card" data-blog-cat="pricing">
+        <div class="blog-card-meta"><span>April 28, 2026</span><span>6 min read</span></div>
+        <h3>How to Write a Clear Project Brief &amp; Avoid Freelancer Traps</h3>
+        <p>The 5-line brief that gets accurate fixed quotes in 24 hours—plus 4 red flags to check before paying any developer a deposit.</p>
+        <div class="blog-card-tags"><span class="blog-tag">Hiring</span><span class="blog-tag">Milestones</span></div>
+        <a href="articles/prepare-project-brief-hire-developer.html" class="blog-card-read">Read Full Guide →</a>
+      </article>
+    </div>
+
+    <div class="cta scroll-reveal">
+      <div>
+        <h2>Ready to apply this to <span class="serif-italic">your business?</span></h2>
+        <p>Share a short project brief and receive a fixed written estimate within 24 hours.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary btn-large">Start a Project →</a>
     </div>
   </main>
-
-  <div id="articleModalBackdrop" class="article-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
-    <div class="article-modal">
-      <button type="button" id="articleModalClose" class="article-modal-close" aria-label="Close article">✕</button>
-      <div id="articleModalMeta" class="blog-card-date" style="margin-bottom: 0.65rem;"></div>
-      <h2 id="articleModalTitle" style="margin-bottom: 1.25rem;"></h2>
-      <div id="articleModalBody" class="article-modal-body"></div>
-    </div>
-  </div>
 
   <footer role="contentinfo" class="site-footer">
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="footer-logo">KUNAKA TECH</a>
-        <p>Engineering high-performance websites, AI systems, mobile applications, and cloud infrastructure for ambitious teams worldwide.</p>
+        <p>Independent software and web engineering studio led by Panashe Kunaka. Makers of Famba and ParentaNova.</p>
       </div>
       <div class="footer-col">
-        <h4>Live Platforms</h4>
+        <h4>Live Ventures</h4>
         <ul class="footer-links">
-          <li><a href="https://famba.co.zw" target="_blank" rel="noreferrer">Famba (famba.co.zw) ↗</a></li>
-          <li><a href="https://www.parentanova.com" target="_blank" rel="noreferrer">ParentaNova ↗</a></li>
-          <li><a href="portfolio.html">Full Portfolio</a></li>
+          <li><a href="https://famba.co.zw" target="_blank" rel="noreferrer">famba.co.zw ↗</a></li>
+          <li><a href="https://www.parentanova.com" target="_blank" rel="noreferrer">parentanova.com ↗</a></li>
+          <li><a href="portfolio.html">Project Archive</a></li>
           <li><a href="products.html">Products &amp; Tools</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Solutions</h4>
+        <h4>Studio</h4>
         <ul class="footer-links">
-          <li><a href="services.html">Services</a></li>
-          <li><a href="products.html">Products</a></li>
-          <li><a href="contact.html">Start a Project</a></li>
+          <li><a href="services.html">Services &amp; Scope</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="about.html">About the Studio</a></li>
+          <li><a href="privacy.html">Privacy &amp; Terms</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4>Direct Contact</h4>
         <address class="footer-contact">
           <a href="mailto:HRmanager@kunakatech.tech">HRmanager@kunakatech.tech</a>
           <a href="tel:+917796787966">Call / WhatsApp: +91 7796787966</a>
           <a href="https://wa.me/18734462519" target="_blank" rel="noreferrer">WhatsApp: +1 (873) 446-2519</a>
-          <span style="color: var(--text-on-dark-muted); font-size: 0.84rem;">Harare, Zimbabwe · Global Remote</span>
+          <span style="color: var(--text-on-dark-muted); font-size: 0.84rem;">Harare, Zimbabwe</span>
         </address>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 KUNAKA TECH. All rights reserved.</p>
+      <p>&copy; 2026 KUNAKA TECH (kunakatech.tech). All rights reserved.</p>
       <div class="social-links">
         <a href="https://www.linkedin.com/company/kunaka-tech/" class="social-link" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://github.com/pkunakachiri2001" class="social-link" target="_blank" rel="noreferrer">GitHub</a>
@@ -234,21 +236,19 @@
     </div>
   </footer>
 
-  <button type="button" class="ai-chat-bubble" aria-label="Open studio inquiry assistant">
-    <span>Project Desk</span>
-  </button>
+  <button type="button" class="ai-chat-bubble" aria-label="Open studio inquiry assistant"><span>Project Desk</span></button>
   <div id="chatModal" class="chat-modal" role="dialog" aria-label="KUNAKA TECH Project Desk">
     <div class="chat-header">
       <span>KUNAKA TECH — Project Desk</span>
-      <button type="button" id="chatCloseBtn" class="chat-close-btn" aria-label="Close chat">✕</button>
+      <button type="button" id="chatCloseBtn" class="chat-close-btn" aria-label="Close">✕</button>
     </div>
     <div id="chatMessages" class="chat-messages"></div>
     <div class="chat-suggestions">
-      <button type="button" class="chat-chip">Explain AI SEO best practices</button>
-      <button type="button" class="chat-chip">How do you optimize web speed?</button>
+      <button type="button" class="chat-chip">How much does a website cost?</button>
+      <button type="button" class="chat-chip">Can you integrate EcoCash?</button>
     </div>
     <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="Ask about our articles..." autocomplete="off">
+      <input type="text" id="chatInput" placeholder="Ask a quick question..." autocomplete="off">
       <button type="button" id="chatSendBtn">Send</button>
     </div>
   </div>
@@ -258,63 +258,30 @@
   <script src="canvas-init.js" defer></script>
   <script>
     (function () {
-      const ARTICLES = {
-        responsive: {
-          date: 'May 20, 2026 · 5 min read',
-          title: 'Building Responsive Web Applications in 2026',
-          body: '<p>Modern responsive engineering goes far beyond media query breakpoints. By pairing intrinsic CSS Grid tracks (<code>repeat(auto-fit, minmax(280px, 1fr))</code>) with fluid <code>clamp()</code> typography, interfaces adapt effortlessly from compact phones to ultrawide monitors.</p><h4>Key Principles We Apply</h4><ul><li><strong>Design for touch and pointer:</strong> Disable heavy hover-only interactions on coarse pointers and keep tap targets at least 44px.</li><li><strong>Prevent layout shift:</strong> Reserve explicit aspect ratios for media and lock navigation bar heights cleanly across breakpoints.</li><li><strong>Respect user preferences:</strong> Honor <code>prefers-reduced-motion</code> so animations never compromise comfort or accessibility.</li></ul>'
-        },
-        seo: {
-          date: 'May 18, 2026 · 6 min read',
-          title: 'SEO Optimization: Getting Cited by AI Search Engines',
-          body: '<p>Search discovery now spans both traditional results and AI-generated summaries. Winning visibility requires clean machine-readable structure alongside genuinely helpful human writing.</p><h4>Checklist for AI-Ready SEO</h4><ul><li><strong>Structured JSON-LD:</strong> Annotate Organization, BlogPosting, and Service entities with accurate canonical URLs and contact details.</li><li><strong>Clear heading hierarchy:</strong> Use a single descriptive <code>&lt;h1&gt;</code> per page followed by logical <code>&lt;h2&gt;</code> and <code>&lt;h3&gt;</code> sections.</li><li><strong>Fast, crawlable HTML:</strong> Serve critical copy directly in HTML rather than hiding it behind slow client-side waterfalls.</li></ul>'
-        },
-        'ai-web': {
-          date: 'May 15, 2026 · 7 min read',
-          title: 'AI-Powered Web Development: Building Smarter Apps',
-          body: '<p>Adding AI to a web product is most effective when it removes real user friction—such as answering domain questions, summarizing records, or guiding complex workflows.</p><h4>Production Patterns</h4><ul><li><strong>Never expose API keys in the browser:</strong> Route inference calls through a lightweight edge proxy (Cloudflare Workers or Vercel Functions) with rate limiting and CORS controls.</li><li><strong>Design for latency &amp; failure:</strong> Show immediate typing feedback, escape untrusted output, and provide helpful fallback contact paths when upstream models time out.</li></ul>'
-        },
-        azure: {
-          date: 'May 12, 2026 · 6 min read',
-          title: 'Cloud Solutions: Deploying & Scaling on Azure',
-          body: '<p>Cloud-native deployments thrive on repeatability. Containerizing services with Docker and automating deployments through CI/CD removes manual drift between staging and production.</p><h4>Recommended Baseline</h4><ul><li><strong>Immutable builds:</strong> Build once in CI, run automated smoke tests, and promote the exact artifact across environments.</li><li><strong>Observability first:</strong> Wire up health endpoints, structured logs, and latency alerts before onboarding production traffic.</li></ul>'
-        },
-        performance: {
-          date: 'May 10, 2026 · 5 min read',
-          title: 'Performance Optimization: Making Websites Lightning Fast',
-          body: '<p>Speed directly drives conversion and search rank. Even a 500ms improvement in Largest Contentful Paint noticeably increases user engagement.</p><h4>High-Leverage Wins</h4><ul><li><strong>Trim render-blocking scripts:</strong> Defer non-critical JavaScript and preconnect to font origins.</li><li><strong>Use lightweight vector graphics:</strong> Inline SVGs for icons and technical illustrations load instantaneously with zero network round-trips.</li><li><strong>Pause background work when hidden:</strong> Suspend canvas animations on <code>document.hidden</code> to preserve battery and CPU.</li></ul>'
-        },
-        web3: {
-          date: 'May 8, 2026 · 6 min read',
-          title: 'Blockchain & Web3: Engineering Reliable DApps',
-          body: '<p>Decentralized applications demand an uncompromising approach to security because deployed smart contracts are immutable.</p><h4>Engineering Discipline</h4><ul><li><strong>Keep on-chain logic minimal:</strong> Store only verifiable state on-chain while delivering rich indexing and UI responsiveness off-chain.</li><li><strong>Audit &amp; test edge cases:</strong> Guard against reentrancy, integer edge cases, and unauthorized state transitions with automated test suites.</li></ul>'
-        }
+      let activeCat = 'all';
+      const searchEl = document.getElementById('blogSearch');
+      const cards = document.querySelectorAll('#blogGrid .blog-card');
+      const btns = document.querySelectorAll('[data-blog-cat]');
+
+      const filterBlog = () => {
+        const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const catMatch = activeCat === 'all' || card.dataset.blogCat === activeCat;
+          const textMatch = !q || card.textContent.toLowerCase().includes(q);
+          card.classList.toggle('hidden', !(catMatch && textMatch));
+          if (catMatch && textMatch) card.classList.add('visible');
+        });
       };
 
-      const backdrop = document.getElementById('articleModalBackdrop');
-      const closeBtn = document.getElementById('articleModalClose');
-      const titleEl = document.getElementById('articleModalTitle');
-      const metaEl = document.getElementById('articleModalMeta');
-      const bodyEl = document.getElementById('articleModalBody');
-
-      document.querySelectorAll('.blog-card-read[data-article]').forEach((btn) => {
+      btns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const item = ARTICLES[btn.dataset.article];
-          if (!item) return;
-          metaEl.textContent = item.date;
-          titleEl.textContent = item.title;
-          bodyEl.innerHTML = item.body;
-          backdrop.classList.add('active');
+          btns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.dataset.blogCat;
+          filterBlog();
         });
       });
-
-      const closeModal = () => backdrop.classList.remove('active');
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (backdrop) {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) closeModal();
-        });
-      }
+      if (searchEl) searchEl.addEventListener('input', filterBlog);
     })();
   </script>
 </body>
