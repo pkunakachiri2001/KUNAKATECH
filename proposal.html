@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proposal &amp; Quote Generator | KUNAKA TECH Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      --bg: #f2f0ea;
+      --paper: #ffffff;
+      --ink: #111318;
+      --muted: #5b6270;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --border: #e3dfd7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .topbar {
+      background: #111318; color: #f7f6f2; padding: 0.75rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .topbar a { color: #5eead4; text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .workspace { max-width: 1380px; margin: 1.5rem auto 3rem; padding: 0 1.25rem; display: grid; grid-template-columns: 420px 1fr; gap: 1.75rem; align-items: start; }
+    .controls { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .controls h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.28rem; }
+    input, select, textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 7px; font-family: inherit; font-size: 0.88rem; background: #faf9f6; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .preset-btn { padding: 0.35rem 0.65rem; border-radius: 6px; border: 1px solid var(--border); background: #faf9f6; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .item-editor { display: grid; grid-template-columns: 1fr 86px 28px; gap: 0.4rem; margin-bottom: 0.45rem; }
+    .btn { padding: 0.72rem 1rem; border-radius: 8px; border: 1px solid transparent; font-weight: 600; font-size: 0.88rem; cursor: pointer; text-align: center; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--ink); }
+    .btn-rm { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+    /* Printable A4 Document */
+    .paper { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 3rem 3.25rem; box-shadow: 0 14px 36px -14px rgba(17,19,24,0.12); }
+    .doc-head { display: flex; justify-content: space-between; align-items: start; gap: 1.5rem; padding-bottom: 1.65rem; border-bottom: 2px solid var(--ink); margin-bottom: 1.75rem; }
+    .doc-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: 0.06em; }
+    .doc-brand span { color: var(--accent); }
+    .doc-meta { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+    .doc-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.85rem; letter-spacing: -0.025em; margin-bottom: 0.4rem; }
+    .doc-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.5rem; }
+    .meta-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-bottom: 1.75rem; }
+    .meta-card { background: #faf9f6; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; }
+    .meta-card span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; text-transform: uppercase; color: var(--muted); }
+    .meta-card strong { font-size: 0.94rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.5rem; }
+    th, td { text-align: left; padding: 0.75rem 0.65rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); background: #faf9f6; }
+    th:last-child, td:last-child { text-align: right; }
+    .total-line { display: flex; justify-content: space-between; align-items: baseline; background: #111318; color: #fff; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1.75rem; }
+    .total-line strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; color: #5eead4; }
+    .milestones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin: 0.75rem 0 1.75rem; }
+    .ms { border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 8px; padding: 0.85rem; }
+    .ms span { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); font-weight: 700; display: block; }
+    .ms strong { font-size: 1.05rem; display: block; margin: 0.2rem 0; }
+    .ms small { font-size: 0.78rem; color: var(--muted); }
+    .terms-box { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1.25rem; display: grid; gap: 0.4rem; }
+    .sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px dashed var(--border); font-size: 0.84rem; }
+    @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } .paper { padding: 1.75rem; } }
+    @media print {
+      body { background: #fff; }
+      .topbar, .controls { display: none !important; }
+      .workspace { display: block; margin: 0; padding: 0; max-width: none; }
+      .paper { border: none; box-shadow: none; padding: 0.4in; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span><strong>KUNAKA TECH Studio</strong> &middot; Client Proposal &amp; Quote PDF Generator</span>
+    <span style="display:flex;gap:1rem;">
+      <a href="invoice.html">Switch to Invoice Generator &rarr;</a>
+      <a href="index.html">Back to Site</a>
+    </span>
+  </div>
+
+  <div class="workspace">
+    <aside class="controls">
+      <h2>Proposal Controls</h2>
+      <div>
+        <label>Quick Package Presets</label>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="website">Business Website ($250)</button>
+          <button type="button" class="preset-btn" data-preset="store">E-Commerce Store ($750)</button>
+          <button type="button" class="preset-btn" data-preset="marketplace">Marketplace MVP ($1,800)</button>
+          <button type="button" class="preset-btn" data-preset="ai">AI Assistant ($220)</button>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div><label for="cName">Client Name</label><input id="cName" value="Tendai Moyo"></div>
+        <div><label for="cBiz">Client Business</label><input id="cBiz" value="Avondale Care Practice"></div>
+      </div>
+      <div class="row2">
+        <div><label for="pRef">Quote Reference</label><input id="pRef" value="KT-PROP-2026-01"></div>
+        <div><label for="pCurr">Currency</label><select id="pCurr"><option value="USD">USD ($)</option><option value="ZAR">ZAR (R)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option></select></div>
+      </div>
+      <div><label for="pTitle">Project Title</label><input id="pTitle" value="Custom Business Website &amp; Online Booking System"></div>
+      <div class="row2">
+        <div><label for="pTimeline">Delivery Timeline</label><input id="pTimeline" value="7–10 Business Days"></div>
+        <div><label for="pValid">Valid For</label><input id="pValid" value="14 Days"></div>
+      </div>
+      <div><label for="pSummary">Executive Summary</label><textarea id="pSummary" rows="3">Design, engineer, and launch a fast, mobile-first website with direct WhatsApp lead capture, online booking flows, technical SEO, and full domain &amp; SSL handover.</textarea></div>
+
+      <div>
+        <label>Deliverables &amp; Line Items</label>
+        <div id="itemsEditor"></div>
+        <button type="button" id="addItemBtn" class="btn btn-outline" style="width:100%;margin-top:0.35rem;">+ Add Line Item</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.5rem;">
+        <button type="button" onclick="window.print()" class="btn btn-primary">Print / Save Clean PDF</button>
+        <button type="button" id="copyWaBtn" class="btn btn-outline">Copy WhatsApp Quote Summary</button>
+      </div>
+    </aside>
+
+    <main class="paper" id="proposalPaper">
+      <div class="doc-head">
+        <div>
+          <div class="doc-brand">KUNAKA<span>TECH</span></div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">Independent Software &amp; Web Engineering Studio &middot; kunakatech.tech</div>
+          <div style="font-size:0.78rem;color:var(--muted);">HRmanager@kunakatech.tech &middot; +91 7796787966 &middot; +1 (873) 446-2519</div>
+        </div>
+        <div class="doc-meta">
+          <div>PROPOSAL &amp; FIXED QUOTE</div>
+          <div id="outRef" style="color:var(--ink);font-weight:700;">KT-PROP-2026-01</div>
+          <div id="outDate"></div>
+        </div>
+      </div>
+
+      <h1 id="outTitle" class="doc-title">Custom Business Website &amp; Online Booking System</h1>
+      <p id="outSummary" class="doc-sub"></p>
+
+      <div class="meta-cards">
+        <div class="meta-card"><span>Prepared For</span><strong id="outClient">Tendai Moyo · Avondale Care Practice</strong></div>
+        <div class="meta-card"><span>Estimated Turnaround</span><strong id="outTimeline">7–10 Business Days</strong></div>
+        <div class="meta-card"><span>Quote Validity</span><strong id="outValid">14 Days</strong></div>
+      </div>
+
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Scope &amp; Fixed Investment</h3>
+      <table>
+        <thead><tr><th>Deliverable / Engineering Scope</th><th>Amount</th></tr></thead>
+        <tbody id="outRows"></tbody>
+      </table>
+
+      <div class="total-line">
+        <span>Total Fixed Investment</span>
+        <strong id="outTotal">$0</strong>
+      </div>
+
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Zero-Risk 40 / 30 / 30 Milestone Schedule</h3>
+      <div class="milestones">
+        <div class="ms"><span>MILESTONE 1 · 40%</span><strong id="ms1">$0</strong><small>Deposit to lock build slot &amp; kick off UI direction</small></div>
+        <div class="ms"><span>MILESTONE 2 · 30%</span><strong id="ms2">$0</strong><small>Upon approval of live interactive staging preview</small></div>
+        <div class="ms"><span>MILESTONE 3 · 30%</span><strong id="ms3">$0</strong><small>Upon final domain launch, SSL &amp; full handover</small></div>
+      </div>
+
+      <div class="terms-box">
+        <div><strong>Ownership &amp; Guarantee:</strong> Client retains 100% ownership of domain, source code repository, and hosting accounts upon final payment.</div>
+        <div><strong>Post-Launch Care:</strong> Includes 14 days of complimentary post-launch bug fixes, speed tuning, and handover guidance.</div>
+        <div><strong>Live Proof:</strong> Production systems operated by KUNAKA TECH include famba.co.zw and www.parentanova.com.</div>
+      </div>
+
+      <div class="sig-row">
+        <div><strong>Prepared By</strong><br>Panashe Kunaka — Founder, KUNAKA TECH<br><span style="color:var(--muted);">B.Tech CSE (AI &amp; ML)</span></div>
+        <div><strong>Client Approval</strong><br>Signature &amp; Date: _______________________<br><span style="color:var(--muted);" id="outSigClient">Tendai Moyo</span></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SYM = { USD: '$', ZAR: 'R', GBP: '£', EUR: '€' };
+      const PRESETS = {
+        website: {
+          title: 'Custom Business Website & Lead Conversion System',
+          timeline: '5–8 Business Days',
+          summary: 'Bespoke, mobile-first business website engineered for fast load times, credibility, Google SEO indexing, and instant WhatsApp & email inquiries.',
+          items: [
+            ['Custom Editorial UI Design & Responsive Build (Up to 5 Pages)', 140],
+            ['WhatsApp Lead Routing, Contact Form & Google Maps Setup', 45],
+            ['Technical SEO, Schema Markup, Domain & SSL Deployment', 65],
+          ]
+        },
+        store: {
+          title: 'Modern E-Commerce Storefront & Checkout Integration',
+          timeline: '2–3 Weeks',
+          summary: 'Mobile-first online retail store with product catalog management, shopping bag, local & international checkout, and automated order notifications.',
+          items: [
+            ['Custom Storefront UI, Product Catalog & Mobile Cart', 380],
+            ['Payment Gateway Integration (Paynow / EcoCash / Stripe)', 180],
+            ['Admin Order Panel, SEO Setup & Live Launch', 190],
+          ]
+        },
+        marketplace: {
+          title: 'Full-Stack Multi-Vendor Marketplace MVP',
+          timeline: '3–5 Weeks',
+          summary: 'Production web platform modeled on our Famba & ParentaNova architecture—including user accounts, vendor onboarding, search filters, and booking/payment flows.',
+          items: [
+            ['Next.js / React Frontend & Core Marketplace Search UX', 650],
+            ['Backend API, Database Schema & Provider Onboarding Portal', 750],
+            ['Payment Integration, Staging QA & Production Deployment', 400],
+          ]
+        },
+        ai: {
+          title: 'Custom AI Support Assistant & Workflow Automation',
+          timeline: '3–6 Business Days',
+          summary: 'Domain-trained AI assistant grounded in your business services and pricing, deployed via a secure edge proxy with human WhatsApp escalation.',
+          items: [
+            ['Knowledge Base Structuring & Prompt Engineering', 90],
+            ['Secure Serverless API Proxy & Embedded Chat Widget', 90],
+            ['Testing, Guardrails & Live Site Deployment', 40],
+          ]
+        }
+      };
+
+      let items = JSON.parse(JSON.stringify(PRESETS.website.items));
+      document.getElementById('outDate').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      const render = () => {
+        const curr = document.getElementById('pCurr').value;
+        const s = SYM[curr] || '$';
+        document.getElementById('outRef').textContent = document.getElementById('pRef').value;
+        document.getElementById('outTitle').textContent = document.getElementById('pTitle').value;
+        document.getElementById('outSummary').textContent = document.getElementById('pSummary').value;
+        const cn = document.getElementById('cName').value;
+        const cb = document.getElementById('cBiz').value;
+        document.getElementById('outClient').textContent = cb ? `${cn} · ${cb}` : cn;
+        document.getElementById('outSigClient').textContent = cn;
+        document.getElementById('outTimeline').textContent = document.getElementById('pTimeline').value;
+        document.getElementById('outValid').textContent = document.getElementById('pValid').value;
+
+        const total = items.reduce((acc, it) => acc + (parseFloat(it[1]) || 0), 0);
+        document.getElementById('outRows').innerHTML = items.map(it =>
+          `<tr><td>${it[0]}</td><td>${s}${(parseFloat(it[1]) || 0).toLocaleString()}</td></tr>`
+        ).join('');
+        document.getElementById('outTotal').textContent = `${s}${total.toLocaleString()} ${curr}`;
+        document.getElementById('ms1').textContent = `${s}${Math.round(total * 0.4).toLocaleString()}`;
+        document.getElementById('ms2').textContent = `${s}${Math.round(total * 0.3).toLocaleString()}`;
+        document.getElementById('ms3').textContent = `${s}${Math.round(total - Math.round(total * 0.4) - Math.round(total * 0.3)).toLocaleString()}`;
+      };
+
+      const renderEditor = () => {
+        const box = document.getElementById('itemsEditor');
+        box.innerHTML = items.map((it, idx) => `
+          <div class="item-editor">
+            <input type="text" data-idx="${idx}" data-col="0" value="${it[0].replace(/"/g, '&quot;')}">
+            <input type="number" data-idx="${idx}" data-col="1" value="${it[1]}">
+            <button type="button" class="btn-rm" data-rm="${idx}">&times;</button>
+          </div>`).join('');
+        box.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => {
+          const idx = parseInt(inp.dataset.idx, 10);
+          const col = parseInt(inp.dataset.col, 10);
+          items[idx][col] = col === 1 ? parseFloat(inp.value) || 0 : inp.value;
+          render();
+        }));
+        box.querySelectorAll('[data-rm]').forEach(btn => btn.addEventListener('click', () => {
+          items.splice(parseInt(btn.dataset.rm, 10), 1);
+          renderEditor();
+          render();
+        }));
+      };
+
+      document.getElementById('addItemBtn').addEventListener('click', () => {
+        items.push(['Additional Feature / Deliverable', 80]);
+        renderEditor();
+        render();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => {
+        const p = PRESETS[b.dataset.preset];
+        document.getElementById('pTitle').value = p.title;
+        document.getElementById('pTimeline').value = p.timeline;
+        document.getElementById('pSummary').value = p.summary;
+        items = JSON.parse(JSON.stringify(p.items));
+        renderEditor();
+        render();
+      }));
+
+      ['cName','cBiz','pRef','pCurr','pTitle','pTimeline','pValid','pSummary'].forEach(id => {
+        document.getElementById(id).addEventListener('input', render);
+      });
+
+      document.getElementById('copyWaBtn').addEventListener('click', async () => {
+        const curr = document.getElementById('pCurr').value;
+        const s = SYM[curr] || '$';
+        const total = items.reduce((a, i) => a + (parseFloat(i[1]) || 0), 0);
+        const text = `Hi ${document.getElementById('cName').value}, here is your fixed quote from KUNAKA TECH (${document.getElementById('pRef').value}):\n\nProject: ${document.getElementById('pTitle').value}\nTimeline: ${document.getElementById('pTimeline').value}\nTotal: ${s}${total.toLocaleString()} ${curr}\nMilestones: 40% to start (${s}${Math.round(total*0.4)}), 30% on staging preview, 30% on launch.\n\nReply here to lock in your build slot!`;
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById('copyWaBtn').textContent = 'Copied WhatsApp Quote!';
+          setTimeout(() => document.getElementById('copyWaBtn').textContent = 'Copy WhatsApp Quote Summary', 2000);
+        } catch (e) {}
+      });
+
+      renderEditor();
+      render();
+    })();
+  </script>
+</body>
+</html>
