@@ -73,7 +73,7 @@
       <div><label for="billTo">Bill To (Client / Company)</label><textarea id="billTo" rows="2">Avondale Care Practice
 Attn: Dr. Tendai Moyo · Harare, Zimbabwe</textarea></div>
       <div class="row2">
-        <div><label for="invCurr">Currency</label><select id="invCurr"><option value="USD">USD ($)</option><option value="ZAR">ZAR (R)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option></select></div>
+        <div><label for="invCurr">Currency</label><select id="invCurr"><option value="USD">USD ($)</option><option value="INR">INR (₹)</option><option value="ZAR">ZAR (R)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option></select></div>
         <div><label for="paidAmt">Amount Already Paid</label><input id="paidAmt" type="number" value="0"></div>
       </div>
       <div>
@@ -81,7 +81,7 @@ Attn: Dr. Tendai Moyo · Harare, Zimbabwe</textarea></div>
         <div id="invItems"></div>
         <button type="button" id="addInvItem" class="btn btn-outline" style="width:100%;margin-top:0.35rem;">+ Add Line Item</button>
       </div>
-      <div><label for="payNotes">Payment Instructions</label><textarea id="payNotes" rows="3">EcoCash / InnBucks / USD Cash / Bank Transfer / Wise.
+      <div><label for="payNotes">Payment Instructions</label><textarea id="payNotes" rows="3">UPI / EcoCash / InnBucks / Bank Transfer / Wise / Card.
 Confirm transfer screenshot on WhatsApp (+91 7796787966 or +1 873 446 2519) or email HRmanager@kunakatech.tech.</textarea></div>
       <button type="button" onclick="window.print()" class="btn btn-primary">Print / Save Invoice PDF</button>
     </aside>
@@ -130,7 +130,7 @@ Confirm transfer screenshot on WhatsApp (+91 7796787966 or +1 873 446 2519) or e
 
   <script>
     (function () {
-      const SYM = { USD: '$', ZAR: 'R', GBP: '£', EUR: '€' };
+      const SYM = { USD: '$', INR: '₹', ZAR: 'R', GBP: '£', EUR: '€' };
       const today = new Date().toISOString().split('T')[0];
       const plus7 = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
       document.getElementById('invDate').value = today;

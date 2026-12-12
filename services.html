@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tesla-style.css?v=20260602">
+  <link rel="stylesheet" href="tesla-style.css?v=20260604">
   <script src="mobile-menu.js?v=20260602" defer></script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -103,7 +103,7 @@
   <section>
     <div class="cards-grid">
       <a href="contact.html?service=business-website#contactForm" class="card card-link">
-        <span class="package-meta">01 · 24–72 Hours · From $60</span>
+        <span class="package-meta">01 · 24–72 Hours · Flexible Budget</span>
         <h3>Company Websites &amp; Landing Pages</h3>
         <p>Bespoke, fast-loading websites (with 24-hour express delivery available) for firms, clinics, logistics operators, schools, and brands built to capture inquiries.</p>
         <ul class="service-checklist">
@@ -116,7 +116,7 @@
       </a>
 
       <a href="contact.html?service=webapp-marketplace#contactForm" class="card card-link">
-        <span class="package-meta">02 · 1–2 Weeks MVP · From $300</span>
+        <span class="package-meta">02 · 1–2 Weeks MVP · Flexible Scope</span>
         <h3>Marketplaces &amp; Custom Web Platforms</h3>
         <p>Multi-sided platforms like <strong>famba.co.zw</strong> and <strong>parentanova.com</strong>—complete with vendor onboarding, search, bookings, and admin controls.</p>
         <ul class="service-checklist">
@@ -129,7 +129,7 @@
       </a>
 
       <a href="contact.html?service=webapp-marketplace#contactForm" class="card card-link">
-        <span class="package-meta">03 · 3–5 Days · From $150</span>
+        <span class="package-meta">03 · 3–5 Days · Flexible Budget</span>
         <h3>E-Commerce &amp; Online Catalogs</h3>
         <p>Clean, mobile-first storefronts built so customers can browse inventory, check availability, and pay without friction.</p>
         <ul class="service-checklist">
@@ -142,7 +142,7 @@
       </a>
 
       <a href="contact.html?service=ai-automation#contactForm" class="card card-link">
-        <span class="package-meta">04 · Same-Day – 2 Days · From $35</span>
+        <span class="package-meta">04 · Same-Day – 2 Days · Flexible Budget</span>
         <h3>AI Support Desks &amp; Automation</h3>
         <p>Embed a knowledgeable assistant trained on your real services and pricing to answer leads after hours and automate repetitive back-office tasks.</p>
         <ul class="service-checklist">
@@ -155,7 +155,7 @@
       </a>
 
       <a href="contact.html?service=redesign-seo#contactForm" class="card card-link">
-        <span class="package-meta">05 · 1–3 Days · From $40</span>
+        <span class="package-meta">05 · 1–3 Days · Flexible Budget</span>
         <h3>Site Rebuilds, Speed &amp; Search Fixes</h3>
         <p>Replace an outdated, broken, or clearly templated website with a sharp, trustworthy interface engineered for mobile speed and search visibility.</p>
         <ul class="service-checklist">
@@ -185,11 +185,21 @@
       <div>
         <span class="section-eyebrow">Quick ROI Check</span>
         <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.5rem;">How fast does a proper website <span class="serif-italic">pay for itself?</span></h2>
-        <p style="margin-bottom: 1.25rem;">Enter your average customer value and how many extra leads per month a faster, trustworthy website brings in.</p>
-        <div class="form-row">
+        <p style="margin-bottom: 1.25rem;">Enter your average customer sale in your currency and how many extra leads per month a faster, trustworthy website brings in.</p>
+        <div class="form-row" style="grid-template-columns: 0.8fr 1fr 1fr;">
           <div class="form-group">
-            <label for="roiVal">Avg. Sale / Client Value (USD)</label>
-            <input id="roiVal" type="number" value="85" min="10" step="5">
+            <label for="roiCurr">Currency</label>
+            <select id="roiCurr">
+              <option value="USD">USD ($)</option>
+              <option value="INR">INR (₹)</option>
+              <option value="ZAR">ZAR (R)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="roiVal">Avg. Sale / Client Value</label>
+            <input id="roiVal" type="number" value="85" min="1" step="5">
           </div>
           <div class="form-group">
             <label for="roiLeads">Extra Clients / Month</label>
@@ -281,20 +291,37 @@
   </div>
 
   <script src="chat-config.js" defer></script>
-  <script src="tesla-interactions.js?v=20260603" defer></script>
+  <script src="tesla-interactions.js?v=20260604" defer></script>
   <script src="canvas-init.js" defer></script>
   <script>
     (function () {
+      const SYM = { USD: '$', INR: '₹', ZAR: 'R', GBP: '£', EUR: '€' };
+      const DEF = { USD: 85, INR: 4500, ZAR: 1200, GBP: 70, EUR: 80 };
+      const cSel = document.getElementById('roiCurr');
       const v = document.getElementById('roiVal');
       const l = document.getElementById('roiLeads');
       const m = document.getElementById('roiMonthly');
       const y = document.getElementById('roiYearly');
-      if (!v || !l) return;
+      if (!v || !l || !cSel) return;
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (/Kolkata|Calcutta/i.test(tz)) cSel.value = 'INR';
+        else if (/Johannesburg/i.test(tz)) cSel.value = 'ZAR';
+        else if (/London/i.test(tz)) cSel.value = 'GBP';
+        else if (/^Europe\//i.test(tz)) cSel.value = 'EUR';
+        v.value = DEF[cSel.value] || 85;
+      } catch (e) {}
       const calc = () => {
+        const curr = cSel.value;
+        const sym = SYM[curr] || '$';
         const mo = Math.max(0, (parseFloat(v.value) || 0) * (parseFloat(l.value) || 0));
-        m.textContent = '$' + Math.round(mo).toLocaleString() + ' / mo';
-        y.textContent = '$' + Math.round(mo * 12).toLocaleString() + ' USD projected per year';
+        m.textContent = sym + Math.round(mo).toLocaleString() + ' / mo';
+        y.textContent = sym + Math.round(mo * 12).toLocaleString() + ' ' + curr + ' projected per year';
       };
+      cSel.addEventListener('change', () => {
+        v.value = DEF[cSel.value] || 85;
+        calc();
+      });
       v.addEventListener('input', calc);
       l.addEventListener('input', calc);
       calc();

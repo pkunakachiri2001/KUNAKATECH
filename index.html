@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/services-hero.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="tesla-style.css?v=20260602">
+  <link rel="stylesheet" href="tesla-style.css?v=20260604">
   <script src="mobile-menu.js?v=20260602" defer></script>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -163,7 +163,7 @@
         </div>
         <div class="ledger-item">
           <span class="ledger-label">Flexible Budgets &amp; Speed</span>
-          <span class="ledger-value">From $35–$80 (Sites/Fixes) · 24–48 Hr Delivery</span>
+          <span class="ledger-value">Flexible to Your Budget · 24–48 Hr Rapid Delivery</span>
         </div>
       </aside>
     </div>
@@ -494,24 +494,39 @@
 
     <div id="scopeEstimator" class="estimator-shell scroll-reveal">
       <div>
+        <div class="estimator-currency-bar">
+          <span class="estimator-label" style="margin: 0;">Currency (Auto-Detected)</span>
+          <div class="currency-pills" role="group" aria-label="Select estimator currency">
+            <button type="button" class="curr-pill active" data-est-currency="USD" aria-pressed="true">USD ($)</button>
+            <button type="button" class="curr-pill" data-est-currency="INR" aria-pressed="false">INR (₹)</button>
+            <button type="button" class="curr-pill" data-est-currency="ZAR" aria-pressed="false">ZAR (R)</button>
+            <button type="button" class="curr-pill" data-est-currency="GBP" aria-pressed="false">GBP (£)</button>
+            <button type="button" class="curr-pill" data-est-currency="EUR" aria-pressed="false">EUR (€)</button>
+          </div>
+        </div>
+
         <div class="estimator-group">
           <span class="estimator-label">1. Select Core Build</span>
           <div class="estimator-options">
-            <button type="button" class="est-option active" aria-pressed="true" data-est-base="website" data-label="Business Website / Landing Page" data-service-option="Company Website / Landing Page" data-min="60" data-max="150" data-days="1–3 days (24–48 hr available)">
+            <button type="button" class="est-option active" aria-pressed="true" data-est-base="website" data-label="Business Website / Landing Page" data-service-option="Company Website / Landing Page" data-min="60" data-max="150" data-days="1–3 days (24–48 hr available)" data-suffix=" · 1–3 days">
               <strong>Business Website / Landing Page</strong>
               <span>$60 – $150 · 1–3 days</span>
             </button>
-            <button type="button" class="est-option" aria-pressed="false" data-est-base="automation" data-label="Quick Fix, AI Chatbot or Automation" data-service-option="AI Assistant / Workflow Automation" data-min="35" data-max="120" data-days="Same-day – 2 days">
+            <button type="button" class="est-option" aria-pressed="false" data-est-base="automation" data-label="Quick Fix, AI Chatbot or Automation" data-service-option="AI Assistant / Workflow Automation" data-min="35" data-max="120" data-days="Same-day – 2 days" data-suffix=" · Same-day – 2 days">
               <strong>Quick Fix / AI Chatbot</strong>
               <span>$35 – $120 · Same-day – 2 days</span>
             </button>
-            <button type="button" class="est-option" aria-pressed="false" data-est-base="ecommerce" data-label="E-Commerce / Booking Website" data-service-option="Marketplace / Web App / E-Commerce" data-min="150" data-max="350" data-days="3–5 days">
+            <button type="button" class="est-option" aria-pressed="false" data-est-base="ecommerce" data-label="E-Commerce / Booking Website" data-service-option="Marketplace / Web App / E-Commerce" data-min="150" data-max="350" data-days="3–5 days" data-suffix=" · 3–5 days">
               <strong>E-Commerce / Bookings</strong>
               <span>$150 – $350 · 3–5 days</span>
             </button>
-            <button type="button" class="est-option" aria-pressed="false" data-est-base="marketplace" data-label="Marketplace / Custom Web App MVP" data-service-option="Marketplace / Web App / E-Commerce" data-min="300" data-max="850" data-days="1–2 weeks MVP">
+            <button type="button" class="est-option" aria-pressed="false" data-est-base="marketplace" data-label="Marketplace / Custom Web App MVP" data-service-option="Marketplace / Web App / E-Commerce" data-min="300" data-max="850" data-days="1–2 weeks MVP" data-suffix=" · 1–2 weeks MVP">
               <strong>Marketplace / Web App</strong>
               <span>$300 – $850+ · 1–2 weeks MVP</span>
+            </button>
+            <button type="button" class="est-option est-option-wide" aria-pressed="false" data-est-base="custom" data-label="Custom Scope Fitted to My Budget" data-service-option="Company Website / Landing Page" data-days="24 hrs – 1 week (fitted to scope)">
+              <strong>I Have a Specific Budget — Fit Scope to My Budget</strong>
+              <span>Any currency · Tell us your comfortable budget &amp; we tailor the build</span>
             </button>
           </div>
         </div>
@@ -519,19 +534,19 @@
         <div class="estimator-group">
           <span class="estimator-label">2. Optional Add-Ons (Click to Toggle)</span>
           <div class="estimator-options">
-            <button type="button" class="est-option" aria-pressed="false" data-est-addon="payments" data-label="Payment Gateway (Paynow / EcoCash / Stripe)" data-add="30">
+            <button type="button" class="est-option" aria-pressed="false" data-est-addon="payments" data-label="Payment Gateway (Paynow / EcoCash / UPI / Stripe)" data-add="30" data-suffix=" · Paynow, EcoCash, UPI or Stripe">
               <strong>Online Payments</strong>
-              <span>+$30 · Paynow, EcoCash or Stripe</span>
+              <span>+$30 · Paynow, EcoCash, UPI or Stripe</span>
             </button>
-            <button type="button" class="est-option" aria-pressed="false" data-est-addon="dashboard" data-label="Admin & Order Dashboard" data-add="50">
+            <button type="button" class="est-option" aria-pressed="false" data-est-addon="dashboard" data-label="Admin & Order Dashboard" data-add="50" data-suffix=" · Manage listings &amp; orders">
               <strong>Admin Dashboard</strong>
               <span>+$50 · Manage listings &amp; orders</span>
             </button>
-            <button type="button" class="est-option" aria-pressed="false" data-est-addon="ai" data-label="Trained AI Support Assistant" data-add="40">
+            <button type="button" class="est-option" aria-pressed="false" data-est-addon="ai" data-label="Trained AI Support Assistant" data-add="40" data-suffix=" · 24/7 customer Q&amp;A">
               <strong>AI Support Desk</strong>
               <span>+$40 · 24/7 customer Q&amp;A</span>
             </button>
-            <button type="button" class="est-option" aria-pressed="false" data-est-addon="rush" data-label="Same-Day / 24-Hour Express Build" data-add="25">
+            <button type="button" class="est-option" aria-pressed="false" data-est-addon="rush" data-label="Same-Day / 24-Hour Express Build" data-add="25" data-suffix=" · Priority build slot">
               <strong>24-Hour Express</strong>
               <span>+$25 · Priority build slot</span>
             </button>
@@ -544,7 +559,7 @@
         <div id="estPriceOutput" class="est-price">$60 – $150 USD</div>
         <div id="estTimelineOutput" class="est-timeline">Estimated timeline: 1–3 days (24–48 hr available)</div>
         <button type="button" id="estApplyBtn" class="btn btn-primary btn-large" style="width: 100%;">Use This Scope in Brief →</button>
-        <p class="est-note"><strong>Flexible to your budget:</strong> Have a specific amount in mind? Tell us your budget and we tailor the scope to fit. Zero-risk milestone payments (40% to start, 30% on live preview, 30% on launch).</p>
+        <p class="est-note"><strong>Flexible to your budget:</strong> Pay in USD, INR (UPI), ZAR (EFT), GBP, EUR, or EcoCash. Have a specific amount in mind? Pick <em>"Fit Scope to My Budget"</em> or send your note—zero-risk 40/30/30 milestones.</p>
       </aside>
     </div>
   </section>
@@ -642,7 +657,7 @@
             <td>Pricing transparency</td>
             <td>Hidden monthly fees</td>
             <td>Heavy retainers ($4k+)</td>
-            <td class="highlight-col">Flexible quotes starting from $35–$60 (fit to your budget)</td>
+            <td class="highlight-col">Flexible to your budget · Pay in your local currency (USD, INR ₹, ZAR R, GBP £, EUR €)</td>
           </tr>
           <tr>
             <td>Live production proof</td>
@@ -680,7 +695,7 @@
       </details>
       <details class="faq-item">
         <summary>What happens after launch if I need updates or support?</summary>
-        <p>Every build includes 14 days of complimentary post-launch bug fixes and polish. After that, you can either manage updates yourself or opt into a simple monthly care plan ($30–$75/month) covering uptime monitoring, backups, and minor monthly content edits.</p>
+        <p>Every build includes 14 days of complimentary post-launch bug fixes and polish. After that, you can either manage updates yourself or opt into an affordable, flexible monthly care plan tailored to your business covering uptime monitoring, backups, and minor monthly content edits.</p>
       </details>
     </div>
   </section>
@@ -821,7 +836,7 @@
   </div>
 
   <script src="chat-config.js" defer></script>
-  <script src="tesla-interactions.js?v=20260603" defer></script>
+  <script src="tesla-interactions.js?v=20260604" defer></script>
   <script src="canvas-init.js" defer></script>
 </body>
 </html>

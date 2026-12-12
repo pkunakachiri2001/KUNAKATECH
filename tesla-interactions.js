@@ -119,29 +119,43 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ===== 2. SCROLL REVEAL (STAGGERED) =====
+  // ===== 2. SCROLL REVEAL (STAGGERED + HASH SAFE) =====
   const revealSelector =
     '.scroll-reveal, .card, .glass-card, .stat-card, .tech-category, .portfolio-item, .blog-card, .case-study';
   const revealNodes = document.querySelectorAll(revealSelector);
+
+  const revealVisibleInView = () => {
+    const vh = window.innerHeight || 900;
+    revealNodes.forEach((el) => {
+      if (el.classList.contains('visible')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 120 && r.bottom > -120) {
+        el.classList.add('visible');
+      }
+    });
+  };
 
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry, idx) => {
           if (entry.isIntersecting) {
-            entry.target.style.transitionDelay = `${Math.min(idx * 55, 280)}ms`;
+            entry.target.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
             entry.target.classList.add('visible');
             obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.01, rootMargin: '100px 0px 100px 0px' }
     );
 
     revealNodes.forEach((el) => {
       el.classList.add('scroll-reveal');
       revealObserver.observe(el);
     });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleInView, 80));
+    window.addEventListener('scroll', revealVisibleInView, { passive: true });
+    setTimeout(revealVisibleInView, 80);
   } else {
     revealNodes.forEach((el) => el.classList.add('visible'));
   }
@@ -338,9 +352,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ===== 8. AI ENGINEER CHATBOT =====
   const GEMINI_SYSTEM_PROMPT = [
-    'You are the KUNAKA TECH Studio Engineering Assistant (https://kunakatech.tech, founded by CSE AI & ML engineer Panashe Kunaka).',
+    'You are the KUNAKA TECH Studio Engineering Assistant (https://kunakatech.tech, led by Panashe Kunaka, CSE AI & ML).',
     'KUNAKA TECH helps businesses, startups, and founders launch high-converting websites in 1–3 days (with 24-hour express builds available), online stores in 3–5 days, web app MVPs in 1–2 weeks, and same-day AI chatbots & fixes.',
-    'Pricing is flexible to fit the client budget, starting from $35 for quick fixes/AI scripts, $60–$150 for business websites, and $150–$350 for e-commerce stores.',
+    'Pricing is flexible to fit the client budget and accepted in local & global currencies (USD $, INR ₹ / UPI, ZAR R, GBP £, EUR €, EcoCash, Paynow). Ask the user for their preferred currency and target budget so KUNAKA TECH can tailor the scope cleanly.',
     'Highlight our live production platforms when relevant: Famba (https://famba.co.zw — Zimbabwe transportation & delivery marketplace) and ParentaNova (https://www.parentanova.com — 4-brand family & health ecosystem).',
     'Encourage prospective clients to share their budget on the Contact page or message directly on WhatsApp at +91 7796787966 (Calls & WhatsApp) or +1 (873) 446-2519 (WhatsApp), or email HRmanager@kunakatech.tech.',
     'Answer naturally, persuasively, helpfully, and concisely.',
@@ -600,26 +614,88 @@ document.addEventListener('DOMContentLoaded', function () {
   // ===== 11. INTERACTIVE PROJECT SCOPE & ESTIMATE CALCULATOR =====
   const estimator = document.getElementById('scopeEstimator');
   if (estimator) {
+    const currencyButtons = estimator.querySelectorAll('[data-est-currency]');
     const baseButtons = estimator.querySelectorAll('[data-est-base]');
     const addonButtons = estimator.querySelectorAll('[data-est-addon]');
     const priceEl = document.getElementById('estPriceOutput');
     const timeEl = document.getElementById('estTimelineOutput');
     const applyBtn = document.getElementById('estApplyBtn');
 
+    const CURRENCIES = {
+      USD: { symbol: '$', rate: 1, step: 5 },
+      INR: { symbol: '₹', rate: 80, step: 500 },
+      ZAR: { symbol: 'R', rate: 18, step: 100 },
+      GBP: { symbol: '£', rate: 0.8, step: 5 },
+      EUR: { symbol: '€', rate: 0.92, step: 5 },
+    };
+
+    const detectCurrency = () => {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (/Kolkata|Calcutta/i.test(tz)) return 'INR';
+        if (/Johannesburg/i.test(tz)) return 'ZAR';
+        if (/London/i.test(tz)) return 'GBP';
+        if (/^Europe\//i.test(tz)) return 'EUR';
+      } catch (e) {}
+      return 'USD';
+    };
+
+    let activeCurrency = detectCurrency();
     let activeBase = baseButtons[0];
+
+    const convertAmount = (usdVal, code) => {
+      const cfg = CURRENCIES[code] || CURRENCIES.USD;
+      const raw = usdVal * cfg.rate;
+      const step = cfg.step;
+      return Math.max(step, Math.round(raw / step) * step);
+    };
+
+    const formatVal = (val, code) => {
+      const cfg = CURRENCIES[code] || CURRENCIES.USD;
+      return `${cfg.symbol}${val.toLocaleString()}`;
+    };
+
+    const syncCurrencyButtons = () => {
+      currencyButtons.forEach((b) => {
+        const isMatch = b.dataset.estCurrency === activeCurrency;
+        b.classList.toggle('active', isMatch);
+        b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+    };
+
+    const refreshOptionLabels = () => {
+      baseButtons.forEach((btn) => {
+        if (btn.dataset.estBase === 'custom') return;
+        const span = btn.querySelector('span');
+        if (!span) return;
+        const lo = convertAmount(parseInt(btn.dataset.min || '60', 10), activeCurrency);
+        const hi = convertAmount(parseInt(btn.dataset.max || '150', 10), activeCurrency);
+        const plus = btn.dataset.estBase === 'marketplace' ? '+' : '';
+        const suffix = btn.dataset.suffix || '';
+        span.textContent = `${formatVal(lo, activeCurrency)} – ${formatVal(hi, activeCurrency)}${plus}${suffix}`;
+      });
+
+      addonButtons.forEach((btn) => {
+        const span = btn.querySelector('span');
+        if (!span) return;
+        const add = convertAmount(parseInt(btn.dataset.add || '0', 10), activeCurrency);
+        const suffix = btn.dataset.suffix || '';
+        span.textContent = `+${formatVal(add, activeCurrency)}${suffix}`;
+      });
+    };
 
     const recalc = () => {
       if (!activeBase) return;
-      let minPrice = parseInt(activeBase.dataset.min || '60', 10);
-      let maxPrice = parseInt(activeBase.dataset.max || '150', 10);
+      refreshOptionLabels();
+
+      const isCustom = activeBase.dataset.estBase === 'custom';
       let daysLabel = activeBase.dataset.days || '1–3 days (24–48 hr available)';
       const selectedAddons = [];
+      let addonSum = 0;
 
       addonButtons.forEach((btn) => {
         if (btn.classList.contains('active')) {
-          const add = parseInt(btn.dataset.add || '0', 10);
-          minPrice += add;
-          maxPrice += add;
+          addonSum += parseInt(btn.dataset.add || '0', 10);
           selectedAddons.push(btn.dataset.label || btn.textContent.trim());
           if (btn.dataset.estAddon === 'rush') {
             daysLabel = '24–48 hour express sprint';
@@ -627,9 +703,20 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
 
-      if (priceEl) {
-        priceEl.textContent = `$${minPrice.toLocaleString()} – $${maxPrice.toLocaleString()} USD`;
+      let priceSummary = '';
+      if (isCustom) {
+        priceSummary = `Custom — We Fit Your Budget (${activeCurrency})`;
+        if (priceEl) priceEl.textContent = 'Custom — Fitted to Your Budget';
+      } else {
+        const baseMin = parseInt(activeBase.dataset.min || '60', 10) + addonSum;
+        const baseMax = parseInt(activeBase.dataset.max || '150', 10) + addonSum;
+        const minConv = convertAmount(baseMin, activeCurrency);
+        const maxConv = convertAmount(baseMax, activeCurrency);
+        const plus = activeBase.dataset.estBase === 'marketplace' ? '+' : '';
+        priceSummary = `${formatVal(minConv, activeCurrency)} – ${formatVal(maxConv, activeCurrency)}${plus} ${activeCurrency}`;
+        if (priceEl) priceEl.textContent = priceSummary;
       }
+
       if (timeEl) {
         timeEl.textContent = `Estimated timeline: ${daysLabel}`;
       }
@@ -638,11 +725,19 @@ document.addEventListener('DOMContentLoaded', function () {
         applyBtn.dataset.summary = [
           `Selected Scope: ${activeBase.dataset.label}`,
           selectedAddons.length ? `Add-ons: ${selectedAddons.join(', ')}` : 'Add-ons: Standard package',
-          `Estimated Range: $${minPrice.toLocaleString()} – $${maxPrice.toLocaleString()} USD (${daysLabel})`,
+          `Preferred Currency & Range: ${priceSummary} (${daysLabel})`,
         ].join('\n');
         applyBtn.dataset.serviceOption = activeBase.dataset.serviceOption || '';
       }
     };
+
+    currencyButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCurrency = btn.dataset.estCurrency || 'USD';
+        syncCurrencyButtons();
+        recalc();
+      });
+    });
 
     baseButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -676,13 +771,14 @@ document.addEventListener('DOMContentLoaded', function () {
           sel.value = applyBtn.dataset.serviceOption;
         }
         if (msg) {
-          msg.value = `${applyBtn.dataset.summary}\n\nNotes about my business & goals:\n`;
+          msg.value = `${applyBtn.dataset.summary}\n\nMy target budget & notes:\n`;
         }
         homeForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (nameInput) setTimeout(() => nameInput.focus(), 300);
       });
     }
 
+    syncCurrencyButtons();
     recalc();
   }
 
