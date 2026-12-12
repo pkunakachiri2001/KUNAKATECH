@@ -49,7 +49,7 @@ Hi [First Name],
 
 I'm Panashe Kunaka, lead engineer and founder at **KUNAKA TECH** (https://kunakatech.tech).
 
-Unlike agencies that only send slide decks, you can inspect two live production platforms we architected and operate:
+Unlike agencies that only send slide decks, you can inspect two live production platforms we architected and operate—backed by technical project experience with **Wilo India**, **Tata Gotion**, and **Cyrus Vibration**:
 - **Famba** (https://famba.co.zw) — multi-vertical transportation & delivery marketplace
 - **ParentaNova** (https://www.parentanova.com) — four-brand family & health commerce ecosystem
 
@@ -72,7 +72,7 @@ Hi [Client Name],
 
 I read your brief carefully — you need [restate their exact 1-sentence goal] shipped fast with clean, maintainable code.
 
-Here is live proof of what KUNAKA TECH delivers in production:
+Here is live proof of what KUNAKA TECH delivers in production (alongside project work with **Wilo India**, **Tata Gotion**, and **Cyrus Vibration**):
 1. https://famba.co.zw (Next.js / TypeScript multi-vendor marketplace)
 2. https://www.parentanova.com (multi-brand commerce & service hub)
 3. Interactive industry demos: https://kunakatech.tech/portfolio.html#live-demos
