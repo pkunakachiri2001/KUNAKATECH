@@ -10,23 +10,23 @@ Ask these 5 questions in order — let the client talk 70% of the time:
 
 ---
 
-## 2. Standard Starting Pricing Tiers (2026)
+## 2. Budget-Flexible Pricing & Rapid Delivery Tiers (2026)
 | Tier | Typical Price (USD) | Turnaround | Best For |
 |---|---:|---|---|
-| **Quick Fix / AI Script / Speed Audit** | $120 – $250 | 2–4 days | Fixing broken sites, Python/AI automations, SEO setup |
-| **Company Website / Landing System** | $180 – $450 | 5–10 days | Clinics, lodges, law firms, logistics, agencies, schools |
-| **E-Commerce / Booking Platform** | $500 – $1,200 | 2–3 weeks | Online shops, restaurants, direct-booking lodges, real estate |
-| **Custom Marketplace / Web App MVP** | $1,200 – $3,000+ | 3–5 weeks | Multi-vendor platforms, dashboards, SaaS startups |
-| **Monthly Care & Hosting Retainer** | $35 – $75 / mo | Ongoing | Backups, uptime monitoring, small monthly content edits |
+| **Quick Fix / AI Script / Speed Audit** | $35 – $120 | Same-day – 2 days | Fixing broken sites, Python/AI chatbots, SEO setup |
+| **Business Website / Landing System** | $60 – $150 | 1–3 days (24-hr express available) | Clinics, lodges, law firms, logistics, agencies, schools |
+| **E-Commerce / Booking Platform** | $150 – $350 | 3–5 days | Online shops, restaurants, direct-booking lodges, real estate |
+| **Custom Marketplace / Web App MVP** | $300 – $850+ | 1–2 weeks | Multi-vendor platforms, dashboards, SaaS startups |
+| **Monthly Care & Hosting Retainer** | $20 – $50 / mo | Ongoing | Backups, uptime monitoring, small monthly content edits |
 
-> **Golden Rule:** Always generate a clean PDF proposal in `kunakatech.tech/proposal.html` within 2 hours of the call, and send the deposit invoice via `kunakatech.tech/invoice.html` the moment they say yes.
+> **Golden Rule:** Never lose a good lead over initial sticker price. Ask their budget first, trim or phase features cleanly so it fits, and send a 1-page PDF proposal via `kunakatech.tech/proposal.html` within 2 hours of chatting.
 
 ---
 
 ## 3. Handling Common Client Objections
 
-- **"Your price is higher than someone who quoted $60."**
-  > *"Totally fair to compare. A $60 build is usually a recycled free template with slow mobile speeds, no SEO, and no real payment or booking logic. With us, you get bespoke code engineered to convert customers, 100% ownership of your domain and repository, and 14 days of post-launch care. You also don't pay 100% upfront — just 40% to start."*
+- **"Your price is higher than someone who quoted $40."**
+  > *"Totally fair to compare! If $40–$60 is your starting budget for Phase 1, we can ship a clean 1–2 page fast-loading site with direct WhatsApp lead capture right away and add extra pages as your business grows. Unlike cheap recycled templates, our custom code loads fast on mobile data, ranks on Google, and you own 100% of the domain and code."*
 
 - **"Can you build it first and I pay when I see it?"**
   > *"I protect both of us with a 40/30/30 milestone split. You can already test my live production work on famba.co.zw, parentanova.com, and 6 interactive demos on kunakatech.tech. The 40% deposit locks in your dedicated build slot, and you inspect a live staging link on your phone before releasing the next 30%."*
@@ -40,3 +40,4 @@ Ask these 5 questions in order — let the client talk 70% of the time:
 - **Monday – Friday (30 mins):** Find 5 businesses on Google Maps / Instagram / Facebook with outdated or missing websites (clinics, lodges, couriers, car rentals, real estate agencies). Send each a personalized WhatsApp/email linking the matching `/demos/...` URL.
 - **Monday – Friday (20 mins):** Send 3 high-signal proposals on Upwork / LinkedIn / X referencing `famba.co.zw`, `parentanova.com`, and `kunakatech.tech`.
 - **Friday (10 mins):** Follow up politely with every lead from the past 7 days who hasn't replied yet. 60% of deals close on Follow-Up #2 or #3.
+

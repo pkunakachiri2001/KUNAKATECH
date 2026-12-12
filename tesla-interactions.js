@@ -338,10 +338,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ===== 8. AI ENGINEER CHATBOT =====
   const GEMINI_SYSTEM_PROMPT = [
-    'You are the KUNAKA TECH Client & Engineering Assistant (founded by software engineer Panashe Kunaka, https://kunakatech.tech).',
-    'KUNAKA TECH helps businesses, startups, and founders launch high-converting websites (5-10 days), full-stack web apps, online marketplaces, e-commerce stores (2-4 weeks), and custom AI chatbots.',
+    'You are the KUNAKA TECH Studio Engineering Assistant (https://kunakatech.tech, founded by CSE AI & ML engineer Panashe Kunaka).',
+    'KUNAKA TECH helps businesses, startups, and founders launch high-converting websites in 1–3 days (with 24-hour express builds available), online stores in 3–5 days, web app MVPs in 1–2 weeks, and same-day AI chatbots & fixes.',
+    'Pricing is flexible to fit the client budget, starting from $35 for quick fixes/AI scripts, $60–$150 for business websites, and $150–$350 for e-commerce stores.',
     'Highlight our live production platforms when relevant: Famba (https://famba.co.zw — Zimbabwe transportation & delivery marketplace) and ParentaNova (https://www.parentanova.com — 4-brand family & health ecosystem).',
-    'Encourage prospective clients to request a free fixed-price quote on the Contact page or message directly on WhatsApp at +91 7796787966 (Calls & WhatsApp) or +1 (873) 446-2519 (WhatsApp), or email HRmanager@kunakatech.tech.',
+    'Encourage prospective clients to share their budget on the Contact page or message directly on WhatsApp at +91 7796787966 (Calls & WhatsApp) or +1 (873) 446-2519 (WhatsApp), or email HRmanager@kunakatech.tech.',
     'Answer naturally, persuasively, helpfully, and concisely.',
   ].join(' ');
 
@@ -356,7 +357,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const welcome = document.createElement('div');
     welcome.className = 'chat-msg ai';
     welcome.textContent =
-      'Hi! Looking to build a business website, marketplace, e-commerce store, or AI chatbot? Ask me about timelines, live work (famba.co.zw & parentanova.com), or how to get a free quote.';
+      'Hi! Looking for a fast business website (24–72 hrs), online store, or AI tool tailored to your budget? Ask KUNAKA TECH about rapid delivery, starting prices from $35–$60, or our live platforms (famba.co.zw & parentanova.com).';
     chatMessages.appendChild(welcome);
   };
 
@@ -609,9 +610,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const recalc = () => {
       if (!activeBase) return;
-      let minPrice = parseInt(activeBase.dataset.min || '350', 10);
-      let maxPrice = parseInt(activeBase.dataset.max || '650', 10);
-      let daysLabel = activeBase.dataset.days || '5–10 business days';
+      let minPrice = parseInt(activeBase.dataset.min || '60', 10);
+      let maxPrice = parseInt(activeBase.dataset.max || '150', 10);
+      let daysLabel = activeBase.dataset.days || '1–3 days (24–48 hr available)';
       const selectedAddons = [];
 
       addonButtons.forEach((btn) => {
@@ -621,7 +622,7 @@ document.addEventListener('DOMContentLoaded', function () {
           maxPrice += add;
           selectedAddons.push(btn.dataset.label || btn.textContent.trim());
           if (btn.dataset.estAddon === 'rush') {
-            daysLabel = 'Priority 5–7 day sprint';
+            daysLabel = '24–48 hour express sprint';
           }
         }
       });

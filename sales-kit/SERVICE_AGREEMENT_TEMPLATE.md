@@ -30,3 +30,4 @@ KUNAKA TECH provides **14 calendar days of complimentary bug fixes** following p
 
 **Signed (Provider):** Panashe Kunaka — KUNAKA TECH &nbsp;&nbsp; **Date:** ____________  
 **Signed (Client):** _______________________________ &nbsp;&nbsp; **Date:** ____________
+
